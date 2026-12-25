@@ -27,10 +27,10 @@ h1{font-size:32px;line-height:1.15} h2{font-size:26px} h3,.card h2{font-size:19p
 @keyframes reveal{to{opacity:1}}
 
 /* Site links above every page */
-.site{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding-top:10px;padding-bottom:8px;font:600 16px var(--display)}
+.site{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-top:10px;padding-bottom:8px;font:600 16px var(--display)}
 .site a{color:var(--muted);text-decoration:none;padding:4px 0}
 .site a:hover{color:var(--text)}
-.site .site-name{color:var(--text);margin-right:auto}
+.site .site-name{display:flex;align-items:center;gap:9px;color:var(--text);margin-right:auto;font-size:19px;font-weight:700}
 [hidden]{display:none!important}
 
 /* Sticky header: build switch, level control, tabs */
@@ -220,6 +220,10 @@ button:disabled{opacity:.5;cursor:default}
 
 /* Phones: tighter spacing, header scrolls away. */
 @media (max-width:620px){
+  /* Logo, name and all three links stay on one line. */
+  .site{gap:4px 9px;font-size:15px}
+  .site .site-name{gap:5px;font-size:15.5px}
+  .site img{width:26px;height:26px}
   .b-name{font-size:16px} .build .pick{position:static;align-self:flex-start;margin-top:3px}
   .lvl-btns button{padding:2px 7px}
   #lvl-where{white-space:normal;font-size:15px;line-height:1.1}

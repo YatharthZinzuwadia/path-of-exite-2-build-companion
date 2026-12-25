@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { Barlow, Barlow_Condensed } from 'next/font/google';
+import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Restored, SaveState } from '@/components/save-state';
 import { STORAGE_KEY } from '@/lib/progress';
 import { CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL } from '@/lib/site';
+import logo from './icon.svg';
 import './globals.css';
 
 const body = Barlow({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-body' });
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: hideUntilRestored }} />
         <nav className="site wrap" aria-label="Site">
-          <Link className="site-name" href="/">{SITE_NAME}</Link>
+          <Link className="site-name" href="/"><Image src={logo as StaticImageData} alt="" width={30} height={30} unoptimized loading="eager" />{SITE_NAME}</Link>
           <Link href="/#classes">Classes</Link>
           <Link href="/campaign">Campaign</Link>
           <Link href="/progress">Progress</Link>
