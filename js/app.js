@@ -335,21 +335,23 @@ function renderGear(){
   const b = B(), id = view.gear || stageAt(L()).id, g = b.gear[id];
   const slots = Object.entries(g.slots).map(([slot,m]) => `<article class="card slot"><h4>${esc(slot)}</h4><ul>${m.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></article>`).join('');
   const dex = S.build === 'duel';
+  // Unique table headings; phones show them as labels on each cell (data-th).
+  const uh = ['Item','Base','Req. level','Get it','Need','Cheaper option'];
   // Weapon bases as [label with level requirement, Strength, Dexterity].
   const bases = dex
     ? [['Bastard Sword (5)',9,8],['Ritual Sword (23)',29,21],['Flourished Longsword (33)',39,29],['Claymore (51)',59,42],['Dread Longsword (61)',75,53],['Flamberge (71)',87,62],['Greatsword (73)',114,41],['Khanda (77)',100,71],['Balanced Longsword (79)',104,74]]
     : [['Recurve Bow (16)',0,31],['Dualstring Bow (28)',0,52],['Zealot Bow (39)',0,70],['Tribal Bow (50)',0,89],['Heavy Bow (61)',0,108],['Guardian Bow (77)',0,163],['Obliterator Bow (78)',0,163]];
   $('#p-gear').innerHTML = `<div class="bar">${stageSeg('gear')}<span class="muted">${esc(g.note)}</span></div>
    <div class="grid">${slots}
-   <div class="card wide"><header><h3>Uniques, in order</h3></header><div class="scroll"><table><tr><th>Item</th><th>Base</th><th>Req. level</th><th>Get it</th><th>Need</th><th>Cheaper option</th></tr>
-     ${b.uniques.map(u=>`<tr>${u.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div></div>
+   <div class="card wide"><header><h3>Uniques, in order</h3></header><div class="scroll"><table class="stack"><tr>${uh.map(h=>`<th>${h}</th>`).join('')}</tr>
+     ${b.uniques.map(u=>`<tr>${u.map((v,i)=>`<td data-th="${uh[i]}">${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div></div>
    <div class="card tool"><h3>Is this weapon better?</h3>
      <b class="muted">Equipped</b><div class="row">${field('w1min','Min damage')}${field('w1max','Max damage')}${field('w1aps','Attacks/sec','1.2')}</div>
      <b class="muted">New one</b><div class="row">${field('w2min','Min damage')}${field('w2max','Max damage')}${field('w2aps','Attacks/sec','1.2')}</div>
      <div class="out" id="o-dps"></div><span class="muted">${dex ? 'Add all damage lines on the weapon. Crit and +skill levels are extra, so keep a +levels sword if the gap is small.' : 'For poison, count physical and chaos damage only. Hit size matters more than speed on bosses.'}</span></div>
    <div class="card tool"><h3>${dex ? 'Can I take Giant’s Blood yet?' : 'Can I equip this bow?'}</h3>
      <label class="muted">Base<select id="att-base" data-tool>${bases.map((x,i)=>`<option value="${x[1]},${x[2]}" ${String(TOOLVAL('att-base','x'))===x[1]+','+x[2]?'selected':''}>${esc(x[0])}</option>`).join('')}</select></label>
-     <div class="row">${dex?field('att-str','Your Strength'):''}${field('att-dex','Your Dexterity')}${dex?`<label>Reductions<select id="att-red" data-tool><option value="0.2" ${TOOLVAL('att-red','0.2')==='0.2'?'selected':''}>Manifold Master (20%)</option><option value="0.5" ${TOOLVAL('att-red','')==='0.5'?'selected':''}>+ Vaal choice (50%)</option></select></label>`:''}</div>
+     <div class="row">${dex?field('att-str','Your Strength'):''}${field('att-dex','Your Dexterity')}${dex?`<label class="full">Reductions<select id="att-red" data-tool><option value="0.2" ${TOOLVAL('att-red','0.2')==='0.2'?'selected':''}>Manifold Master (20%)</option><option value="0.5" ${TOOLVAL('att-red','')==='0.5'?'selected':''}>+ Vaal choice (50%)</option></select></label>`:''}</div>
      <div class="out" id="o-att"></div><span class="muted">${dex ? 'Giant’s Blood triples weapon requirements and halves life from Strength.' : 'Bows only need Dexterity (Greatbow also Strength).'}</span></div>
    <div class="card tool"><h3>Am I capped?</h3><p class="muted" style="margin:0">Type the resistances on your character sheet.</p>
      <div class="row">${field('r-f','Fire')}${field('r-c','Cold')}${field('r-l','Lightning')}${field('r-x','Chaos')}</div><div class="out" id="o-res"></div>
