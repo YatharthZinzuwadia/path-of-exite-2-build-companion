@@ -33,3 +33,14 @@ export function upTo(acts: ActId[], act: ActId, table: Partial<Record<ActId, Adv
   for (const id of acts.slice(0, acts.indexOf(act) + 1)) for (const row of table[id] ?? []) rows.set(`${row.build ?? ''}|${row.what}`, row);
   return [...rows.values()];
 }
+
+/** The rows one guide shows, in order. Its own row takes the place of the general row with the same name. */
+export function rowsFor(rows: Advice[], buildId: string): Advice[] {
+  const own = new Map(rows.filter((row) => row.build === buildId).map((row) => [row.what, row]));
+  const general = new Set(rows.filter((row) => !row.build).map((row) => row.what));
+  return rows.flatMap((row) => {
+    if (!row.build) return [own.get(row.what) ?? row];
+    // Already shown where the general row stood.
+    return row.build === buildId && !general.has(row.what) ? [row] : [];
+  });
+}

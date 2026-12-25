@@ -8,6 +8,9 @@ export const ascendancyCheck = (build: Build, row: number) => `asc-${build.id}-$
 
 export const clampLevel = (level: number) => Math.max(1, Math.min(MAX_LEVEL, Math.round(level) || 1));
 
+/** False for levels a guide isn't written for yet. */
+export const isReady = (build: Build, level: number) => level <= (build.readyTo ?? MAX_LEVEL);
+
 export const stageAt = (build: Build, level: number): Stage =>
   build.stages.find((s) => level >= s.from && level <= s.to) ?? build.stages[0];
 

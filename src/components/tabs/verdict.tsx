@@ -1,12 +1,33 @@
 // "Verdict" tab: sourced comparison of the two builds, ladder numbers and sources.
+import Link from 'next/link';
 import { Fragment } from 'react';
-import { BUILDS, buildTitle } from '@/data/builds';
+import { buildTitle } from '@/data/builds';
+import { duel } from '@/data/builds/duel';
+import { monk } from '@/data/builds/monk';
 import { ANSWERS, FACTS, LADDER, LIMITS, SOURCES, VERDICT } from '@/data/compare';
+import { tabHref } from '@/lib/tabs';
+import type { Build, Note } from '@/lib/types';
 
 const Out = ({ url, children }: { url: string; children: string }) => <a href={url} target="_blank" rel="noopener">{children}</a>;
 const Source = (props: { url: string; children: string }) => <li><Out {...props} /></li>;
 
-export function VerdictTab() {
+export function VerdictTab({ build }: { build: Build }) {
+  // The table compares only the Duelist and the Monk. Other builds say why they were chosen.
+  if (build.why) return <Why notes={build.why} title={buildTitle(build)} />;
+  return <Comparison />;
+}
+
+function Why({ title, notes }: { title: string; notes: Note[] }) {
+  return (
+    <div className="card">
+      <header><h2>Why {title}</h2></header>
+      <ul>{notes.map(({ text, source: [url, label] }) => <li key={text}>{text} <Out url={url}>{label}</Out></li>)}</ul>
+      <p className="muted">Not tested in game. The <Link href={tabHref(duel.slug, 'verdict')}>table with the Duelist and the Monk</Link> doesn’t cover this build.</p>
+    </div>
+  );
+}
+
+function Comparison() {
   const most = Math.max(...LADDER.rows.map(([, count]) => count));
   return (
     <>
@@ -47,7 +68,7 @@ export function VerdictTab() {
         <div className="card">
           <header><h2>Sources and assumptions</h2></header>
           <ul>
-            {BUILDS.flatMap((b) => [
+            {[duel, monk].flatMap((b) => [
               <Source key={b.guide} url={b.guide}>{`Maxroll: ${buildTitle(b)}`}</Source>,
               <Source key={b.planner} url={b.planner}>{`${b.cls} planner`}</Source>,
             ])}

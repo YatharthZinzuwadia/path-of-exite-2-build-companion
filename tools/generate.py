@@ -22,6 +22,9 @@ BUILDS = {
     'monk': {'class': 'Monk', 'ascendancy': 'Acolyte of Chayula',
              'stages': ['monk.campaign', 'monk.mapping', 'monk.minmax'], 'stage_levels': {}, 'shared': True,
              'attributes': ['monk.campaign-attributes', 'monk.attributes'], 'class_options': False},
+    'druid': {'class': 'Druid', 'ascendancy': 'Shaman',
+              'stages': ['druid.plants'], 'stage_levels': {}, 'shared': True,
+              'attributes': ['druid.plants-attributes'], 'class_options': True},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.

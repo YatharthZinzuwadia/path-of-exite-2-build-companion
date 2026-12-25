@@ -264,7 +264,7 @@ def passive_card(name, kind, stats, options=()):
 def essence_card(essence, mods):
     """An essence and the modifier it adds to each kind of item."""
     slots = {}
-    for slot, mod in essence.mods.items():
+    for slot, mod in sorted(essence.mods.items()):
         slots.setdefault(clean(mods[mod][1]), []).append(slot)
     return {'kind': 'currency', 'name': essence.name, 'type': 'Essence',
             'sections': [{'title': ', '.join(sorted(on)), 'lines': [text]} for text, on in slots.items()]}
@@ -283,6 +283,10 @@ def campaign_areas():
             # Only one half may list the bosses, and Lua returns the halves in any order.
             entry[3] = entry[3] or items(area.bossVarieties)
     return sorted(areas.values(), key=lambda a: (a[0], a[1], a[2]))
+
+
+# The basic attack has one entry per kind of mace. The guides use the two-handed one.
+SKIP_VARIANTS = {'PlayerDefault1HMace', 'PlayerDefaultMaceMace'}
 
 
 def load_uniques():
@@ -315,7 +319,7 @@ def main():
     gems, supports = {}, {}
     for _, gem in sorted(data.gems.items()):
         effect = data.skills[gem.grantedEffectId]
-        if effect:
+        if effect and gem.variantId not in SKIP_VARIANTS:
             (supports if effect.support else gems).setdefault(gem.name, gem)
     bases = {}
     for file in sorted(Path('Data/Bases').glob('*.lua')):

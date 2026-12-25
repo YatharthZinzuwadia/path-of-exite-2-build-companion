@@ -21,7 +21,7 @@ export function GearTab() {
         {Object.entries(slots).map(([slot, stats]) => (
           <article className="card slot" key={slot}><h2><Named>{slot}</Named></h2><ul>{stats.map((v) => <li key={v}><Named>{v}</Named></li>)}</ul></article>
         ))}
-        <div className="card wide">
+        {build.uniques.length > 0 && <div className="card wide">
           <header><h2>Uniques, in order</h2></header>
           <div className="scroll">
             <table className="stack">
@@ -29,7 +29,7 @@ export function GearTab() {
               <tbody>{build.uniques.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i} data-th={UNIQUE_HEADS[i]}><Named>{String(cell)}</Named></td>)}</tr>)}</tbody>
             </table>
           </div>
-        </div>
+        </div>}
         <WeaponCalc />
         <AttributeCalc />
         <ResistanceCalc />
@@ -89,28 +89,30 @@ function AttributeCalc() {
   const { build, tools, setTool } = useBuild();
   const number = useNumbers();
   const { title, note, multiplier, reductions, bases } = build.attributes;
-  const [baseName, str, dex] = bases[Number(tools.base ?? 0)];
+  const [baseName, str, dex, int = 0] = bases[Number(tools.base ?? 0)];
   const reduction = reductions[Number(tools.reduction ?? 0)]?.[1] ?? 0;
   const need = (base: number) => Math.ceil(base * multiplier * (1 - reduction));
-  // Builds that need no Strength don't ask for it.
-  const usesStr = bases.some(([, s]) => s > 0);
-  const haveStr = usesStr ? number('str') : 0;
-  const haveDex = number('dex');
-  const ok = haveStr >= need(str) && haveDex >= need(dex);
+  // Only ask for the attributes this build needs.
+  const wanted = [
+    { id: 'str', name: 'Strength', short: 'Str', base: str, used: bases.some((b) => b[1] > 0) },
+    { id: 'dex', name: 'Dexterity', short: 'Dex', base: dex, used: bases.some((b) => b[2] > 0) },
+    { id: 'int', name: 'Intelligence', short: 'Int', base: int, used: bases.some((b) => (b[3] ?? 0) > 0) },
+  ].filter(({ used }) => used).map((a) => ({ ...a, need: need(a.base), have: number(a.id) }));
+  // What this base asks for. Attributes it doesn't need are left out.
+  const asked = wanted.filter((a) => a.need > 0);
   return (
     <div className="card tool">
       <h2>{title}</h2>
       <label>Base<select value={tools.base ?? 0} onChange={(e) => setTool('base', e.target.value)}>{bases.map(([name], i) => <option key={name} value={i}>{name}</option>)}</select></label>
       <div className="row">
-        {usesStr && <Field id="str" label="Your Strength" />}
-        <Field id="dex" label="Your Dexterity" />
+        {wanted.map(({ id, name }) => <Field key={id} id={id} label={`Your ${name}`} />)}
         {reductions.length > 0 && (
           <label className="full">Reductions<select value={tools.reduction ?? 0} onChange={(e) => setTool('reduction', e.target.value)}>{reductions.map(([name], i) => <option key={name} value={i}>{name}</option>)}</select></label>
         )}
       </div>
       <div className="out">
-        <Named>{baseName}</Named>: needs about {usesStr && `${need(str)} Str · `}{need(dex)} Dex{' '}
-        {Number.isFinite(haveStr) && Number.isFinite(haveDex) && <Good ok={ok}>{ok ? '✓ Yes' : '✗ Not yet'}</Good>}
+        <Named>{baseName}</Named>: needs about {asked.map((a) => `${a.need} ${a.short}`).join(' · ')}{' '}
+        {asked.every((a) => Number.isFinite(a.have)) && <Good ok={asked.every((a) => a.have >= a.need)}>{asked.every((a) => a.have >= a.need) ? '✓ Yes' : '✗ Not yet'}</Good>}
       </div>
       <span className="muted">{note}</span>
     </div>

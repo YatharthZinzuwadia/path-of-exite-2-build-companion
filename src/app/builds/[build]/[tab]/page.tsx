@@ -14,10 +14,11 @@ import { buildMetadata } from '@/lib/build-metadata';
 import { TABS, type TabId } from '@/lib/tabs';
 
 type Props = PageProps<'/builds/[build]/[tab]'>;
-type OwnPageTab = Exclude<TabId, 'now'>;
+// The Now tab has its own page, and the Verdict tab needs the build.
+type OwnPageTab = Exclude<TabId, 'now' | 'verdict'>;
 
 const CONTENT: Record<OwnPageTab, ComponentType> = {
-  tree: TreeTab, skills: SkillsTab, gear: GearTab, loot: LootTab, campaign: CampaignTab, fight: FightTab, verdict: VerdictTab,
+  tree: TreeTab, skills: SkillsTab, gear: GearTab, loot: LootTab, campaign: CampaignTab, fight: FightTab,
 };
 
 export const dynamicParams = false;
@@ -31,6 +32,7 @@ export default async function BuildTabPage({ params }: Props) {
   const { build: slug, tab } = await params;
   const build = buildBySlug(slug);
   const Content = CONTENT[tab as OwnPageTab];
+  if (build && tab === 'verdict') return <VerdictTab build={build} />;
   if (!build || !Content) notFound();
   return (
     <>

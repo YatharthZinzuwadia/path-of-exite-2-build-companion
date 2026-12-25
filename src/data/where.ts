@@ -24,7 +24,9 @@ const TRADE_SITE: Source = ['https://www.pathofexile.com/trade2', 'Trade site'];
 const TRADING: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poe-2-currency-trading/', 'Trading guide, 13 Dec'];
 const DUEL_GUIDE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'];
 const MONK_GUIDE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
+const DRUID_GUIDE: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
+const GEM_DATA: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Gems.lua', 'Path of Building data'];
 export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-tiers-and-uncut-gems', 'Gem drop levels, 25 Dec'];
 
 /** Lowest area level that drops an uncut gem, by gem level from 1. Spirit gems follow the skill row, from level 4. */
@@ -40,6 +42,8 @@ const lineage = (price: string, from = ''): Where => ({ text: `Buy it at the Cur
 export const ITEMS: Record<string, Where> = {
   Splinterheart: { text: 'Buy it with Instant Buyout at level 16. You need no unlock to buy. It costs about 1 Exalted Orb. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
   Greentusk: { text: 'Buy two with Instant Buyout before level 41. You need no unlock to buy. One costs about 4 Exalted Orbs (poe.ninja, 25 Dec). Can’t pay yet? Use a one-hand sword and buckler, and parry by hand.', map: TRADE_SITE, source: TRADING },
+  'Mace Strike': { text: 'It comes with any two-handed mace.', source: GEM_DATA },
+  'Skeletal Warrior': { text: 'It comes with a Rattling Sceptre. Una in town sells caster weapons.', source: NPCS },
   Blackheart: unique('4 Exalted Orbs'),
   Plaguefinger: unique('13 Exalted Orbs'),
   'Nascent Hope': unique('38 Exalted Orbs'),
@@ -127,6 +131,14 @@ export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }>
     e9: ['Breach, to Xesht. It also unlocks Archon of Chayula', undefined, BREACH],
     a4f: ['Kaom’s Lesson: 30% increased Armour, Evasion and Energy Shield'],
     a4g: ['30% increased Life recovery from flasks'],
+  } },
+  // a4g is derived: the Druid guide doesn't name a pick, both other guides take this one.
+  druid: { source: DRUID_GUIDE, of: {
+    a2b: ['30% increased Charm Charges gained'],
+    a3b: ['25% increased Mana Regeneration Rate'],
+    a4d: ['Tawhoa: +5% lightning resistance. Tasalio: +5% cold resistance. Ngamahu: +5% fire resistance', { light: 5, cold: 5, fire: 5 }],
+    a4f: ['Rakiata’s Lesson: 15% of Armour also applies to elemental damage'],
+    a4g: ['30% increased Life recovery from flasks', undefined, QUEST_DATA],
   } },
 };
 
@@ -466,6 +478,14 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
     act6: [
       'Every better skill gem: raise Poisonburst Arrow.',
       'Level 5 support gems: finish the list of Act 5.',
+    ],
+  },
+  druid: {
+    act1: [
+      'First two Uncut Skill Gems: Entangle and Contagion.',
+      'Spirit gem from the King in the Mists: Ravenous Swarm.',
+      'Level 5 gem from Leitis: Bonestorm. Cut it at level 14.',
+      'Uncut Support Gems, in this order: Rage I, Controlled Destruction, Unleash, Magnified Area I, Rapid Attacks I, Corrosion, Burgeon I, a second Controlled Destruction.',
     ],
   },
 };

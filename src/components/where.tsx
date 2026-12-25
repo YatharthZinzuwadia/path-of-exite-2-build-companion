@@ -5,8 +5,9 @@ import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
 import { CUTS, FREE_GEMS, LOOK, LOOK_SOURCE, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
+import { isReady } from '@/lib/guide';
 import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
-import { gemName, whereOf } from '@/lib/where';
+import { gemName, rowsFor, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
 import { Named } from './preview';
 import { Check, SourceLink } from './ui';
@@ -46,7 +47,7 @@ export function AdviceList({ rows }: { rows: Advice[] }) {
   const fill = (text: string) => <Named currency>{text}</Named>;
   return (
     <dl className="advice">
-      {rows.filter((row) => !row.build || row.build === build.id).map(({ what, act, text, source }) => (
+      {rowsFor(rows, build.id).map(({ what, act, text, source }) => (
         <div key={what}>
           <dt><Named currency>{what}</Named></dt>
           <dd>
@@ -71,9 +72,11 @@ export function ActAdvice({ act, now }: { act: ActId; now?: boolean }) {
   const { build, level, checks, toggle } = useBuild();
   const cuts = CUTS[build.id]?.[act] ?? [];
   const gems = (FREE_GEMS[act] ?? []).filter(({ id, area }) => !now || (!(id in checks) && LEVELS.get(area)!.level <= level + 2));
-  const spare = SPARE[act] ?? [];
-  const missing = MISSING[act] ?? [];
-  const name = ACTS.find(({ id }) => id === act)!.name;
+  const { name, lv } = ACTS.find(({ id }) => id === act)!;
+  // General orders can be wrong for a guide that isn't written this far.
+  const ready = isReady(build, lv[0]);
+  const spare = ready ? SPARE[act] ?? [] : [];
+  const missing = ready ? MISSING[act] ?? [] : [];
   return (
     <>
       {cuts.length > 0 && <div className="card"><header><h2>What to cut your gems into · {name}</h2></header><ol className="steps">{cuts.map((line) => <li key={line}><Named>{line}</Named></li>)}</ol></div>}

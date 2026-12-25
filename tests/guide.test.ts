@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { druid } from '../src/data/builds/druid.ts';
 import { duel } from '../src/data/builds/duel.ts';
 import { monk } from '../src/data/builds/monk.ts';
-import { buttonLock, loadoutNow, lockOf, nextUnlock, stageAt } from '../src/lib/guide.ts';
+import { buttonLock, isReady, loadoutNow, lockOf, nextUnlock, stageAt } from '../src/lib/guide.ts';
 import { cursorForLevel, nextAdds, pointsIn, stateAt } from '../src/lib/passives.ts';
-import type { PathData } from '../src/lib/types.ts';
+import { rowsFor } from '../src/lib/where.ts';
+import type { Advice, PathData } from '../src/lib/types.ts';
 
 const path = JSON.parse(readFileSync(new URL('../src/data/paths/duel.json', import.meta.url), 'utf8')) as PathData;
 
@@ -30,7 +32,7 @@ test('the Now tab only lists gems you can use', () => {
 });
 
 test('no stage asks for more than the 9 skill gems a character can equip', () => {
-  for (const build of [duel, monk]) {
+  for (const build of [duel, monk, druid]) {
     for (const [stage, skills] of Object.entries(build.loadout)) {
       // Skills without a gem tier come from the ascendancy and take no slot.
       const gems = skills.filter(({ s }) => build.skills[s].t > 0);
@@ -51,4 +53,17 @@ test('refunds remove points from the passive path', () => {
   assert.ok(stateAt(path, refund).size < stateAt(path, refund - 1).size);
   assert.equal(pointsIn(stateAt(path, path.act.length - 1)), 120);
   assert.deepEqual(nextAdds(path, path.act.length - 1, 6), []);
+});
+
+test('the Druid swaps to the staff at 14', () => {
+  assert.deepEqual(loadoutNow(druid, 11, {}).map(({ s }) => s), ['Entangle', 'Contagion', 'Mace Strike', 'Skeletal Warrior', 'Ravenous Swarm']);
+  assert.deepEqual(nextUnlock(druid, 11), { level: 14, skills: ['Bonestorm'] });
+  assert.ok(isReady(druid, 15) && !isReady(druid, 16) && isReady(duel, 100));
+});
+
+test('a build row replaces the general row with the same name', () => {
+  const row = (what: string, text: string, build?: string): Advice => ({ what, text, build, source: ['https://example.com', 'x'] });
+  const rows = [row('Orb', 'general'), row('Rune', 'general'), row('Orb', 'own', 'druid'), row('Gem', 'own', 'druid'), row('Gem', 'other', 'monk')];
+  assert.deepEqual(rowsFor(rows, 'druid').map(({ what, text }) => `${what} ${text}`), ['Orb own', 'Rune general', 'Gem own']);
+  assert.deepEqual(rowsFor(rows, 'duel').map(({ what, text }) => `${what} ${text}`), ['Orb general', 'Rune general']);
 });

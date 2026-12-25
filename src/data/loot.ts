@@ -18,6 +18,7 @@ const BENCH: Source = ['https://maxroll.gg/poe2/resources/reforging-bench-guide'
 const RUNEFORGE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/runeforging/', 'Runeforging guide, 23 Dec'];
 const DUEL_PLAN: Source = ['https://maxroll.gg/poe2/planner/jr1ndh02', 'Duelist planner, 21 Dec'];
 const MONK_PLAN: Source = ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'];
+const DRUID: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
 const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
@@ -46,11 +47,14 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
   act1: [
     { build: 'duel', what: 'Uncut Skill Gem', text: 'Raise Bloodied Blade, then Charged Slash. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
     { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow, then Toxic Growth, then Vine Arrow. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
+    { build: 'druid', what: 'Uncut Skill Gem', text: 'Raise Entangle, then Contagion. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
     { build: 'duel', what: 'Uncut Spirit Gem', text: 'Raise Herald of Ash. Don’t cut a second spirit skill: Act 1 gives Spirit for one.', source: SKILLS },
     { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Plague Bearer. Don’t cut a second spirit skill: Act 1 gives Spirit for one.', source: SKILLS },
+    { build: 'druid', what: 'Uncut Spirit Gem', text: 'Raise Ravenous Swarm. Don’t cut a second spirit skill.', source: SKILLS },
     { what: 'Uncut Support Gem', text: 'Keep it. You use level 1 supports again later.', source: SKILLS },
     { what: 'Orbs', text: 'Use Transmute and Augment on the next item that fits. Keep every other orb.', source: LEVELING },
     { what: 'Gold', text: ['Buy a better weapon: check Renly at levels 5, 10 and 15.', 'Buy Greater flasks from Una at level 10.', 'Buy boots with movement speed.'], source: LEVELING },
+    { build: 'druid', what: 'Gold', text: ['Buy a two-handed mace with more damage from Renly at levels 5 and 10.', 'Buy Greater flasks from Una at level 10.', 'Buy boots with movement speed.', 'Level 14: buy a staff with spell damage from Una.'], source: DRUID },
   ],
   act2: [
     { build: 'duel', what: 'Uncut Skill Gem', text: 'Raise Bloodied Blade, then Charged Slash.', source: SKILLS },
@@ -110,6 +114,7 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
     { what: 'The Red Vale · Uncut Skill Gem (level 2)', text: 'Raise your main attack.', source: SUPPLY_LIST },
     { build: 'duel', what: 'The Grim Tangle · Uncut Skill Gem (level 3)', text: 'Cut Infernal Cry at level 6.', source: SUPPLY_LIST },
     { build: 'monk', what: 'The Grim Tangle · Uncut Skill Gem (level 3)', text: 'Cut Vine Arrow at level 6.', source: SUPPLY_LIST },
+    { build: 'druid', what: 'The Grim Tangle · Uncut Skill Gem (level 3)', text: 'Raise Entangle at level 6.', source: SUPPLY_LIST },
     { what: 'Cemetery of the Eternals · Regal Orb', text: 'Use it on a magic weapon with two good modifiers. None? Keep it.', source: SUPPLY_LIST },
     { what: 'Tomb of the Consort · Amulet', text: 'Wear it if it is better. If not, sell it to Renly.', source: SUPPLY_LIST },
     { what: 'Mausoleum of the Praetor · Lesser Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
@@ -120,6 +125,9 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
     { what: 'The Manor Ramparts · Uncut Skill Gem (level 5)', text: 'Raise your main attack at level 14.', source: SUPPLY_LIST },
     { build: 'duel', what: 'Ogham Manor · Orb of Alchemy', text: 'Keep it for a white Rippled Longsword at level 16.', source: SUPPLY_LIST },
     { build: 'monk', what: 'Ogham Manor · Orb of Alchemy', text: 'Keep it for a white Recurve Bow at level 16. Have Splinterheart already? Keep the orb.', source: SUPPLY_LIST },
+    { build: 'druid', what: 'Mausoleum of the Praetor · Lesser Rune', text: 'Iron: keep it for your staff at level 14. Any other goes in armour.', source: SUPPLY_LIST },
+    { build: 'druid', what: 'Ogham Village · Artificer’s Orb', text: 'Use it on your staff. No staff yet? Keep it until level 14.', source: SUPPLY_LIST },
+    { build: 'druid', what: 'Ogham Manor · Orb of Alchemy', text: 'Use it on a white staff. Wear it if it has more spell damage.', source: SUPPLY_LIST },
   ],
   act2: [
     { what: 'Vastiri Outskirts, The Halani Gates, The Bone Pits · Exalted Orb', text: 'Keep all three.', source: SUPPLY_LIST },
@@ -221,6 +229,12 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { what: 'Belt', text: 'Rawhide Belt. It has charm slots.', source: POB },
     { build: 'duel', what: 'Armour', text: 'Rusted Greathelm, Fur Plate, Stocky Mitts, Rough Greaves. Look for life and resistances.', source: POB },
     { build: 'monk', what: 'Armour', text: 'Any evasion or energy shield piece with life and resistances.', source: POB },
+    { build: 'druid', what: 'Set I, to level 13', text: ['Rattling Sceptre: it brings the skeletons.', 'Twig Focus. Level 10: Antler Focus (17 Int).'], source: POB },
+    { build: 'druid', what: 'Set II, to level 13', text: 'Oak Greathammer (11 Str). Skip the Forge Maul: 23 Strength is too much.', source: POB },
+    { build: 'druid', what: 'Weapon from level 14', text: 'The staff with the most spell damage. Ashen Staff needs no attributes.', source: POB },
+    { build: 'druid', what: 'Rings', text: ['Level 1: Lazuli Ring. It adds mana.', 'Level 8: Ruby Ring (fire).', 'Level 12: Sapphire Ring (cold), for Count Geonor.'], source: POB },
+    { build: 'druid', what: 'Amulet', text: 'Level 8: Lapis Amulet. You need its Intelligence for Bonestorm (28 Int).', source: POB },
+    { build: 'druid', what: 'Armour', text: 'Any piece with life and resistances.', source: DRUID },
   ],
   act2: [
     { build: 'duel', what: 'Weapon', text: ['Level 16: Rippled Longsword (21 Str, 16 Dex).', 'Level 23: Ritual Sword (29 Str, 21 Dex).', 'Level 27: Arced Blade (33 Str, 24 Dex).'], source: POB },
@@ -286,6 +300,9 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'Transmute or Regal', text: 'Disenchant items at Una. Magic items give Transmute shards, rare items give Regal shards. 10 shards make 1 orb.', source: SALVAGE },
     { what: 'An Artificer’s Orb', text: ['Collect the league supplies in Ogham Village.', 'Salvage gear with sockets at Renly’s bench: 10 sockets make 1 orb.'], source: SALVAGE },
     { what: 'A rune', text: 'Open the chest next to Renly’s tools in Ogham Village. Swap the Blank Rune with Renly for a Lesser Iron Rune and put it in your weapon.', source: CAMPAIGN },
+    { build: 'druid', what: 'A better weapon', text: ['Mace: check Renly at levels 5 and 10.', 'Sceptre, focus or staff: check Una after every level-up.', 'None there? Gamble for it at Finn.'], source: NPCS },
+    { build: 'druid', what: 'A ring', text: 'Take the Lazuli Ring at the Ancient Ruins grave site in the Cemetery of the Eternals.', source: TIPS },
+    { build: 'druid', what: 'A rune', text: 'Open the chest next to Renly’s tools in Ogham Village. Swap the Blank Rune with Renly for a Lesser Iron Rune and put it in your staff.', source: CAMPAIGN },
   ],
   act2: [
     missingGem('Risu'),
@@ -370,6 +387,14 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Lesser Essence of Insulation, Thawing, Grounding', act: 'Use', text: 'On a magic ring or armour, for your lowest resistance: fire, cold, lightning.', source: POB },
     { what: 'Lesser Essence of the Infinite', act: 'Use', text: 'On a magic ring or amulet, when you lack attributes for an item.', source: LEVELING },
     { what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: ['The same day. Resin: weapon or quiver. Thread: armour or belt. Oil: ring or amulet.', 'Take the item off. Right-click the metal, then left-click the item.', 'Pick physical damage on a weapon, life on everything else.', 'Reforge it at Varric’s bench.'], source: FORGE },
+    { build: 'druid', what: 'Orb of Alchemy', act: 'Use', text: 'On a white staff, from level 14.', source: LEVELING },
+    { build: 'druid', what: 'Artificer’s Orb', act: 'Use', text: 'On your staff until it has 2 sockets, then on body armour. Keep it until you have the staff.', source: LEVELING },
+    { build: 'druid', what: 'Iron Rune', act: 'Use', text: 'In your staff: each adds 25% spell damage. Keep it until level 14.', source: POB },
+    { build: 'druid', what: 'Gemcutter’s Prism', act: 'Keep', text: 'It is for Sunder at level 52.', source: LEVELING },
+    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Keep', text: 'It is for Bonestorm in Act 2.', source: SKILLS },
+    { build: 'druid', what: 'Blacksmith’s Whetstone', act: 'Keep', text: 'It is for your mace at level 52. It does nothing for spells.', source: LEVELING },
+    { build: 'druid', what: 'Lesser Essence of Abrasion', act: 'Use', text: 'On your magic two-handed mace. From level 14, sell it at the Currency Exchange.', source: POB },
+    { build: 'druid', what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: ['The same day. Resin: two-handed mace. Thread: armour or belt. Oil: ring or amulet.', 'Take the item off. Right-click the metal, then left-click the item.', 'Pick physical damage on the mace, life on everything else.', 'Reforge it at Varric’s bench.'], source: FORGE },
   ],
   act2: [
     { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Charged Slash, then put Volt in the third socket.', source: SKILLS },

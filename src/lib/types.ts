@@ -26,7 +26,7 @@ export type Where = { text: string; area?: string; source: Source; map?: Source 
 export type FreeGem = Where & { id: string; area: string; kind: 'skill' | 'spirit' | 'support'; level?: number };
 /** One area on the way through an act. */
 export type Stop = { area: string; how: string; side?: boolean; wp?: boolean };
-/** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... A list is done step by step. build limits it to one guide. */
+/** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... A list is done step by step. build limits it to one guide, where it replaces the general row of the same name. */
 export type Advice = { what: string; act?: string; text: string | string[]; source: Source; build?: string };
 
 export type Build = {
@@ -39,6 +39,8 @@ export type Build = {
   ascendancy: string;
   name: string;
   pick: boolean;
+  /** Last level this guide is written for. Leave out once it is complete. */
+  readyTo?: number;
   facts: [label: string, value: string][];
   planner: string;
   guide: string;
@@ -66,6 +68,8 @@ export type Build = {
   ascNotes?: Record<number, Note>;
   /** Where the build and its gem data come from. */
   sources: Source[];
+  /** Why this build was chosen, for builds the Verdict comparison doesn't cover. */
+  why?: Note[];
   fightNote: string;
   weaponNote: string;
   attributes: {
@@ -74,7 +78,7 @@ export type Build = {
     /** Multiplies the requirement before reductions. Above 1 also asks for Strength. */
     multiplier: number;
     reductions: [label: string, share: number][];
-    bases: [label: string, str: number, dex: number][];
+    bases: [label: string, str: number, dex: number, int?: number][];
   };
 };
 

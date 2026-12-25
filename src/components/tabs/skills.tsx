@@ -60,7 +60,7 @@ export function SkillsTab() {
             </table>
           </div>
           {Object.entries(build.ascNotes ?? {}).map(([row, note]) => <SideNote key={row} note={note} />)}
-          <p className="muted">{build.mastery} <Named>{build.anoint}</Named></p>
+          {(build.mastery || build.anoint) && <p className="muted">{build.mastery} <Named>{build.anoint}</Named></p>}
         </div>
       </div>
       <SourceLine sources={build.sources} />

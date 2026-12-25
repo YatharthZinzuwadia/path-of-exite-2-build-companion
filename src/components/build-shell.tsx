@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
-import { actIndex, MAX_LEVEL, stageAt } from '@/lib/guide';
+import { actIndex, isReady, MAX_LEVEL, stageAt } from '@/lib/guide';
 import { TABS, tabHref } from '@/lib/tabs';
 import type { Build, BuildSummary } from '@/lib/types';
 import { BuildProvider, useBuild } from './build-context';
@@ -35,9 +35,17 @@ export function BuildShell({ build, builds, children }: { build: Build; builds: 
             </nav>
           </div>
         </header>
-        <main className="wrap progress-dependent"><PreviewProvider>{children}</PreviewProvider></main>
+        <main className="wrap progress-dependent"><NotReady /><PreviewProvider>{children}</PreviewProvider></main>
       </div>
     </BuildProvider>
+  );
+}
+
+/** Warns when the character is past the part of the guide that is written. */
+function NotReady() {
+  const { build, level } = useBuild();
+  return !isReady(build, level) && (
+    <p className="note">This guide is written up to level {build.readyTo}. The rest is being added. Until then, keep the level {build.readyTo} setup and follow the passive order.</p>
   );
 }
 
