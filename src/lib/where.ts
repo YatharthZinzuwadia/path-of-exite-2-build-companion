@@ -1,7 +1,7 @@
 // Works out where an uncut gem comes from.
 import AREAS from '../data/areas.json' with { type: 'json' };
 import { FREE_GEMS, GEM_DROPS, ITEMS, SKILL_AREAS, SUPPORT_AREAS } from '../data/where.ts';
-import type { FreeGem, PreviewCard, Where } from './types.ts';
+import type { ActId, Advice, FreeGem, PreviewCard, Where } from './types.ts';
 
 const KIND = { skill: 'Uncut Skill Gem', spirit: 'Uncut Spirit Gem', support: 'Uncut Support Gem' };
 export const gemName = ({ kind, level }: Pick<FreeGem, 'kind' | 'level'>) => `${KIND[kind]}${level ? ` (level ${level})` : ''}`;
@@ -23,4 +23,11 @@ export function whereOf(card: PreviewCard, supportLevel = 0): Where | undefined 
   if (!first) return undefined;
   const drops = `${gemName({ kind, level })} drops from ${first[2]} (Act ${first[0]}, area level ${first[1]}) onwards.`;
   return { text: free ? `${drops} Free one in ${free.area}: ${free.text}` : drops, source: GEM_DROPS };
+}
+
+/** The orders of an act plus those of earlier acts, unless a later row for the same thing replaces them. */
+export function upTo(acts: ActId[], act: ActId, table: Partial<Record<ActId, Advice[]>>): Advice[] {
+  const rows = new Map<string, Advice>();
+  for (const id of acts.slice(0, acts.indexOf(act) + 1)) for (const row of table[id] ?? []) rows.set(`${row.build ?? ''}|${row.what}`, row);
+  return [...rows.values()];
 }

@@ -228,10 +228,9 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
     ],
     act2: [
       'Level 7 gem from Zarka (The Halani Gates): Skewer. Cut it at level 22.',
-      'First two level 2 support gems: Volt, then Raging Cry.',
+      'First two level 2 support gems: Raging Cry, then Volt. Volt needs the third socket of Charged Slash.',
       'Next support gem: a second Rapid Attacks I, for Skewer.',
       'Spirit gem from The Lost City: War Banner. Switch it on at level 41.',
-      'Leave every third socket empty until your first Lesser Jeweller’s Orb, from the Buried Shrines.',
     ],
     act3: [
       'Gem from Oswald (The Molten Vault): Eviscerate. Cut it at level 41. Does it read level 10? Use your first level 11 drop instead, from the Temple of Kopec onwards.',
