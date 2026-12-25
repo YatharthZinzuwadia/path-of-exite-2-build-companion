@@ -3,6 +3,7 @@
 import type { ActId, Advice, Source } from '../lib/types.ts';
 import { NPCS } from './where.ts';
 
+const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
 /** The same three steps in every act; only the trader changes. */
@@ -23,6 +24,16 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'Flasks', text: 'Loot the cauldron in the Witch Hut (The Grelwood) for a free life and mana flask.', source: TIPS },
     { what: 'A ring', text: 'Take the free ring at the Ancient Ruins grave site in the Cemetery of the Eternals.', source: TIPS },
     { what: 'A rune', text: 'Open the chest next to Renly’s tools in Ogham Village. Swap the Blank Rune with Renly in town.', source: TIPS },
+  ],
+  act2: [
+    missingGem('Risu'),
+    { what: 'A better weapon', text: ['Check Shambrin after every level-up.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Risu.'], source: ACT2 },
+    { what: 'A ring', text: 'Clear the Elemental Offering room before the boss in the Buried Shrines. Take the ring for your lowest resistance.', source: ACT2 },
+    { what: 'An amulet', text: 'Survive the ambush at the abandoned shrine in Keth.', source: ACT2 },
+    { what: 'A jewel', text: 'Kill the rare beetle in the long hallway of The Lost City (Ninth Treasure of Keth).', source: ACT2 },
+    { what: 'A rune', text: 'Loot the Titan’s Sword in The Titan Grotto.', source: ACT2 },
+    { what: 'An Artificer’s Orb', text: 'Open the Faridun War Cache after a bridge in the Mawdun Quarry. A second one lies with The Unremembered, a skeleton at the edge of Deshar.', source: ACT2 },
+    { what: 'The Salvage Bench', text: 'Missed Renly’s tools in Act 1? Get them in the Mawdun Quarry.', source: ACT2 },
   ],
 };
 

@@ -5,6 +5,8 @@ import type { ActId, Advice, FreeGem, Source, Stop, Where } from '../lib/types.t
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
 const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/', 'Act 1 guide, 12 Dec'];
 const ACT1_DATA: Source = ['https://poe2db.tw/us/Act_1', 'Act 1 game data'];
+const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
+const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
 export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-tiers-and-uncut-gems', 'Gem drop levels, 25 Dec'];
@@ -14,7 +16,9 @@ export const SKILL_AREAS = [1, 4, 7, 11, 15, 19, 23, 27, 32, 37, 42, 47, 53, 59,
 export const SUPPORT_AREAS = [1, 16, 33, 45, 55];
 
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
-export const ITEMS: Record<string, Where> = {};
+export const ITEMS: Record<string, Where> = {
+  Splinterheart: { text: 'No boss drops it for certain. Use every Orb of Chance on a white Recurve Bow: it becomes Splinterheart or is destroyed. Until then, wear your bow with the highest physical damage.', source: ['https://exiledb.com/tools/chance', 'Orb of Chance results, 1.0.0'] },
+};
 
 /** Campaign checklist items, by their saved id. area is a name in areas.json. */
 export const TASKS: Record<string, Where> = {
@@ -25,6 +29,11 @@ export const TASKS: Record<string, Where> = {
   a1e: { area: 'Ogham Farmlands', text: 'Inside a village hut. Bring the lute to Una in town.', source: ACT1 },
   a1f: { area: 'Ogham Manor', text: 'On the first floor. Read the Psalm of Madness, kill Candlemass, then use the essence for +20 life.', source: ACT1 },
   a1g: { area: 'Mausoleum of the Praetor', text: 'Free Varric from the prison caravan in Clearfell. In the Mausoleum, follow the Rite of Blood marker, click the switch on the pillar outside the Blood Basin room, use the basin and kill the Sanguar Acolyte. Bring the hammer to Varric in town.', source: LEAGUE },
+  a2a: { area: 'Keth', text: 'In an underground pit with a checkpoint. Kill her, then right-click the Book of Specialisation.', source: ACT2 },
+  a2b: { area: 'Valley of the Titans', text: 'Kill monsters in The Bone Pits until the Sun Clan Relic drops, and in Keth until the Kabala Clan Relic drops. Put both on the Relic Altar near the waypoint.', source: ACT2 },
+  a2c: { area: 'Deshar', text: 'Loot the Final Letter from the corpse of Fallen Dekhara. Bring it to Shambrin in the caravan.', source: ACT2 },
+  a2d: { area: 'The Spires of Deshar', text: 'Pray at the shrine of the Sisters of Garukhan. The statues around you attack.', source: ACT2 },
+  a2e: { area: 'Trial of the Sekhemas', text: 'Kill Balbala behind the Ancient Passage door in the Traitor’s Passage and take her Barya. Use it at the trial, next to the caravan. Clear floor 1 and kill Rattlecage.', source: TRIAL },
 };
 
 /** Uncut gems every character gets for free. Ids are saved when ticked: never change them. */
@@ -45,6 +54,18 @@ export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
     { id: 'g1m', area: 'Ogham Village', kind: 'skill', level: 5, text: 'Kill The Executioner, free the prisoner, then talk to Leitis in town.', source: TIPS },
     { id: 'g1n', area: 'The Manor Ramparts', kind: 'support', level: 1, text: 'Cut down the Hanged Man at the Gallows.', source: TIPS },
     { id: 'g1o', area: 'Ogham Manor', kind: 'support', text: 'Kill Count Geonor.', source: ACT1_DATA },
+  ],
+  act2: [
+    { id: 'g2a', area: 'Vastiri Outskirts', kind: 'skill', level: 5, text: 'Kill Rathbreaker, then talk to Zarka.', source: TIPS },
+    { id: 'g2b', area: "Traitor's Passage", kind: 'skill', level: 6, text: 'Open the Bell Chest.', source: TIPS },
+    { id: 'g2c', area: 'The Halani Gates', kind: 'skill', level: 7, text: 'Kill Jamanra, the Risen King, then talk to Zarka.', source: TIPS },
+    { id: 'g2d', area: 'The Bone Pits', kind: 'support', level: 2, text: 'Take the Mastodon Tusks of Iktab and Ekbab. Bring them to Zarka.', source: TIPS },
+    { id: 'g2e', area: 'Mastodon Badlands', kind: 'support', text: 'Find the effigy at the Shrine of Bones.', source: TIPS },
+    { id: 'g2f', area: 'The Lost City', kind: 'spirit', level: 6, text: 'Open the sarcophagus in the Golden Tomb. Scarabs ambush you.', source: TIPS },
+    { id: 'g2g', area: 'Buried Shrines', kind: 'support', level: 2, text: 'Kill Azarian. Bring the Essence of Water to Zarka.', source: TIPS },
+    { id: 'g2h', area: 'The Titan Grotto', kind: 'support', level: 2, text: 'Kill Zalmarath. Bring the Flame Ruby to Zarka.', source: TIPS },
+    { id: 'g2i', area: 'Path of Mourning', kind: 'support', level: 2, text: 'Find the Hushed Urn.', source: TIPS },
+    { id: 'g2j', area: 'Trial of the Sekhemas', kind: 'spirit', text: 'Kill Rattlecage for the first time.', source: TIPS },
   ],
 };
 
@@ -67,6 +88,25 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'The Manor Ramparts', wp: true, how: 'From Ogham Village.' },
     { area: 'Ogham Manor', wp: true, how: 'From the Ramparts.' },
   ] },
+  act2: { source: ACT2, stops: [
+    { area: 'Vastiri Outskirts', how: 'You start here. The caravan (town) follows after Rathbreaker.' },
+    { area: 'Mawdun Quarry', how: 'Desert Map in the caravan.' },
+    { area: 'Mawdun Mine', how: 'From the Quarry. Free Risu here: she opens gambling and the Currency Exchange.' },
+    { area: "Traitor's Passage", how: 'Desert Map, after you find the Halani Gates closed.' },
+    { area: 'The Halani Gates', how: 'Through the Traitor’s Passage.' },
+    { area: 'Trial of the Sekhemas', wp: true, side: true, how: 'Next to the caravan. Bring Balbala’s Barya.' },
+    { area: 'Mastodon Badlands', how: 'Desert Map.' },
+    { area: 'The Bone Pits', how: 'From the Badlands.' },
+    { area: 'Keth', how: 'Desert Map.' },
+    { area: 'The Lost City', how: 'From Keth.' },
+    { area: 'Buried Shrines', how: 'From The Lost City.' },
+    { area: 'Valley of the Titans', wp: true, how: 'Desert Map.' },
+    { area: 'The Titan Grotto', how: 'From the Valley.' },
+    { area: 'Deshar', how: 'Desert Map, after you sound the Horn.' },
+    { area: 'Path of Mourning', how: 'From Deshar.' },
+    { area: 'The Spires of Deshar', how: 'From the Path of Mourning.' },
+    { area: 'Dreadnought', how: 'Desert Map.' },
+  ] },
 };
 
 /** Who does what in each town. */
@@ -77,6 +117,13 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Finn', text: 'Gambling for unidentified gear, and the Currency Exchange.', source: NPCS },
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
     { what: 'Varric', text: 'Reforging Bench, after Forged in Blood.', source: LEAGUE },
+  ],
+  act2: [
+    { what: 'Shambrin', text: 'Weapons and armour.', source: ACT2 },
+    { what: 'Zarka', text: 'Flasks, jewellery, charms and caster weapons. Disenchants items into orb shards.', source: ACT2 },
+    { what: 'Risu', text: 'Gambling and the Currency Exchange, once you free her in the Mawdun Mine.', source: ACT2 },
+    { what: 'Sekhema Asala', text: 'Weapons and armour. Buy back what you sold by mistake.', source: ACT2 },
+    { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: ACT2 },
   ],
 };
 
@@ -90,6 +137,12 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Uncut Support Gems, in this order: Rage I, Rapid Attacks I, Elemental Armament I, Lightning Attunement, Tireless.',
       'Volt and Raging Cry need a level 2 support gem. They wait for Act 2.',
     ],
+    act2: [
+      'Level 7 gem from Zarka (The Halani Gates): Skewer. Cut it at level 22.',
+      'First two level 2 support gems: Volt, then Raging Cry.',
+      'Next support gem: a second Rapid Attacks I, for Skewer.',
+      'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
+    ],
   },
   monk: {
     act1: [
@@ -99,6 +152,14 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Spirit gem from the King in the Mists: Plague Bearer.',
       'Uncut Support Gems, in this order: Escalating Poison, Prolonged Duration I, Swift Affliction I, Concentrated Area, a second Escalating Poison, Magnified Area I.',
       'Bursting Plague needs a level 2 support gem. It waits for Act 2.',
+    ],
+    act2: [
+      'Level 7 gem from Zarka (The Halani Gates): Gas Arrow. Cut it at level 22.',
+      'No Vine Arrow yet? Cut it from the level 5 gem from Zarka (Vastiri Outskirts).',
+      'Level 2 support gems, in this order: Bursting Plague, Deadly Poison I, Persistent Ground I, Encroaching Ground.',
+      'First Uncut Spirit Gem of level 8 or higher, from Deshar onwards: Herald of Plague. Cut it at level 26.',
+      'Leave the sockets of Into the Breach empty. Its supports need level 3 gems, from Act 3.',
+      'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
     ],
   },
 };
