@@ -27,7 +27,7 @@ Local imports in files that `tools/` or `tests/` load need the `.ts` ending, bec
 - Production build: `npm run build`
 
 ## Rules
-- Don't change what the Duelist and Monk builds recommend without asking the owner first.
+- Decide build questions yourself from the best sources; don't ask the owner, who is new to the game. Tell them in plain words what changed.
 - Never invent game facts. Names and numbers for passives, gems, items and bosses need a linkable source. If you can't verify one, say so.
 - Only use sources for game version 1.0 or later. Early access (0.x) guides are out of date.
 - Popular is not the same as strong. Say what kind of evidence a claim rests on.

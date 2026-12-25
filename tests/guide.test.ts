@@ -29,10 +29,19 @@ test('the Now tab only lists gems you can use', () => {
   assert.deepEqual(loadoutNow(duel, 1, {}).map((x) => x.s), ['Bloodied Blade', 'Charged Slash']);
 });
 
-test('the Monk keeps casting Despair while mapping', () => {
-  assert.ok(monk.loadout.map.some((x) => x.s === 'Despair'));
-  assert.equal(monk.rot.map.Bosses[0][0], 'Despair');
-  // The campaign already sockets it inside Blasphemy, so it isn't announced as a new gem.
+test('no stage asks for more than the 9 skill gems a character can equip', () => {
+  for (const build of [duel, monk]) {
+    for (const [stage, skills] of Object.entries(build.loadout)) {
+      // Skills without a gem tier come from the ascendancy and take no slot.
+      const gems = skills.filter(({ s }) => build.skills[s].t > 0);
+      assert.ok(gems.length <= 9, `${build.id} ${stage}: ${gems.length}`);
+    }
+  }
+});
+
+test('the Monk swaps Gas Arrow for Despair at 90', () => {
+  assert.ok(!monk.loadout.map.some(({ s }) => s === 'Despair'));
+  assert.ok(monk.loadout.max.some(({ s }) => s === 'Despair') && !monk.loadout.max.some(({ s }) => s === 'Gas Arrow'));
   assert.deepEqual(nextUnlock(monk, 40), { level: 65, skills: ['Ghost Dance'] });
 });
 

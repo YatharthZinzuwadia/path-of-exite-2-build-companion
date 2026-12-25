@@ -461,7 +461,7 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Level 14 gem from Elwynian: raise Poisonburst Arrow.',
       'Spirit from the Gemcrust Skull: switch on Wind Dancer. Not cut yet? Cut it now.',
       'First level 5 support gem: Chaos Mastery, for Plague Bearer.',
-      'Next level 5 support gems, in this order: Long Fuse II, Stoicism II, a second Chaos Mastery, Heightened Curse, Blinding Potency, Life Leech III, Persistent Ground II, Rage III. They are for the level 65 setup.',
+      'Next level 5 support gems, in this order: Long Fuse II, Stoicism II, a second Chaos Mastery, Remnant Resonance, Blinding Potency, Life Leech III, Persistent Ground II, Rage III. They are for the level 65 setup.',
     ],
     act6: [
       'Every better skill gem: raise Poisonburst Arrow.',

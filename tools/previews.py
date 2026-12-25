@@ -279,7 +279,9 @@ def campaign_areas():
         # Campaign areas have ids like G1_2 and G2_town; two halves of one area share its name.
         if re.match(r'G\d_(?!WorldMap)', key):
             town = key.endswith('_town')
-            areas.setdefault((area.act, area.baseName), [area.act, 0 if town else area.level, area.baseName, items(area.bossVarieties)])
+            entry = areas.setdefault((area.act, area.baseName), [area.act, 0 if town else area.level, area.baseName, []])
+            # Only one half may list the bosses, and Lua returns the halves in any order.
+            entry[3] = entry[3] or items(area.bossVarieties)
     return sorted(areas.values(), key=lambda a: (a[0], a[1], a[2]))
 
 

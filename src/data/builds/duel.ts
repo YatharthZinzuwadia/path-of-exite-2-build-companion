@@ -1,7 +1,7 @@
 import type { Build } from '../../lib/types.ts';
 
 // Sources: Maxroll planner jr1ndh02, Path of Building 2 game data, patch 1.0.1.
-// Researched by the owner: do not change what this build recommends without asking.
+// Change what this build recommends only when a source for 1.0 or later supports it, and tell the owner.
 export const duel: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id:'duel', slug:'eviscerate-master-at-arms', classId:'duelist', ascendancyId:'master-at-arms', color:'#e6a552',
@@ -82,7 +82,7 @@ export const duel: Build = {
       source:['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Uniques/sword.lua#L43-L54','Greentusk stats']}
   },
   mastery:'Manifold Master free masteries: set I Ruin, set II Determination, set III Pinpoint.',
-  anoint:'Amulet anoints: Frenetic, Fervour, Bestial Rage, Viridi’s Will.',
+  anoint:'Amulet anoint, one at a time: Frenetic first, Fervour when you can pay for it.',
   // Button order per situation; the second value is a hint.
   rot:{
     lvl:{

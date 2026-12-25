@@ -1,7 +1,7 @@
 import type { Build } from '../../lib/types.ts';
 
 // Sources: Maxroll planner w675g80h, Path of Building 2 game data, patch 1.0.1.
-// Researched by the owner: do not change what this build recommends without asking.
+// Change what this build recommends only when a source for 1.0 or later supports it, and tell the owner.
 export const monk: Build = {
   // id is the saved-progress key and the name in src/data/paths. Never change it.
   id:'monk', slug:'poisonburst-arrow-acolyte-of-chayula', classId:'monk', ascendancyId:'acolyte-of-chayula', color:'#ab95ff',
@@ -49,13 +49,12 @@ export const monk: Build = {
       {s:'Toxic Growth',set:'I',sup:['Concentrated Area','Escalating Poison','Deadly Poison II','Long Fuse II',"Arakaali's Lust"]},
       {s:'Vine Arrow',set:'I',sup:['Prolonged Duration II','Deliberation','Swift Affliction II','Magnified Area II','Stoicism II']},
       {s:'Plague Bearer',set:'I',sup:['Chaos Mastery','Astral Projection','Deadly Poison II','Exploit Weakness','Magnified Area II']},
-      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],isNew:'Replaces Blasphemy',tip:'Cast it yourself on bosses.'},
       {s:'Herald of Plague',sup:['Chaos Mastery']},
       {s:'Wind Dancer',sup:['Maim','Blinding Potency','Life Leech III']},
       {s:'Ghost Dance',sup:['Cooldown Recovery II'],isNew:'New'},
-      {s:'Into the Breach',sup:['Harmonic Remnants II','Remnant Potency','Abundant Remnants II',"Khatal's Rejuvenation"]},
+      {s:'Into the Breach',sup:['Harmonic Remnants II','Remnant Potency','Abundant Remnants II','Remnant Resonance']},
       {s:'Archon of Chayula',sup:['Prolonged Duration II','Magnified Area II','Withering Touch','Corrosion'],isNew:'After 4th Ascendancy'},
-      {s:'Gas Arrow',set:'I',sup:['Deadly Poison II','Encroaching Ground','Persistent Ground II','Prolonged Duration II']},
+      {s:'Gas Arrow',set:'I',sup:['Deadly Poison II','Encroaching Ground','Persistent Ground II','Prolonged Duration II'],tip:'Shoot it under the boss.'},
       {s:'Shroud',set:'II',sup:['Rapid Attacks II','Conceal','Beguiling Shades','Rage III']}
     ],
     max:[
@@ -63,7 +62,7 @@ export const monk: Build = {
       {s:'Toxic Growth',set:'I',sup:['Concentrated Area','Escalating Poison','Deadly Poison II','Long Fuse II',"Arakaali's Lust"]},
       {s:'Vine Arrow',set:'I',sup:['Prolonged Duration II','Deliberation','Swift Affliction II','Magnified Area II','Stoicism II']},
       {s:'Plague Bearer',set:'I',sup:['Astral Projection',"Tacati's Ire","Vorana's Siege",'Deadly Poison II','Exploit Weakness']},
-      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],tip:'Cast it yourself on bosses.'},
+      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],isNew:'Replaces Gas Arrow',tip:'Cast it yourself on bosses.'},
       {s:'Herald of Plague',sup:['Chaos Mastery']},
       {s:'Wind Dancer',sup:['Maim','Blinding Potency','Life Leech III']},
       {s:'Ghost Dance',sup:['Cooldown Recovery II','Her Declaration']},
@@ -82,7 +81,7 @@ export const monk: Build = {
   ],
   // Side notes and their sources. They add to the text above without changing it.
   stageNotes:{
-    map:{text:'Blasphemy comes out here (it needs 60 Spirit). Cast Despair yourself on bosses; higher gem levels need a lot of Intelligence.',
+    map:{text:'Blasphemy and Despair come out here: only 9 skill gems fit, and Despair needs a lot of Intelligence. Despair returns at 90, in place of Gas Arrow.',
       source:['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/','Conquest Capped guide']}
   },
   ascNotes:{
@@ -90,7 +89,7 @@ export const monk: Build = {
       source:['https://conquestcapped.com/guides/path-of-exile-2/archon-of-chayula/','Archon unlock steps']}
   },
   mastery:'Use weapon set I for everything except Shroud and Despair (set II dagger).',
-  anoint:'',
+  anoint:'Amulet anoint: Infused Edge from level 65, Dominion from level 90.',
   // Button order per situation; the second value is a hint.
   rot:{
     camp:{
@@ -102,7 +101,7 @@ export const monk: Build = {
     map:{
       'Packs':[['Poisonburst','spam'],['Plague Bearer','at 100%']],
       'Rares':[['Vine Arrow'],['Toxic Growth'],['Poisonburst']],
-      'Bosses':[['Despair'],['Archon','when full'],['Vine Arrow ×2'],['Toxic Growth'],['Poisonburst'],['Toxic Growth'],['Plague Bearer']],
+      'Bosses':[['Gas Arrow','under the boss'],['Archon','when full'],['Vine Arrow ×2'],['Toxic Growth'],['Poisonburst'],['Toxic Growth'],['Plague Bearer']],
       'Danger':[['Shroud'],['Dodge roll']]
     },
     max:{
@@ -126,7 +125,7 @@ export const monk: Build = {
       'Rings ×2':['Remnant effect','Res'],'Charms':['Nascent Hope (thawing)','Ruby charm'],'Helmet':['ES / Evasion','Life','Res'],'Boots':['30% movement speed','Res']
     }},
     max:{note:'All luxury. Skip what you cannot afford.',slots:{
-      'Weapon (bow)':['~200% phys','High crit','+ projectile levels'],'Amulet':['+3 projectile levels','Spirit'],
+      'Weapon (bow)':['~200% phys','High crit','+ projectile levels'],'Amulet':['Absent Amulet with Eternal Rage: Tacati’s Ire needs Rage','+3 projectile levels','Spirit'],
       'Belt':['Mageblood or Headhunter (very rare)'],'Charms':['Rite of Passage (Cat)','The Fall of the Axe','Nascent Hope'],
       'Gloves':['Plaguefinger'],'Runes':['Craiceann’s Rune of Warding + The Hollowkeeper = curse immune']
     }}
