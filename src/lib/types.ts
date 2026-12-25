@@ -9,8 +9,8 @@ export type Stage = { id: string; from: number; to: number; name: string };
 /** t = uncut gem level, lv = character level it unlocks. */
 export type Skill = { t: number; lv: number; attr: string; role: string; what: string };
 
-/** One gem: s = skill name, sup = supports in socket order. */
-export type Slot = { s: string; set?: WeaponSet; sup: string[]; isNew?: string; tip?: string };
+/** One gem: s = skill name, sup = supports in socket order, inside = skill that takes the first socket of a totem gem. */
+export type Slot = { s: string; set?: WeaponSet; sup: string[]; inside?: string; isNew?: string; tip?: string };
 
 /** Button and optional hint. */
 export type Step = [button: string, hint?: string];

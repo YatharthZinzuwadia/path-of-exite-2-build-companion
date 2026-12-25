@@ -25,8 +25,9 @@ BUILDS = {
              'stages': ['monk.campaign', 'monk.mapping', 'monk.minmax'], 'stage_levels': {}, 'shared': True,
              'attributes': ['monk.campaign-attributes', 'monk.attributes'], 'class_options': False},
     'druid': {'class': 'Druid', 'ascendancy': 'Shaman',
-              'stages': ['druid.plants', 'druid.swap'], 'stage_levels': {1: 52}, 'in_rounds': {1}, 'shared': True,
-              'attributes': ['druid.plants-attributes'], 'attribute_changes': {1: 'druid.swap-attributes'}, 'class_options': True},
+              'stages': ['druid.plants', 'druid.swap', 'druid.map', 'druid.max'], 'stage_levels': {1: 52, 2: 65, 3: 90}, 'in_rounds': {1}, 'shared': True,
+              'attributes': ['druid.plants-attributes'],
+              'attribute_changes': {1: 'druid.swap-attributes', 2: 'druid.map-attributes', 3: 'druid.max-attributes'}, 'class_options': True},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.
@@ -364,7 +365,9 @@ def add_changes(actions, choices, changes, class_name):
     choices, current = dict(choices), dict(choices)
     for stage, later in sorted(changes.items()):
         refund = next(a for a in actions if a['t'] == 'r' and a['s'] == stage)
-        refund['change'] = [[index_of[k], *describe(k, later, class_name)] for k in later if current.get(k, later[k]) != later[k]]
+        change = [[index_of[k], *describe(k, later, class_name)] for k in later if current.get(k, later[k]) != later[k]]
+        if change:
+            refund['change'] = change
         choices = {**later, **choices}
         current.update(later)
     return choices

@@ -19,6 +19,7 @@ const RUNEFORGE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ru
 const DUEL_PLAN: Source = ['https://maxroll.gg/poe2/planner/jr1ndh02', 'Duelist planner, 21 Dec'];
 const MONK_PLAN: Source = ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'];
 const DRUID: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
+const DRUID_END: Source = ['https://www.poe-vault.com/poe2/druid/shaman/rage-totems-build-guide', 'Druid endgame guide, 20 Dec'];
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
 const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
@@ -103,7 +104,7 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { what: 'Gnawed bones', text: 'Use every one now. They stop working above item level 64.', source: BONES },
     { what: 'Essence crystals in the Domain of the Beast', text: 'Use them on your gear before the last fight.', source: ACT6 },
     { what: 'Strongboxes in the Nexus of Nightmare', text: 'Open them after the Beast is dead.', source: ACT6 },
-    { build: 'druid', what: 'Uncut gems', text: 'Raise Sunder, then Ancestral Warrior Totem. Sell spirit gems.', source: SKILLS },
+    { build: 'druid', what: 'Uncut gems', text: 'Raise Sunder, then Ancestral Warrior Totem. Keep one level 14 spirit gem for Berserk and sell the rest.', source: SKILLS },
   ],
   maps: [
     { build: 'duel', what: 'Uncut Skill Gem', text: ['Cut Slicing Winds and Rending Dash if you miss them.', 'Raise Eviscerate, Sandblast, Slicing Winds, then Infernal Cry. Leave Engage low.', 'Sell the rest at the Currency Exchange.'], source: SKILLS },
@@ -116,6 +117,10 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { what: 'Charms, flasks, relics', text: 'Combine 3 of the same base and rarity into a new one.', source: BENCH },
     { build: 'duel', what: 'Gold', text: ['Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
     { build: 'monk', what: 'Gold', text: ['Hold 127,025 before the tree change at level 90.', 'Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
+    { build: 'druid', what: 'Uncut Skill Gem', text: 'Raise Sunder, then Ancestral Warrior Totem. Leave Thunderstorm at level 5. Sell the rest.', source: SKILLS },
+    { build: 'druid', what: 'Uncut Spirit Gem', text: 'Cut Berserk from a level 14 gem, for level 90. Sell the rest.', source: SKILLS },
+    { build: 'druid', what: 'Gold', text: ['Have 25,600 ready for the tree change at level 65, and 35,600 for the one at level 90.', 'Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
+    { build: 'druid', what: 'Waystones', text: ['Tier 1 to 5: use Transmute. Add an Orb of Alchemy when you have a spare.', 'Tier 6 to 13: use an Orb of Alchemy on every one.', 'Tier 14 and 15: add Exalts up to 5 modifiers. Stop there: a sixth takes away your revive.', 'Too many of one tier? Combine 3 into 1 of the next tier. Never mix magic and rare ones.', 'Skip a Waystone with 60% less Life and Energy Shield recovery, or with monsters that penetrate 25% elemental resistances.'], source: DRUID_END },
   ],
 };
 
@@ -254,6 +259,9 @@ export const UNLOCKS: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Anoint Fervour later', text: 'Same steps with Concentrated Liquid Fear, Diluted Liquid Guilt, Concentrated Liquid Isolation. About 7.5 Divine Orbs.', source: ANOINT },
     { build: 'monk', what: 'Anoint Infused Edge at level 65', text: ['Wait for an amulet you will keep.', 'Buy at the Currency Exchange: Liquid Paranoia, Liquid Disgust, Diluted Liquid Greed.', 'Put the amulet in the top slot. Ctrl-click the three in that order and press Instil.'], source: MONK_PLAN },
     { build: 'monk', what: 'Anoint Dominion at level 90', text: 'Same steps with Potent Liquid Contempt, Concentrated Liquid Suffering, Concentrated Liquid Isolation. About 11 Divine Orbs.', source: MONK_PLAN },
+    { build: 'druid', what: 'Olroth, the Expedition boss', text: ['Do an Expedition you find in a map.', 'Travel to the Ruins of Kingsmarch, on the south-east coast of the Atlas.', 'Follow the questline to Olroth.'], source: guide('expedition-league-guide', 'Expedition guide, 12 Dec') },
+    { build: 'druid', what: 'Anoint Bestial Rage at level 65', text: ['Wait for an amulet you will keep.', 'Buy at the Currency Exchange: Diluted Liquid Ire, Liquid Disgust, Concentrated Liquid Fear.', 'Put the amulet in the top slot. Ctrl-click the three in that order and press Instil.'], source: POB },
+    { build: 'druid', what: 'Anoint Efficient Inscriptions at level 90', text: 'Same steps with Liquid Paranoia, Concentrated Liquid Isolation, Diluted Liquid Greed.', source: POB },
   ],
 };
 
@@ -314,7 +322,7 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Weapon', text: 'Rider Bow (91 Dex), until level 61.', source: POB },
     { build: 'druid', what: 'Weapon', text: ['Jade Club (87 Str).', 'Level 54: Lumen Mace (96 Str).', 'Level 57: Execratus Hammer (101 Str).'], source: POB },
     { build: 'druid', what: 'Sceptre', text: 'Shrine Sceptre (17 Str, 38 Int).', source: POB },
-    { build: 'druid', what: 'Armour', text: 'Pieces with armour, not energy shield.', source: ['https://www.poe-vault.com/poe2/druid/shaman/rage-totems-build-guide', 'Druid endgame guide, 20 Dec'] },
+    { build: 'druid', what: 'Armour', text: 'Pieces with armour, not energy shield.', source: DRUID_END },
   ],
   act6: [
     { build: 'duel', what: 'Weapon', text: 'Keep the Regalia Longsword. It beats the Dread Longsword of level 61.', source: POB },
@@ -338,6 +346,14 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Boots', text: 'Level 70: Charmed Shoes (51 Dex, 51 Int).', source: MONK_PLAN },
     { build: 'monk', what: 'Jewellery', text: 'Bloodstone Amulet with Spirit, Ruby Ring, Sapphire Ring, Long Belt.', source: MONK_PLAN },
     { build: 'monk', what: 'Runes', text: ['Bow: Countess Seske’s Rune of Archery (about 23 Exalted Orbs) and Idol of Thruldana (about 14).', 'Body: Craiceann’s Rune of Warding (about 19) and Greater Desert Rune. Helmet: Rune of Reach. Boots: Farrul’s Rune of the Chase.', 'A resistance is short? Put its rune in place of Greater Desert.', 'You can’t take a rune out, so wait for gear you will keep.'], source: MONK_PLAN },
+    { build: 'druid', what: 'Weapon', text: ['Level 61: Torment Club (108 Str).', 'Level 67: Flanged Mace (134 Str).', 'Level 79: Fortified Hammer (163 Str).', 'Level 90: The Hammer of Faith or a rare Giant Maul (324 Str with Giant’s Blood).'], source: POB },
+    { build: 'druid', what: 'Sceptre', text: 'Shrine Sceptre.', source: DRUID_END },
+    { build: 'druid', what: 'Helmet', text: ['Level 65: Warmonger Greathelm.', 'Level 70: Masked Greathelm.', 'Level 75: Paragon Greathelm.', 'Level 80: Imperial Greathelm.'], source: POB },
+    { build: 'druid', what: 'Body armour', text: ['Level 65: Soldier Cuirass.', 'Level 70: Ornate Plate.'], source: DRUID_END },
+    { build: 'druid', what: 'Gloves', text: ['Level 65: Knightly Mitts.', 'Level 70: Ornate Mitts.', 'Level 75: Vaal Mitts.', 'Level 80: Massive Mitts.'], source: POB },
+    { build: 'druid', what: 'Boots', text: ['Level 65: Bulwark Greaves.', 'Level 70: Ornate Greaves.', 'Level 75: Vaal Greaves.', 'Level 80: Tasalian Greaves.'], source: POB },
+    { build: 'druid', what: 'Jewellery', text: 'Amber Amulet, Prismatic Ring, Ruby Ring, Plate Belt.', source: POB },
+    { build: 'druid', what: 'Runes', text: ['One-handed mace: Perfect Iron Rune. Sceptre: Rune of Liberation. Gloves: The Greatwolf’s Rune of Claws.', 'Helmet: Idol of Eeshta, then Tzamoto’s Soul Core of Ferocity. Body: Idol of Maxarius and Soul Core of Jiquani. Boots with 35% movement speed: Farrul’s Rune of the Chase.', 'Two-handed mace: Fenumus’ Rune of Agony and Farrul’s Rune of the Hunt.', 'You can’t take a rune out, so wait for gear you will keep.'], source: DRUID_END },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -424,6 +440,8 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'A Perfect Jeweller’s Orb', text: 'Buy it at the Currency Exchange, about 131 Exalted Orbs.', source: PRICES },
     { build: 'duel', what: 'Lineage supports', text: ['Level 65: buy Daresso’s Passion, Uruk’s Smelting and Meginord’s Pride at the Currency Exchange.', 'Buy Zerphi’s Infamy next, then Atalui’s Bloodletting.', 'Until then, Eviscerate takes Heavy Swing and the other sockets stay empty.'], source: PRICES },
     { build: 'monk', what: 'Lineage supports', text: ['Level 65: buy Arakaali’s Lust at the Currency Exchange.', 'Buy the ones that cost Divine Orbs later. Until then their sockets stay empty.'], source: PRICES },
+    { build: 'druid', what: 'Lineage supports', text: 'Level 65: buy Uruk’s Smelting at the Currency Exchange.', source: PRICES },
+    { build: 'druid', what: 'Resistances', text: ['Get fire, cold and lightning to 75% before your first map.', 'Wear rings with your lowest resistance.', 'Put Greater Desert, Storm or Glacial Runes in armour.', 'Leave the charm slots empty.', 'Still short? Buy a ring on the trade site.'], source: ENDGAME },
   ],
 };
 
@@ -489,7 +507,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Soul Cores and Time-Lost jewels', act: 'Keep', text: 'In your stash.', source: LEVELING },
     { what: 'Inscribed Ultimatum', act: 'Use', text: 'The Chimeral one, for your 2nd Ascendancy. Keep any other.', source: ACT3 },
     { what: 'Corruption altar (Jiquani’s Sanctum)', act: 'Skip', text: 'It can ruin the item. Use it only on something you were going to sell.', source: ACT3 },
-    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Thrashing Vines.', source: SKILLS },
+    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Spell Totem first: Entangle fills one of its sockets. The next one goes on Thrashing Vines.', source: SKILLS },
     { build: 'druid', what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: 'Any you still have, on items of item level 35 or lower. They stop dropping after Act 2.', source: FORGEMARKS },
   ],
   act4: [
@@ -502,7 +520,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Eviscerate, all you saved, up to 20% quality.', source: LEVELING },
     { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow up to 20% quality, then on Toxic Growth.', source: LEVELING },
     { what: 'Verisium Anvil (Runeforging)', act: 'Use', text: 'On your body armour and helmet, if their base level is 55 or lower. They keep every modifier and gain Runic Ward. Never use a Vaal Orb on them afterwards.', source: RUNEFORGE },
-    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Thunderstorm, then put Magnified Area II in the third socket.', source: SKILLS },
+    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Thrashing Vines if it has 2 sockets. Then on Thunderstorm, for Magnified Area II.', source: SKILLS },
     { build: 'druid', what: 'Greater Jeweller’s Orb', act: 'Keep', text: 'It is for Ancestral Warrior Totem at level 52.', source: SKILLS },
     { build: 'druid', what: 'Orb of Alchemy', act: 'Use', text: 'On a white Jade Club, your weapon at level 52.', source: LEVELING },
     { build: 'druid', what: 'Iron Rune', act: 'Keep', text: 'It is for your mace at level 52.', source: POB },
@@ -548,6 +566,10 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Ancient bones', act: 'Keep', text: 'For your final weapon and armour.', source: BONES },
     { what: 'Gnawed bones and Preserved Vertebrae', act: 'Sell', text: 'Gnawed bones stop working above item level 64.', source: BONES },
     { what: 'Tablets', act: 'Use', text: 'In the Map Device, with a Waystone. A Waystone with 3 to 5 modifiers takes two.', source: guide('precursor-towers', 'Tablet guide, 13 Dec') },
+    { build: 'druid', what: 'Perfect Jeweller’s Orb', act: 'Use', text: 'On Ancestral Warrior Totem. Sell the rest.', source: SKILLS },
+    { build: 'druid', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Armour Breaker. Sell the rest.', source: SKILLS },
+    { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Thunderstorm if it has 2 sockets. Sell the rest.', source: SKILLS },
+    { build: 'druid', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Sunder, then Ancestral Warrior Totem. Sell the rest.', source: SKILLS },
   ],
 };
 
@@ -555,6 +577,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
 export const SORT: { campaign: Advice[]; maps: Advice[] } = {
   campaign: [
     { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { build: 'druid', what: 'The Hammer of Faith, Heart of the Well, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: DRUID_END },
     { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
     { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At Renly’s Salvage Bench in Act 1. Each socket gives an Artificer’s Shard. No bench yet? Keep it in your stash until level 13.', source: SALVAGE },
     { what: 'Any other unique', act: 'Disenchant', text: 'At the town’s disenchanter. It gives a Chance Shard.', source: SALVAGE },
@@ -568,6 +591,7 @@ export const SORT: { campaign: Advice[]; maps: Advice[] } = {
   ],
   maps: [
     { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { build: 'druid', what: 'The Hammer of Faith, Heart of the Well, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: DRUID_END },
     { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
     { what: 'Lineage supports on your Skills tab', act: 'Keep', text: 'Every other lineage support: sell it at the Currency Exchange. Some are worth many Divine Orbs.', source: TRADE },
     { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At the Salvage Bench in your hideout.', source: SALVAGE },
@@ -576,6 +600,7 @@ export const SORT: { campaign: Advice[]; maps: Advice[] } = {
     { build: 'monk', what: 'Quest Breachstone and Breachlord Sac', act: 'Keep', text: 'Until Archon of Chayula is unlocked.', source: guide('archon-of-chayula', 'Archon guide, 16 Dec') },
     { what: 'Essences, omens, catalysts, soul cores, expedition currency, Breachstones', act: 'Sell', text: 'At the Currency Exchange. Keep only what is listed under Best gear.', source: TRADE },
     { build: 'duel', what: 'Liquid Emotions', act: 'Keep', text: 'The ones for Frenetic and Fervour, listed under Unlock these. Sell every other one.', source: ANOINT },
+    { build: 'druid', what: 'Liquid Emotions', act: 'Keep', text: 'The ones for Bestial Rage and Efficient Inscriptions, listed under Unlock these. Sell every other one.', source: ANOINT },
     { build: 'monk', what: 'Liquid Emotions', act: 'Keep', text: 'The ones for Infused Edge and Dominion, listed under Unlock these. Sell every other one.', source: ANOINT },
     { what: 'Iron and resistance runes', act: 'Combine', text: '3 normal ones make 1 Greater at the bench. Sell every other rune.', source: BENCH },
     { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },

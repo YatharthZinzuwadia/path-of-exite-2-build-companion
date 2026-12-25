@@ -58,7 +58,7 @@ test('refunds remove points from the passive path', () => {
 test('the Druid swaps to the staff at 14', () => {
   assert.deepEqual(loadoutNow(druid, 11, {}).map(({ s }) => s), ['Entangle', 'Contagion', 'Mace Strike', 'Skeletal Warrior', 'Ravenous Swarm']);
   assert.deepEqual(nextUnlock(druid, 11), { level: 14, skills: ['Bonestorm'] });
-  assert.ok(isReady(druid, 64) && !isReady(druid, 65) && isReady(duel, 100));
+  assert.ok(isReady({ ...druid, readyTo: 64 }, 64) && !isReady({ ...druid, readyTo: 64 }, 65) && isReady(druid, 100));
 });
 
 test('a build row replaces the general row with the same name', () => {
@@ -74,7 +74,7 @@ test('the Druid switches seven attribute points at 52', () => {
   const at = plants.act.findIndex((a) => a.t === 'r');
   const refund = plants.act[at] as RefundStep;
   assert.equal(refund.lv, 52);
-  assert.equal(plants.act.flatMap((a) => (a.t === 'r' ? a.nodes : [])).length, 29);
+  assert.equal(plants.act.flatMap((a) => (a.t === 'r' && a.lv === 52 ? a.nodes : [])).length, 29);
   assert.equal(changeText(refund.change!), '7 attribute points to Strength');
   const node = refund.change![0][0];
   assert.equal(nodeInfo(tree, plants, node, at - 1)[0], 'Attribute: Int');

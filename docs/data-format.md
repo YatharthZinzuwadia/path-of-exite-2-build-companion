@@ -6,7 +6,7 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `id`: saved-progress key and name of the path file. Never change it. `slug` is the address.
 - `stages`: `{id, from, to, name}` level ranges, covering 1 to 100. `loadout`, `rot`, `gear` and `spirit` are keyed by stage id.
 - `skills`: name -> `{t: uncut gem level, lv: unlock level, attr, role, what}`. `lv: 0` means it comes from an ascendancy row that names it.
-- `loadout`: `{s: skill, set: 'I'|'II'|'III', sup: [supports in socket order], isNew, tip}`
+- `loadout`: `{s: skill, set: 'I'|'II'|'III', sup: [supports in socket order], inside, isNew, tip}`
 - `rot`: `Packs` and `Bosses` are required, other fights are optional. `shortNames` lists skills the rotations abbreviate.
 - `asc`: four rows of `[order, where, what to take, why]`
 - `uniques`: rows of `[item, base, required level, when, importance, cheaper option]`

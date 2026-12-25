@@ -44,6 +44,8 @@ export const ITEMS: Record<string, Where> = {
   Greentusk: { text: 'Buy two with Instant Buyout before level 41. You need no unlock to buy. One costs about 4 Exalted Orbs (poe.ninja, 25 Dec). Can’t pay yet? Use a one-hand sword and buckler, and parry by hand.', map: TRADE_SITE, source: TRADING },
   'Mace Strike': { text: 'It comes with any two-handed mace.', source: GEM_DATA },
   'Skeletal Warrior': { text: 'It comes with a Rattling Sceptre. Una in town sells caster weapons.', source: NPCS },
+  // No price: it was not checked.
+  'The Hammer of Faith': { text: 'Buy it with Instant Buyout at level 90.', map: TRADE_SITE, source: TRADING },
   Blackheart: unique('4 Exalted Orbs'),
   Plaguefinger: unique('13 Exalted Orbs'),
   'Nascent Hope': unique('38 Exalted Orbs'),
@@ -139,6 +141,7 @@ export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }>
     a4d: ['Tawhoa: +5% lightning resistance. Tasalio: +5% cold resistance. Ngamahu: +5% fire resistance', { light: 5, cold: 5, fire: 5 }],
     a4f: ['Rakiata’s Lesson: 15% of Armour also applies to elemental damage'],
     a4g: ['30% increased Life recovery from flasks', undefined, QUEST_DATA],
+    e9: ['Expedition, to Olroth', undefined, EXPEDITION],
   } },
 };
 
@@ -508,11 +511,17 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
     ],
     act5: [
       'Level 14 gem from Elwynian: raise Sunder.',
-      'Level 5 support gems: Heft for the fourth socket of Ancestral Warrior Totem. Then Holy Descent for Leap Slam.',
+      'Level 5 support gems: Holy Descent for Leap Slam. Then Heft, Ancestral Call II: they are for the level 65 setup.',
     ],
     act6: [
       'Every better skill gem: raise Sunder, then Ancestral Warrior Totem.',
-      'Level 5 support gems: finish Heft and Holy Descent.',
+      'Level 5 support gems: finish the list of Act 5.',
+    ],
+    maps: [
+      'First spare level 2 support gem: Font of Mana, for Ancestral Warrior Totem.',
+      'Level 4 support gems, in this order: Rapid Casting II, two Rapid Attacks II.',
+      'Level 3 support gems, in this order: Prolonged Duration II, Magnified Area II, Break Posture. Move the ones you already cut.',
+      'Level 14 spirit gem: Berserk. Switch it on at level 90 with Vitality I.',
     ],
   },
 };

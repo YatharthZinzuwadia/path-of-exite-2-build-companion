@@ -10,14 +10,14 @@ import { SetBadge, SideNote, SourceLine, StagePicker } from '../ui';
 // Orb needed for each socket; the first two are free.
 const ORBS = ['', '', 'Lesser', 'Greater', 'Perfect'];
 
-function Supports({ names }: { names: string[] }) {
+function Supports({ names, inside }: { names: string[]; inside?: string }) {
   return (
     <ol className="sockets">
-      {names.map((name, i) => (
+      {[...(inside ? [inside] : []), ...names].map((name, i) => (
         <li key={name}>
           <span className={`pip ${i > 1 ? 'paid' : ''}`} title={ORBS[i] ? `Needs a ${ORBS[i]} Jeweller Orb` : 'Free socket'}>{i + 1}</span>
           <span><Preview name={name} /></span>
-          <span className="tier">{SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
+          <span className="tier">{name === inside ? 'Skill gem' : SUP[name] ? `Uncut support ${SUP[name]}` : 'Lineage drop'}{ORBS[i] && <> · <Preview name={`${ORBS[i]} Jeweller's Orb`}>{`${ORBS[i]} orb`}</Preview></>}</span>
         </li>
       ))}
     </ol>
@@ -33,7 +33,7 @@ export function SkillsTab() {
       <p className="muted">Sockets 1–2 are free. 3, 4, 5 need a Lesser, Greater, Perfect Jeweller’s Orb. Fill them in number order. <b>Spirit:</b> <Named>{build.spirit[id]}</Named> <PreviewHint /></p>
       <SideNote note={build.stageNotes?.[id]} />
       <div className="grid">
-        {build.loadout[id].map(({ s, set, sup, isNew, tip }) => {
+        {build.loadout[id].map(({ s, set, sup, inside, isNew, tip }) => {
           const skill = build.skills[s];
           const lock = lockOf(build, s, level, checks);
           return (
@@ -47,7 +47,7 @@ export function SkillsTab() {
               </div>
               <p className="what">{skill.what}{tip && <b> <Named>{tip}</Named></b>}</p>
               <WhereFor name={s} />
-              {sup.length > 0 && <Supports names={sup} />}
+              {sup.length > 0 && <Supports names={sup} inside={inside} />}
             </article>
           );
         })}

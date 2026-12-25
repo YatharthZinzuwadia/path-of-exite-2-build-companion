@@ -9,7 +9,7 @@ export const SUP: Record<string, number> = {
   'Deadly Poison I':2,'Deadly Poison II':4,'Long Fuse I':4,'Long Fuse II':5,'Prolonged Duration I':1,'Swift Affliction I':1,'Swift Affliction II':3,
   'Deliberation':3,'Bursting Plague':2,'Magnified Area I':1,'Chaos Mastery':5,'Persistent Ground I':2,'Persistent Ground II':5,'Encroaching Ground':2,
   'Controlled Destruction':1,'Unleash':1,'Burgeon I':1,'Burgeon II':4,'Accelerated Growth':2,'Living Lightning I':2,'Rapid Casting I':1,
-  'Considered Casting':2,'Urgent Totems II':3,'Heavy Swing':4,'Efficiency II':4,'Brutality II':2,'Holy Descent':5,'Heft':5,
+  'Considered Casting':2,'Urgent Totems II':3,'Heavy Swing':4,'Efficiency II':4,'Brutality II':2,'Holy Descent':5,'Font of Mana':2,'Rapid Casting II':4,'Ancestral Call II':5,'Break Posture':3,'Vitality I':1,'Heft':5,
   'Conceal':1,'Withering Touch':1,'Corrosion':1,'Fork':3,'Maim':2,'Blinding Potency':5,'Astral Projection':3,'Exploit Weakness':2,'Stoicism II':5,
   'Beguiling Shades':3,'Cursed Ground':3,'Heightened Curse':5,
   "Khatal's Rejuvenation":0,"Arakaali's Lust":0,"Uul-Netol's Embrace":0,"Tacati's Ire":0,"Vorana's Siege":0,'Her Declaration':0
