@@ -3,7 +3,7 @@
 import AREAS from '@/data/areas.json';
 import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
-import { CUTS, FREE_GEMS, ROUTE, TASKS, VENDORS } from '@/data/where';
+import { CUTS, FREE_GEMS, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
 import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
 import { gemName, whereOf } from '@/lib/where';
@@ -21,6 +21,17 @@ export function WhereLine({ where }: { where?: Where }) {
       <b>{where.area ?? 'Where'}:</b> {where.text} {where.map && <><SourceLink source={where.map} /> · </>}<SourceLink source={where.source} />
     </span>
   ) : null;
+}
+
+/** Where a checklist item is, and which reward the build takes there. */
+export function TaskLine({ id, buildId }: { id: string; buildId?: string }) {
+  const picks = buildId ? PICKS[buildId] : undefined;
+  return (
+    <>
+      <WhereLine where={TASKS[id]} />
+      {picks?.of[id] && <span className="where"><b>Pick:</b> {picks.of[id]}. <SourceLink source={picks.source} /></span>}
+    </>
+  );
 }
 
 /** The same line for a gem or item by name. */

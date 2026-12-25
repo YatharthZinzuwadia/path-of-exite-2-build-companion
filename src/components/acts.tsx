@@ -6,8 +6,7 @@ import { setCheck, useCharacter } from '@/lib/progress-store';
 import type { ActId } from '@/lib/types';
 import { Milestones } from './tabs/now';
 import { Check, RewardMeters } from './ui';
-import { RouteMap, WhereLine } from './where';
-import { TASKS } from '@/data/where';
+import { RouteMap, TaskLine } from './where';
 
 type ActsProps = {
   checks: Record<string, 1>;
@@ -15,9 +14,11 @@ type ActsProps = {
   /** Index of the act to highlight. */
   current?: number;
   milestones?: Record<ActId, string[]>;
+  /** Shows which quest rewards this build takes. */
+  buildId?: string;
 };
 
-export function Acts({ checks, toggle, current, milestones }: ActsProps) {
+export function Acts({ checks, toggle, current, milestones, buildId }: ActsProps) {
   return (
     <>
       <RewardMeters checks={checks} />
@@ -28,7 +29,7 @@ export function Acts({ checks, toggle, current, milestones }: ActsProps) {
             <header><h2>{act.name}</h2><span className="muted">lv {act.lv[0]}–{act.lv[1]}</span></header>
             <p className="muted before">{act.hub} · Boss: {act.boss}</p>
             <ul className="todo">
-              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><WhereLine where={TASKS[id]} /></Check>)}
+              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><TaskLine id={id} buildId={buildId} /></Check>)}
             </ul>
             <RouteMap act={act.id} open={i === current} />
             {milestones && <Milestones lines={milestones[act.id]} />}

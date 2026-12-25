@@ -12,6 +12,8 @@ const QUEST_DATA: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest g
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
 export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-league-mechanic-rewards-cheat-sheet', 'League supplies, 19 Dec'];
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
+const TRADE_SITE: Source = ['https://www.pathofexile.com/trade2', 'Trade site'];
+const TRADING: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poe-2-currency-trading/', 'Trading guide, 13 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
 export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-tiers-and-uncut-gems', 'Gem drop levels, 25 Dec'];
 
@@ -21,8 +23,8 @@ export const SUPPORT_AREAS = [1, 16, 33, 45, 55];
 
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
 export const ITEMS: Record<string, Where> = {
-  Splinterheart: { text: 'No boss drops it for certain. Use every Orb of Chance on a white Recurve Bow: it becomes Splinterheart or is destroyed. Until then, wear your bow with the highest physical damage.', source: ['https://exiledb.com/tools/chance', 'Orb of Chance results, 1.0.0'] },
-  Greentusk: { text: 'Buy both on the official trade site (pathofexile.com/trade2) before level 41. They cost about 20 Exalted Orbs each on 16 Dec. Until you have them, use a one-hand sword and buckler, and parry by hand.', source: ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'] },
+  Splinterheart: { text: 'Buy it with Instant Buyout at level 16. You need no unlock to buy. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
+  Greentusk: { text: 'Buy two with Instant Buyout before level 41. You need no unlock to buy. One costs about 4 Exalted Orbs (poe.ninja, 25 Dec). Can’t pay yet? Use a one-hand sword and buckler, and parry by hand.', map: TRADE_SITE, source: TRADING },
   "Lesser Jeweller's Orb": { text: 'The first is in the league supplies of the Buried Shrines (Act 2). The second is in the basket at the Orok Campfire in the Sandswept Marsh (Act 3).', source: SUPPLIES },
 };
 
@@ -49,11 +51,14 @@ export const TASKS: Record<string, Where> = {
   a4a: { area: "Journey's End", text: 'Kill Captain Hartlin and bring the Verisium to Dannig for spikes. Free Freya at the Karui totems, kill Omniphobia, then talk to Tujen in town.', source: ACT4 },
   a4b: { area: 'Halls of the Dead', text: 'Kill Yama the White. Take the Silver Coin into the Trial of the Ancestors and give it to Navali.', source: ACT4 },
   a4c: { area: 'Eye of Hinekora', text: 'First kill Diamora in the Singing Caverns and free Matiki from the cage. Then pass the three tests here and enter the Silent Hall, behind a checkpoint near the end.', source: ACT4 },
-  a4d: { area: 'Halls of the Dead', text: 'The tests of Tawhoa, Tasalio and Ngamahu. Take the resistance from each one.', source: ACT4 },
+  a4d: { area: 'Halls of the Dead', text: 'The tests of Tawhoa, Tasalio and Ngamahu. You can change the reward later on the Passive Skill screen.', source: ACT4 },
   a4e: { area: 'Isle of Kin', text: 'Kill the Blind Beast, then drink the Sulphite Potion.', source: ACT4 },
-  a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town. Pick Kaom’s Lesson.', source: ACT4 },
+  a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town. Pick Kaom’s Lesson: more armour, evasion and energy shield.', source: ACT4 },
   a4g: { area: 'Abandoned Prison', text: 'Find the Chapel Key, open the Chapel and use the Goddess of Justice.', source: ACT4 },
 };
+
+/** Which reward each build takes where a quest offers a choice, by build id and checklist id. */
+export const PICKS: Record<string, { source: Source; of: Record<string, string> }> = {};
 
 /** Uncut gems every character gets for free. Ids are saved when ticked: never change them. */
 export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
@@ -123,42 +128,42 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'Ogham Manor', wp: true, how: 'From the Ramparts.' },
   ] },
   act2: { source: ACT2, stops: [
-    { area: 'Vastiri Outskirts', how: 'You start here. The caravan (town) follows after Rathbreaker.' },
-    { area: 'Mawdun Quarry', how: 'Desert Map in the caravan.' },
-    { area: 'Mawdun Mine', how: 'From the Quarry. Free Risu here: she opens gambling and the Currency Exchange.' },
-    { area: "Traitor's Passage", how: 'Desert Map, after you find the Halani Gates closed.' },
-    { area: 'The Halani Gates', how: 'Through the Traitor’s Passage.' },
+    { area: 'Vastiri Outskirts', wp: true, how: 'You start here. The caravan (town) follows after Rathbreaker.' },
+    { area: 'Mawdun Quarry', wp: true, how: 'Desert Map in the caravan.' },
+    { area: 'Mawdun Mine', wp: true, how: 'From the Quarry. Free Risu here: she opens gambling and the Currency Exchange.' },
+    { area: "Traitor's Passage", wp: true, how: 'Desert Map, after you find the Halani Gates closed.' },
+    { area: 'The Halani Gates', wp: true, how: 'Through the Traitor’s Passage.' },
     { area: 'Trial of the Sekhemas', wp: true, side: true, how: 'Next to the caravan. Bring Balbala’s Barya.' },
-    { area: 'Mastodon Badlands', how: 'Desert Map.' },
-    { area: 'The Bone Pits', how: 'From the Badlands.' },
-    { area: 'Keth', how: 'Desert Map.' },
-    { area: 'The Lost City', how: 'From Keth.' },
-    { area: 'Buried Shrines', how: 'From The Lost City.' },
+    { area: 'Mastodon Badlands', wp: true, how: 'Desert Map.' },
+    { area: 'The Bone Pits', wp: true, how: 'From the Badlands.' },
+    { area: 'Keth', wp: true, how: 'Desert Map.' },
+    { area: 'The Lost City', wp: true, how: 'From Keth.' },
+    { area: 'Buried Shrines', wp: true, how: 'From The Lost City.' },
     { area: 'Valley of the Titans', wp: true, how: 'Desert Map.' },
-    { area: 'The Titan Grotto', how: 'From the Valley.' },
-    { area: 'Deshar', how: 'Desert Map, after you sound the Horn.' },
-    { area: 'Path of Mourning', how: 'From Deshar.' },
-    { area: 'The Spires of Deshar', how: 'From the Path of Mourning.' },
-    { area: 'Dreadnought', how: 'Desert Map.' },
+    { area: 'The Titan Grotto', wp: true, how: 'From the Valley.' },
+    { area: 'Deshar', wp: true, how: 'Desert Map, after you sound the Horn.' },
+    { area: 'Path of Mourning', wp: true, how: 'From Deshar.' },
+    { area: 'The Spires of Deshar', wp: true, how: 'From the Path of Mourning.' },
+    { area: 'Dreadnought', wp: true, how: 'Desert Map.' },
   ] },
   act3: { source: ACT3, stops: [
-    { area: 'Sandswept Marsh', how: 'You start here. Cross it to reach town.' },
+    { area: 'Sandswept Marsh', wp: true, how: 'You start here. Cross it to reach town.' },
     { area: 'Jungle Ruins', wp: true, how: 'Leave town.' },
-    { area: 'The Venom Crypts', side: true, how: 'Entrance next to the Jungle Ruins waypoint.' },
+    { area: 'The Venom Crypts', wp: true, side: true, how: 'Entrance next to the Jungle Ruins waypoint.' },
     { area: 'Infested Barrens', wp: true, how: 'From the Jungle Ruins.' },
     { area: 'Chimeral Wetlands', wp: true, how: 'From the Infested Barrens.' },
     { area: 'The Temple of Chaos', side: true, how: 'From the Chimeral Wetlands. Bring the Ultimatum from Xyclucian.' },
     { area: "Jiquani's Machinarium", wp: true, how: 'From the Wetlands, past Xyclucian.' },
     { area: "Jiquani's Sanctum", wp: true, how: 'From the Machinarium.' },
-    { area: 'The Matlan Waterways', how: 'Use the Stone Altar in the Jungle Ruins to raise it.' },
-    { area: 'The Azak Bog', side: true, how: 'From the Infested Barrens.' },
+    { area: 'The Matlan Waterways', wp: true, how: 'Use the Stone Altar in the Jungle Ruins to raise it.' },
+    { area: 'The Azak Bog', wp: true, side: true, how: 'Entrance in The Matlan Waterways.' },
     { area: 'The Drowned City', wp: true, how: 'Drain the water, then talk to Alva at the foot of the Ziggurat.' },
-    { area: 'The Molten Vault', side: true, how: 'From The Drowned City.' },
+    { area: 'The Molten Vault', wp: true, side: true, how: 'From The Drowned City.' },
     { area: 'Apex of Filth', wp: true, how: 'From The Drowned City.' },
-    { area: 'Temple of Kopec', how: 'From the Apex of Filth.' },
-    { area: 'Utzaal', how: 'Through Alva’s time portal in the Ziggurat.' },
-    { area: 'Aggorat', how: 'From Utzaal.' },
-    { area: 'The Black Chambers', how: 'From Aggorat.' },
+    { area: 'Temple of Kopec', how: 'From the Ziggurat, after you bring Alva the idol from the Apex of Filth.' },
+    { area: 'Utzaal', wp: true, how: 'Through Alva’s time portal in the Ziggurat.' },
+    { area: 'Aggorat', wp: true, how: 'From Utzaal.' },
+    { area: 'The Black Chambers', wp: true, how: 'From Aggorat.' },
   ] },
   act4: { source: ACT4, stops: [
     { area: 'Isle of Kin', wp: true, how: 'Take the Boat Charter from Rog. Makoru sails you to every island.' },

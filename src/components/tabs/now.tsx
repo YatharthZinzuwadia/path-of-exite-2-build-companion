@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { ACTS, ASCEND_BY } from '@/data/campaign';
-import { TASKS } from '@/data/where';
 import { drawTree, fitNodes } from '@/lib/draw-tree';
 import { actIndex, ascendancyCheck, loadoutNow, lockOf, nextUnlock, stageAt } from '@/lib/guide';
 import { cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
@@ -11,7 +10,7 @@ import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
 import { Check, Sequence, SetBadge, SideNote } from '../ui';
-import { ActAdvice, WhereLine } from '../where';
+import { ActAdvice, TaskLine } from '../where';
 
 export function NowTab() {
   const { build, level, checks, toggle, passives } = useBuild();
@@ -97,7 +96,7 @@ export function NowTab() {
           <header><h2>{act.name} to-do</h2>{all('campaign', 'All acts')}</header>
           <Milestones lines={build.milestones[act.id]} />
           <ul className="todo after">
-            {todo.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><WhereLine where={TASKS[id]} /></Check>)}
+            {todo.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><TaskLine id={id} buildId={build.id} /></Check>)}
             {!todo.length && <li className="muted">All done in this act.</li>}
           </ul>
         </div>

@@ -13,6 +13,8 @@ const SALVAGE: Source = ['https://games.gg/path-of-exile-2/guides/path-of-exile-
 const BONES: Source = ['https://conquestcapped.com/guides/path-of-exile-2/abyssal-bones/', 'Abyss bones guide, 12 Dec'];
 const CURRENCIES: Source = ['https://maxroll.gg/poe2/resources/currency-guide', 'Currency guide, 11 Dec'];
 const FORGE: Source = ['https://allthings.how/path-of-exile-2-reforging-bench/', 'Reforging guide, 21 Dec'];
+const FORGEMARKS: Source = ['https://outputlag.com/guides/path-of-exile-2-forgemarks-crimson-copper-iron-reforging/', 'Forge metals guide, 16 Dec'];
+const BENCH: Source = ['https://maxroll.gg/poe2/resources/reforging-bench-guide', 'Bench guide, 11 Dec'];
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
@@ -44,6 +46,14 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { what: 'Orbs', text: 'Use Transmute, Augment and Regal on the next item that fits. Keep every Exalt.', source: LEVELING },
     { build: 'duel', what: 'Gold', text: ['Flasks: Grand at level 16, Giant at 23, Colossal at 30.', 'Boots with 15% movement speed.', 'A better weapon.', 'Level 23: a belt with a charm slot.'], source: LEVELING },
     { build: 'monk', what: 'Gold', text: ['Flasks: Grand at level 16, Giant at 23, Colossal at 30.', 'Boots with 15% movement speed.', 'A better weapon.', 'Level 23: a belt with a charm slot.', 'Level 30: a Solar Amulet, for Spirit.'], source: LEVELING },
+  ],
+  act3: [
+    { build: 'duel', what: 'Uncut Skill Gem', text: ['Below level 11: raise Bloodied Blade.', 'Level 11 or higher: keep it for Eviscerate.', 'Eviscerate is cut? Raise Eviscerate, then Infernal Cry.'], source: SKILLS },
+    { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow, then Toxic Growth, then Vine Arrow.', source: SKILLS },
+    { build: 'duel', what: 'Uncut Spirit Gem', text: 'Raise Herald of Ash, then War Banner.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Herald of Plague, then Plague Bearer.', source: SKILLS },
+    { build: 'duel', what: 'Gold', text: ['Hold 8,437 for the refund at level 41, and 3,892 for the one at level 47.', 'Level 33: boots with 20% movement speed.', 'Level 40: Gargantuan flasks.', 'A better weapon.'], source: LEVELING },
+    { build: 'monk', what: 'Gold', text: ['Level 33: boots with 20% movement speed.', 'Level 40: Gargantuan flasks.', 'A better weapon.'], source: LEVELING },
   ],
 };
 
@@ -82,6 +92,27 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
     { what: 'The Titan Grotto · Chance Shard', text: 'Keep it.', source: SUPPLY_LIST },
     { what: 'Deshar · Lesser Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
   ],
+  act3: [
+    { build: 'duel', what: 'Sandswept Marsh, The Drowned City · Uncut Support Gem (level 3)', text: 'Cut Close Combat I first. Then cut the next support on your list.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Sandswept Marsh, The Drowned City · Uncut Support Gem (level 3)', text: 'Cut the next two on your list.', source: SUPPLY_LIST },
+    { what: 'Jungle Ruins · Orb of Alchemy', text: 'Use it on a white weapon of the newest base you can wear.', source: SUPPLY_LIST },
+    { what: 'The Venom Crypts · Rare ring', text: 'Wear it if it is better. If not, disenchant it at Servi.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Infested Barrens, Jiquani’s Sanctum · Exalted Orb', text: 'Keep both for your Greentusks.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Infested Barrens, Jiquani’s Sanctum · Exalted Orb', text: 'Keep both.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Chimeral Wetlands · Uncut Skill Gem (level 9)', text: 'Cut Engage. Have it already? Raise Bloodied Blade.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Chimeral Wetlands · Uncut Skill Gem (level 9)', text: 'Raise Poisonburst Arrow.', source: SUPPLY_LIST },
+    { what: 'Jiquani’s Machinarium · Artificer’s Orb', text: 'Use it on your weapon until it has 2 sockets, then on body armour.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'The Matlan Waterways · Uncut Spirit Gem (level 10)', text: 'Cut War Banner. Have it already? Raise Herald of Ash.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'The Matlan Waterways · Uncut Spirit Gem (level 10)', text: 'Cut Herald of Plague. Have it already? Raise it.', source: SUPPLY_LIST },
+    { what: 'The Azak Bog · Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
+    { what: 'The Molten Vault · A unique', text: 'Keep it if it is on your build’s list. If not, disenchant it at Servi.', source: SUPPLY_LIST },
+    { what: 'Apex of Filth, The Black Chambers · Vaal Orb', text: 'Keep both.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Temple of Kopec · Uncut Spirit Gem (level 11)', text: 'Raise Herald of Ash.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Temple of Kopec · Uncut Spirit Gem (level 11)', text: 'Raise Herald of Plague.', source: SUPPLY_LIST },
+    { what: 'Utzaal · Jewel', text: 'Keep it.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Aggorat · Uncut Skill Gem (level 11)', text: 'Cut Eviscerate. Have it already? Raise Infernal Cry.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Aggorat · Uncut Skill Gem (level 11)', text: 'Raise Poisonburst Arrow.', source: SUPPLY_LIST },
+  ],
 };
 
 /** The best item bases for the levels of an act. */
@@ -105,6 +136,13 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Belt', text: 'Wide Belt.', source: ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'] },
     { build: 'duel', what: 'Amulet', text: 'Amber Amulet (Strength), with life and resistance.', source: POB },
     { build: 'monk', what: 'Amulet', text: ['Jade Amulet (Dexterity).', 'Level 30: Solar Amulet (Spirit).'], source: POB },
+  ],
+  act3: [
+    { build: 'duel', what: 'Weapon', text: ['Level 33: Flourished Longsword (39 Str, 29 Dex).', 'Level 37: Saw Blade (44 Str, 32 Dex).'], source: POB },
+    { build: 'monk', what: 'Weapon', text: ['Level 33: Cultist Bow (60 Dex).', 'Level 39: Zealot Bow (70 Dex).', 'Replace Splinterheart once a rare bow has more physical damage.'], source: POB },
+    { build: 'monk', what: 'Quiver', text: 'Level 39: Toxic Quiver. It makes poison stronger.', source: POB },
+    { build: 'monk', what: 'Daggers (set II, for Shroud)', text: ['Level 33: Obsidian Dagger.', 'Level 39: Bloodletting Dagger. Attack speed comes first.'], source: POB },
+    { what: 'Rings', text: 'Level 35: Prismatic Ring, when two resistances are low.', source: POB },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -134,7 +172,10 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
   ],
   act3: [
     missingGem('Alva'),
-    { what: 'A better weapon', text: ['Loot the rare weapon in Narag’s Hut (The Matlan Waterways), past the arch of hanging skulls.', 'Check Sebastian Carroway in the Infested Barrens after every level-up.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Alva.'], source: ACT3 },
+    { what: 'A better weapon', text: ['Loot the rare weapon in Narag’s Hut (The Matlan Waterways), past the arch of hanging skulls.', 'Check Sebastian Carroway in the Infested Barrens after every level-up.', 'Check Oswald in town.', 'Neither has your type? Gamble for it at Alva.'], source: LEVELING },
+    { what: 'Flasks', text: 'Put 3 mushrooms in the cauldron of the Cauldron Keeper (Apex of Filth). You get free quality flasks.', source: LEVELING },
+    { what: 'Fire resistance', text: ['Kill Blackjaw: +10%.', 'Buy a Ruby Charm or Ruby Ring from Servi.', 'Put a Desert Rune in your armour.', 'Before Ignagduk, touch every Flameskin effigy.'], source: CAMPAIGN },
+    { what: 'Lightning resistance for Zicoatl and Doryani', text: ['Buy a Topaz Ring from Servi.', 'Put a Storm Rune in your armour.'], source: CAMPAIGN },
     { what: 'A Lesser Jeweller’s Orb', text: 'Kill Garkam and Ranbu at the Orok Campfire in the Sandswept Marsh, then open the basket.', source: ACT3 },
     { what: 'Gloves', text: 'Open the chest in the Troubled Camp in the Jungle Ruins. They are rare.', source: ACT3 },
     { what: 'Boots', text: 'Open the chest in the Troubled Camp in the Infested Barrens. They are rare.', source: ACT3 },
@@ -142,7 +183,7 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'A belt', text: 'Find the Ravaged Corpse in The Matlan Waterways and take it to Servi.', source: ACT3 },
     { what: 'A ring', text: 'Loot the Hanging Tree in the Sandswept Marsh.', source: ACT3 },
     { what: 'An amulet', text: 'Search the Toxic Bloom flower field in the Chimeral Wetlands.', source: ACT3 },
-    { what: 'A charm', text: 'Bring Ignagduk’s Ghastly Spear from The Azak Bog to Servi.', source: ACT3 },
+    { what: 'A charm', text: 'Bring Ignagduk’s Ghastly Spear from The Azak Bog to Servi. Take Thawing. Have it already? Take Antidote.', source: ACT3 },
   ],
   act4: [
     missingGem('Ange'),
@@ -185,6 +226,17 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Lesser Essence of Haste', act: 'Use', text: 'On a magic weapon, when you have no Essence of Abrasion.', source: POB },
     { what: 'Lesser Essence of Ruin', act: 'Use', text: 'On a magic armour piece you wear. It adds chaos resistance.', source: POB },
     { what: 'Lesser Essence of the Mind, Flames, Ice, Electricity, Battle, Seeking, Sorcery, Opulence', act: 'Sell', text: 'At the Currency Exchange. Your build does not use them.', source: CURRENCIES },
+  ],
+  act3: [
+    { build: 'duel', what: 'Exalted Orb', act: 'Keep', text: 'They pay for your two Greentusks.', source: LEVELING },
+    { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Keep', text: 'It is for Eviscerate at level 41.', source: SKILLS },
+    { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'The first on Vine Arrow, once you cut Deliberation. Keep the second for Toxic Growth in Act 4.', source: SKILLS },
+    { what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: 'Any you still have, on items of item level 35 or lower. They stop dropping after Act 2.', source: FORGEMARKS },
+    { what: 'Three of the same Lesser Rune', act: 'Combine', text: 'At the Forgemaster’s Bench, into one better rune. Kill Mektul and bring Oswald the Hammer of Kamasa to open the bench.', source: BENCH },
+    { what: 'Golden idols', act: 'Sell', text: 'All of them, to Oswald.', source: CAMPAIGN },
+    { what: 'Soul Cores and Time-Lost jewels', act: 'Keep', text: 'In your stash.', source: LEVELING },
+    { what: 'Inscribed Ultimatum', act: 'Use', text: 'The Chimeral one, for your 2nd Ascendancy. Keep any other.', source: ACT3 },
+    { what: 'Corruption altar (Jiquani’s Sanctum)', act: 'Skip', text: 'It can ruin the item. Use it only on something you were going to sell.', source: ACT3 },
   ],
 };
 
