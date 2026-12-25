@@ -332,7 +332,7 @@ function renderSkills(){
   const cards = b.loadout[id].map(x => {
     const k = b.skills[x.s], lock = lockOf(x.s);
     return `<article class="card skill ${lock?'locked':''}"><header style="margin:0"><h3>${esc(x.s)}</h3><span>${x.set?`<span class="badge ${x.set}">Set ${x.set}</span> `:''}${x.isNew?`<span class="badge new">${esc(x.isNew)}</span>`:''}</span></header>
-      <div class="chips"><span class="chip">${esc(k.role)}</span>${k.t ? `<span class="chip">Uncut gem ${k.t}</span><span class="chip">Level ${k.lv}+</span>` : lock ? `<span class="chip">${esc(lock)}</span>` : ''}${k.attr?`<span class="chip">${esc(k.attr)}</span>`:''}</div>
+      <div class="chips">${lock && k.role === 'Ascendancy' ? '' : `<span class="chip">${esc(k.role)}</span>`}${k.t ?`<span class="chip">Uncut gem ${k.t}</span><span class="chip">Level ${k.lv}+</span>` : lock ? `<span class="chip">${esc(lock)}</span>` : ''}${k.attr?`<span class="chip">${esc(k.attr)}</span>`:''}</div>
       <p class="what">${esc(k.what)}${x.tip?' <b>'+esc(x.tip)+'</b>':''}</p>${x.sup.length?supList(x):''}</article>`;
   }).join('');
   $('#p-skills').innerHTML = `<div class="bar">${stageSeg('skill')}</div>
