@@ -374,7 +374,7 @@ function renderGear(){
    <div class="card tool"><h3>Respec cost</h3><div class="row">${field('g-n','Points','5')}${field('g-l','Your level', L())}</div><div class="out" id="o-gold"></div></div>
    <div class="card"><header><h3>Craft a weapon</h3></header>
      <div class="flow"><span class="node">White base<small>highest you can use</small></span><em>→</em><span class="node">Transmute<small>keep if damage</small></span><em>→</em><span class="node">Augment</span><em>→</em><span class="node">Regal<small>or Lesser Essence of Abrasion</small></span><em>→</em><span class="node">Exalt<small>if spare</small></span></div>
-     <p class="muted">Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket. Early Crimson Copper/Leather/Silver upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p></div>
+     <p class="muted">Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket. Early Sanguar Resin/Thread/Oil upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p></div>
    <div class="card"><header><h3>Loot rules</h3></header><div class="scroll"><table>
      <tr><th>Do</th><th>With</th></tr>
      <tr><td><b>Pick up</b></td><td>All orbs, gems, runes, essences, jewels, rares on bases you use</td></tr>
