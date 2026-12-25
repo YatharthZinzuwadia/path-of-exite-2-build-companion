@@ -72,7 +72,7 @@ export const monk: Build = {
       {s:'Shroud',set:'II',sup:['Rapid Attacks II','Conceal','Beguiling Shades','Rage III']}
     ]
   },
-  spirit:{camp:'Herald of Plague → Plague Bearer → Wind Dancer → Blasphemy. 30 each, so add as Spirit allows.',map:'Herald → Plague Bearer → Wind Dancer → Ghost Dance. Amulet and body need Spirit.',max:'Add Her Declaration only when Spirit allows.'},
+  spirit:{camp:'Herald of Plague → Plague Bearer → Wind Dancer → Blasphemy. Blasphemy needs 60, the others 30, so add as Spirit allows.',map:'Herald → Plague Bearer → Wind Dancer → Ghost Dance. Amulet and body need Spirit.',max:'Add Her Declaration only when Spirit allows.'},
   // Ascendancy rows: order, where, what to take, why.
   asc:[
     ['1st','Trial of the Sekhemas, Act 2','Skill Speed → Waking Dream','Grants Into the Breach.'],
