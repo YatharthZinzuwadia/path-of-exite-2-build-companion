@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import { ACTS, ASCEND_BY } from '@/data/campaign';
 import { drawTree, fitNodes } from '@/lib/draw-tree';
 import { actIndex, ascendancyCheck, loadoutNow, lockOf, nextUnlock, stageAt } from '@/lib/guide';
-import { cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { changeText, cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
@@ -117,11 +117,25 @@ function RefundCards({ tree, path }: Passives) {
   return path.act.map((step, i) => {
     const id = `respec-${build.id}-${i}`;
     if (step.t !== 'r' || step.lv > level || id in checks) return null;
+    // A tree swap can take several refunds. The next one shows once the one before it is ticked.
+    const isSameSwap = (other: (typeof path.act)[number]) => other.t === 'r' && other.s === step.s;
+    if (path.act.slice(0, i).some((other, j) => isSameSwap(other) && !(`respec-${build.id}-${j}` in checks))) return null;
+    const following = path.act.findIndex((other, j) => j > i && isSameSwap(other));
+    const inRounds = path.act.filter(isSameSwap).length > 1;
+    // Points to take before the next refund, or the rest of this swap.
+    const retake = inRounds ? path.act.flatMap((other, j) => (other.t === 'a' && other.s === step.s && j > i && (following < 0 || j < following) ? [{ n: other.n, j }] : [])) : [];
     return (
       <div className="card alert wide" key={id}>
         <header><h2>Respec now: refund {step.nodes.length} points</h2><span className="muted">about {step.gold.toLocaleString('en')} gold</span></header>
         {build.respecNote?.level === step.lv && <p className="muted">{build.respecNote.text}</p>}
-        <div className="chips">{step.nodes.map(([n]) => <span className="chip" key={n}><PassivePreview tree={tree} path={path} node={n} /></span>)}</div>
+        <div className="chips">{step.nodes.map(([n]) => <span className="chip" key={n}><PassivePreview tree={tree} path={path} node={n} at={i - 1} /></span>)}</div>
+        {step.change && <p className="after">Then change {changeText(step.change)}. The place on the tree stays, only the attribute changes. The gold above leaves these out.</p>}
+        {retake.length > 0 && (
+          <>
+            <p className="after">Then take these {retake.length} points, in this order.{following > 0 && ' Tick this off after that, and the next refund shows.'}</p>
+            <div className="chips">{retake.map(({ n, j }, order) => <span className="chip" key={n}><b>{order + 1}</b><PassivePreview tree={tree} path={path} node={n} at={j} /></span>)}</div>
+          </>
+        )}
         <ul className="todo after"><Check id={id} checks={checks} toggle={toggle}>Done. Refunded at The Hooded One / Doryani</Check></ul>
       </div>
     );
@@ -154,7 +168,7 @@ function NextPassives({ tree, path }: Passives) {
     const step = path.act[i];
     if (step.t !== 'a') return null;
     const set = SET_NAME[step.set];
-    return <span className={`chip ${set}`} key={i}>{order && <b>{order}</b>}<PassivePreview tree={tree} path={path} node={step.n} />{set && ` (${set})`}</span>;
+    return <span className={`chip ${set}`} key={i}>{order && <b>{order}</b>}<PassivePreview tree={tree} path={path} node={step.n} at={i} />{set && ` (${set})`}</span>;
   };
   return (
     <>

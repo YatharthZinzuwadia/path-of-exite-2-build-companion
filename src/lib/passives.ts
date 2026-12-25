@@ -1,5 +1,5 @@
 // Pure helpers that read a build's point-by-point passive path.
-import type { NodeKind, PathData, PreviewCard, TreeData } from './types.ts';
+import type { NodeKind, PathData, PreviewCard, RefundStep, TreeData } from './types.ts';
 
 /** Weapon set labels by index; 0 means the point is shared by every set. */
 export const SET_NAME = ['', 'I', 'II', 'III'];
@@ -23,14 +23,26 @@ export function stateAt(path: PathData, cursor: number): Map<number, number> {
   return have;
 }
 
-/** [name, stats] of a node, falling back to its type for unnamed ones. */
-export function nodeInfo(tree: TreeData, path: PathData, node: number): [string, string[]] {
+/** [name, stats] of a node after step `cursor`, falling back to its type for unnamed ones. */
+export function nodeInfo(tree: TreeData, path: PathData, node: number, cursor: number): [string, string[]] {
+  // Refunds can switch an attribute node, for example from Intelligence to Strength.
+  for (let i = cursor; i >= 0; i--) {
+    const step = path.act[i];
+    const change = step?.t === 'r' && step.change?.find(([n]) => n === node);
+    if (change) return [change[1], change[2]];
+  }
   return path.info[node] ?? [KIND_NAME[tree.n[node][2]], []];
 }
 
+/** "7 attribute points to Strength" for the switches of one refund. */
+export function changeText(change: NonNullable<RefundStep['change']>): string {
+  const count = Map.groupBy(change, ([, , stats]) => stats[0].replace('+5 to ', ''));
+  return [...count].map(([name, nodes]) => `${nodes.length} attribute points to ${name}`).join(' and ');
+}
+
 /** Preview card of a node. Keystones and jewel sockets can't take weapon set points. */
-export function nodeCard(tree: TreeData, path: PathData, node: number): PreviewCard {
-  const [name, mods] = nodeInfo(tree, path, node);
+export function nodeCard(tree: TreeData, path: PathData, node: number, cursor: number): PreviewCard {
+  const [name, mods] = nodeInfo(tree, path, node, cursor);
   const kind = tree.n[node][2];
   const text = 'KJ'.includes(kind) ? 'Needs a normal level-up point, not a weapon set point.' : undefined;
   return { kind: 'passive', name, type: KIND_NAME[kind], mods, text };

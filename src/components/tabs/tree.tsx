@@ -2,7 +2,7 @@
 // "Tree" tab: the passive tree, one point at a time.
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { centerOn, clampZoom, drawTree, fitNodes, nodeAt } from '@/lib/draw-tree';
-import { nextAdds, nodeCard, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { changeText, nextAdds, nodeCard, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { resolveCursor, useBuild, type Passives } from '../build-context';
 import { usePreviews } from '../preview';
 
@@ -105,7 +105,7 @@ function TreeView({ tree, path }: Passives) {
   const preview = (clientX: number, clientY: number, pinned: boolean) => {
     const node = nodeAt(canvas.current!, tree, camera.current, clientX, clientY);
     if (node === null) hide(true);
-    else show({ card: nodeCard(tree, path, node), box: { left: clientX, right: clientX, top: clientY - 10, bottom: clientY + 10 }, pinned });
+    else show({ card: nodeCard(tree, path, node, cursor), box: { left: clientX, right: clientX, top: clientY - 10, bottom: clientY + 10 }, pinned });
     return node;
   };
   // One pointer pans, two pinch to zoom, a mouse without a button previews.
@@ -196,16 +196,17 @@ function StepCard({ tree, path, cursor }: Passives & { cursor: number }) {
   const step = path.act[cursor];
   if (!step) return <div className="stepinfo"><span>Level 1. Nothing allocated yet.</span><b>Press Next point</b></div>;
 
-  const next = path.act[nextAdds(path, cursor, 1)[0]];
-  const after = next?.t === 'a' && <div className="muted">Next: {nodeInfo(tree, path, next.n)[0]}</div>;
+  const nextStep = nextAdds(path, cursor, 1)[0];
+  const next = path.act[nextStep];
+  const after = next?.t === 'a' && <div className="muted">Next: {nodeInfo(tree, path, next.n, nextStep)[0]}</div>;
   if (step.t === 'r') {
     return (
       <div className="stepinfo">
-        <b>Respec: refund {step.nodes.length}</b>About {step.gold.toLocaleString('en')} gold at level {step.lv}. Red crosses show which.{after}
+        <b>Respec: refund {step.nodes.length}</b>About {step.gold.toLocaleString('en')} gold at level {step.lv}. Red crosses show which.{step.change && ` Then change ${changeText(step.change)}.`}{after}
       </div>
     );
   }
-  const [name, stats] = nodeInfo(tree, path, step.n);
+  const [name, stats] = nodeInfo(tree, path, step.n, cursor);
   const warning = build.nodeWarnings?.[name];
   return (
     <div className="stepinfo">

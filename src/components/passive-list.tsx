@@ -1,5 +1,5 @@
 // The passive order as text: readable without the canvas, by screen readers and by search engines.
-import { SET_NAME } from '@/lib/passives';
+import { changeText, SET_NAME } from '@/lib/passives';
 import type { PathData } from '@/lib/types';
 
 export async function PassiveList({ buildId }: { buildId: string }) {
@@ -19,7 +19,7 @@ export async function PassiveList({ buildId }: { buildId: string }) {
                 {steps.map((step, i) => (
                   <span key={i}>
                     {i > 0 && ', '}
-                    {step.t === 'a' ? `${name(step.n)}${step.set ? ` (${SET_NAME[step.set]})` : ''}` : <b className="bad">refund {step.nodes.map(([n]) => name(n)).join(', ')}</b>}
+                    {step.t === 'a' ? `${name(step.n)}${step.set ? ` (${SET_NAME[step.set]})` : ''}` : <b className="bad">refund {step.nodes.map(([n]) => name(n)).join(', ')}{step.change && `; change ${changeText(step.change)}`}</b>}
                   </span>
                 ))}
               </td>

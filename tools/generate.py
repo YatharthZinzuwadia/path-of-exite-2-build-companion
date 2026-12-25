@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # One entry per build guide. stages: tree names in trees.txt, or 'bridge' to pre-spend points of the next tree.
 # stage_levels: earliest level of a stage. shared: ignore weapon sets in the first stage.
+# in_rounds: stages that swap trees in several refunds, which costs less gold when the kept nodes hang off old ones.
+# attribute_changes: stage -> attribute line that applies from its refund on.
 BUILDS = {
     'duel': {'class': 'Duelist', 'ascendancy': 'Master at Arms',
              'stages': ['duel.two-hander', 'bridge', 'duel.swap', 'duel.endgame'], 'stage_levels': {2: 41},
@@ -23,8 +25,8 @@ BUILDS = {
              'stages': ['monk.campaign', 'monk.mapping', 'monk.minmax'], 'stage_levels': {}, 'shared': True,
              'attributes': ['monk.campaign-attributes', 'monk.attributes'], 'class_options': False},
     'druid': {'class': 'Druid', 'ascendancy': 'Shaman',
-              'stages': ['druid.plants'], 'stage_levels': {}, 'shared': True,
-              'attributes': ['druid.plants-attributes'], 'class_options': True},
+              'stages': ['druid.plants', 'druid.swap'], 'stage_levels': {1: 52}, 'in_rounds': {1}, 'shared': True,
+              'attributes': ['druid.plants-attributes'], 'attribute_changes': {1: 'druid.swap-attributes'}, 'class_options': True},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.
@@ -151,6 +153,58 @@ def plan(current, target, start):
     return refunds, ordered
 
 
+def bridge(have, wanted, start):
+    """The missing nodes that would reconnect kept nodes hanging off the old tree, nearest first."""
+    kept = set(have) & set(wanted)
+    safe = reach(kept, start)
+    if safe == kept:
+        return []
+    came, queue = {i: None for i in [start, *sorted(safe)]}, [start, *sorted(safe)]
+    for node in queue:
+        if node in kept - safe:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = came[node]
+            return [i for i in reversed(path) if i != start and i not in have]
+        for nxt in sorted(ADJ[node] & set(wanted) - set(came)):
+            came[nxt] = node
+            queue.append(nxt)
+    return []
+
+
+def swap_rounds(current, target, start, budget):
+    """Change trees in rounds of (refunds, additions), so that no kept node is ever refunded.
+
+    A round refunds what it can, then spends those points on the new tree. The new nodes hold up
+    what the next round leaves behind. Shared points only.
+    """
+    have = {i: s for i, s in current if not is_ascendancy(i)}
+    wanted = [i for i, _ in target if not is_ascendancy(i)]
+    rounds = []
+    while set(have) != set(wanted):
+        refunds, adds = [], []
+        found = True
+        while found:
+            found = False
+            for node in reversed([i for i in have if i not in wanted]):
+                rest = {i: s for i, s in have.items() if i != node}
+                if connected(rest, start):
+                    have, found = rest, True
+                    refunds.append((node, 0))
+        found = True
+        while found and len(have) < budget:
+            node = next((i for i in [*bridge(have, wanted, start), *wanted] if i not in have and (start in ADJ[i] or ADJ[i] & set(have))), None)
+            found = node is not None
+            if found:
+                have[node] = 0
+                adds.append((node, 0))
+        if not refunds and not adds:
+            raise SystemExit('No valid order for a swap in rounds: check tools/trees.txt')
+        rounds.append((refunds, adds))
+    return rounds
+
+
 def quest_points(level):
     return max([0] + [points for at, points in QUEST_POINTS if level >= at])
 
@@ -178,6 +232,7 @@ def build_path(build, stages, stage_levels):
     start = START[build]
     have, actions, level = {}, [], 1
     for index, target in enumerate(stages):
+        floor = max(level, stage_levels.get(index, level))
         if target == 'bridge':
             # Spend up to 12 shared points of the next tree early, before the refund that needs them.
             candidates = [(i, s) for i, s in stages[index + 1] if not is_ascendancy(i) and s == 0 and i not in have]
@@ -191,21 +246,24 @@ def build_path(build, stages, stage_levels):
                         break
                 else:
                     break
+            rounds = [(refunds, adds)]
+        elif index in BUILDS[build].get('in_rounds', ()):
+            rounds = swap_rounds(list(have.items()), target, start, floor - 1 + quest_points(floor))
         else:
-            refunds, adds = plan(list(have.items()), target, start)
-        floor = max(level, stage_levels.get(index, level))
-        if refunds:
-            for node, _ in refunds:
-                have.pop(node)
-            actions.append({'t': 'r', 's': index, 'lv': floor, 'nodes': [list(r) for r in refunds],
-                            'gold': RESPEC[floor - 1] * len(refunds)})
-            level = floor
-        for node, weapon_set in adds:
-            have[node] = weapon_set
-            level = max(floor, level_needed(have, build), level)
-            actions.append({'t': 'a', 's': index, 'lv': level, 'id': node, 'set': weapon_set, 'k': points_used(have)})
-        assert connected(have, start), f'{build} stage {index} is not connected'
-        print(f'{build} stage {index}: {len(refunds)} refunds, {len(adds)} adds, {points_used(have)} points, level {level}')
+            rounds = [plan(list(have.items()), target, start)]
+        for refunds, adds in rounds:
+            if refunds:
+                for node, _ in refunds:
+                    have.pop(node)
+                actions.append({'t': 'r', 's': index, 'lv': floor, 'nodes': [list(r) for r in refunds],
+                                'gold': RESPEC[floor - 1] * len(refunds)})
+                level = floor
+            for node, weapon_set in adds:
+                have[node] = weapon_set
+                level = max(floor, level_needed(have, build), level)
+                actions.append({'t': 'a', 's': index, 'lv': level, 'id': node, 'set': weapon_set, 'k': points_used(have)})
+            assert connected(have, start), f'{build} stage {index} is not connected'
+            print(f'{build} stage {index}: {len(refunds)} refunds, {len(adds)} adds, {points_used(have)} points, level {level}')
     return actions
 
 
@@ -301,6 +359,17 @@ def node_info(actions, choices, class_name):
             if k in taken or NODES[k].get('isNotable') or NODES[k].get('isKeystone') or NODES[k].get('isJewelSocket')}
 
 
+def add_changes(actions, choices, changes, class_name):
+    """Give the refund step of a stage the nodes that switch attribute there. Fills in `choices` for its new nodes."""
+    choices, current = dict(choices), dict(choices)
+    for stage, later in sorted(changes.items()):
+        refund = next(a for a in actions if a['t'] == 'r' and a['s'] == stage)
+        refund['change'] = [[index_of[k], *describe(k, later, class_name)] for k in later if current.get(k, later[k]) != later[k]]
+        choices = {**later, **choices}
+        current.update(later)
+    return choices
+
+
 def to_indexes(actions):
     for action in actions:
         if action['t'] == 'a':
@@ -360,7 +429,9 @@ write('tree.json', {'n': [[round(keep[k][0]), round(keep[k][1]), kind(k)] for k 
                     'e': [[index_of[e[0]], index_of[e[1]]] + e[2:] for e in edges]})
 for build, conf in BUILDS.items():
     choices = {k: v for name in conf['attributes'] for k, v in attrs[name].items()}
-    info = node_info(actions_of[build], choices, conf['class'] if conf['class_options'] else None)
+    class_name = conf['class'] if conf['class_options'] else None
+    choices = add_changes(actions_of[build], choices, {k: attrs[v] for k, v in conf.get('attribute_changes', {}).items()}, class_name)
+    info = node_info(actions_of[build], choices, class_name)
     write(f'paths/{build}.json', {'start': index_of[START[build]], 'act': to_indexes(actions_of[build]), 'info': info})
 write('classes.json', classes)
 write('respec.json', RESPEC)

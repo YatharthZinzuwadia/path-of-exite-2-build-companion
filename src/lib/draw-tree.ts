@@ -153,7 +153,7 @@ export function drawTree(canvas: HTMLCanvasElement, tree: TreeData, path: PathDa
     tree.n.forEach(([nx, ny, kind], n) => {
       if ((kind !== 'N' && kind !== 'K') || !(show(n) || up.has(n)) || !visible(n)) return;
       const y = Y(ny) + RADIUS[kind] * k + 13;
-      const name = nodeInfo(tree, path, n)[0];
+      const name = nodeInfo(tree, path, n, cursor)[0];
       g.lineWidth = 3;
       g.strokeStyle = '#090b0f';
       g.strokeText(name, X(nx), y);

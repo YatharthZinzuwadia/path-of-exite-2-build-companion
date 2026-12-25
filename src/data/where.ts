@@ -350,7 +350,7 @@ export const LOOK: Record<string, string> = {
 export const VENDORS: Partial<Record<ActId, Advice[]>> = {
   act1: [
     { what: 'Renly', text: 'Weapons, armour, quivers and belts. Swaps Blank Runes for real ones. Check his stock at levels 5, 10 and 15.', source: NPCS },
-    { what: 'Una', text: 'Flasks, rings, amulets and charms. Disenchants items into orb shards.', source: NPCS },
+    { what: 'Una', text: 'Flasks, rings, amulets, charms and caster weapons. Disenchants items into orb shards.', source: NPCS },
     { what: 'Finn', text: 'Gambling for unidentified gear, and the Currency Exchange.', source: NPCS },
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
     { what: 'Varric', text: 'Reforging Bench, after Forged in Blood.', source: LEAGUE },
@@ -486,6 +486,33 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Spirit gem from the King in the Mists: Ravenous Swarm.',
       'Level 5 gem from Leitis: Bonestorm. Cut it at level 14.',
       'Uncut Support Gems, in this order: Rage I, Controlled Destruction, Unleash, Magnified Area I, Rapid Attacks I, Corrosion, Burgeon I, a second Controlled Destruction.',
+    ],
+    act2: [
+      'Level 5 gem from Zarka (Vastiri Outskirts): Thunderstorm.',
+      'Level 7 gem from Zarka (The Halani Gates): keep it uncut. It becomes Spell Totem at level 34.',
+      'Level 2 support gems, in this order: Living Lightning I, Accelerated Growth, Considered Casting.',
+      'Keep one more level 2 support gem uncut for Brutality II at level 52.',
+      'Level 1 support gems: Rapid Casting I, then Escalating Poison.',
+    ],
+    act3: [
+      'The level 7 gem you kept: Spell Totem, when you take Ancestral Bond at level 34. Put Entangle inside.',
+      'Level 9 gem from Rootdredge: Thrashing Vines.',
+      'Level 3 support gems, in this order: Urgent Totems II, Prolonged Duration II.',
+      'Level 1 support gems: Concentrated Area, then another Controlled Destruction.',
+    ],
+    act4: [
+      'Level 13 gem from Tujen: keep it uncut for Ancestral Warrior Totem at level 52.',
+      'Keep three more uncut for level 52: a level 12 gem for Sunder, a level 7 or higher for Leap Slam, a level 3 or higher for Armour Breaker.',
+      'Level 4 support gems, in this order: Heavy Swing and Efficiency II, both for level 52. Then Burgeon II.',
+      'Next level 3 support gem: Magnified Area II.',
+    ],
+    act5: [
+      'Level 14 gem from Elwynian: raise Sunder.',
+      'Level 5 support gems: Heft for the fourth socket of Ancestral Warrior Totem. Then Holy Descent for Leap Slam.',
+    ],
+    act6: [
+      'Every better skill gem: raise Sunder, then Ancestral Warrior Totem.',
+      'Level 5 support gems: finish Heft and Holy Descent.',
     ],
   },
 };

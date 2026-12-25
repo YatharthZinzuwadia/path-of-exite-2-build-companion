@@ -133,7 +133,7 @@ export type TreeData = {
 
 /** set 0 = shared by every weapon set, 1 to 3 = that set only. */
 export type AllocateStep = { t: 'a'; s: number; lv: number; set: number; k: number; n: number };
-export type RefundStep = { t: 'r'; s: number; lv: number; nodes: [node: number, set: number][]; gold: number };
+export type RefundStep = { t: 'r'; s: number; lv: number; nodes: [node: number, set: number][]; gold: number; /** Kept nodes that switch attribute here. */ change?: [node: number, name: string, stats: string[]][] };
 export type PathData = {
   start: number;
   act: (AllocateStep | RefundStep)[];

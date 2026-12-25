@@ -5,9 +5,9 @@ import { druid } from '../src/data/builds/druid.ts';
 import { duel } from '../src/data/builds/duel.ts';
 import { monk } from '../src/data/builds/monk.ts';
 import { buttonLock, isReady, loadoutNow, lockOf, nextUnlock, stageAt } from '../src/lib/guide.ts';
-import { cursorForLevel, nextAdds, pointsIn, stateAt } from '../src/lib/passives.ts';
+import { changeText, cursorForLevel, nextAdds, nodeInfo, pointsIn, stateAt } from '../src/lib/passives.ts';
 import { rowsFor } from '../src/lib/where.ts';
-import type { Advice, PathData } from '../src/lib/types.ts';
+import type { Advice, PathData, RefundStep, TreeData } from '../src/lib/types.ts';
 
 const path = JSON.parse(readFileSync(new URL('../src/data/paths/duel.json', import.meta.url), 'utf8')) as PathData;
 
@@ -58,7 +58,7 @@ test('refunds remove points from the passive path', () => {
 test('the Druid swaps to the staff at 14', () => {
   assert.deepEqual(loadoutNow(druid, 11, {}).map(({ s }) => s), ['Entangle', 'Contagion', 'Mace Strike', 'Skeletal Warrior', 'Ravenous Swarm']);
   assert.deepEqual(nextUnlock(druid, 11), { level: 14, skills: ['Bonestorm'] });
-  assert.ok(isReady(druid, 15) && !isReady(druid, 16) && isReady(duel, 100));
+  assert.ok(isReady(druid, 64) && !isReady(druid, 65) && isReady(duel, 100));
 });
 
 test('a build row replaces the general row with the same name', () => {
@@ -66,4 +66,17 @@ test('a build row replaces the general row with the same name', () => {
   const rows = [row('Orb', 'general'), row('Rune', 'general'), row('Orb', 'own', 'druid'), row('Gem', 'own', 'druid'), row('Gem', 'other', 'monk')];
   assert.deepEqual(rowsFor(rows, 'druid').map(({ what, text }) => `${what} ${text}`), ['Orb own', 'Rune general', 'Gem own']);
   assert.deepEqual(rowsFor(rows, 'duel').map(({ what, text }) => `${what} ${text}`), ['Orb general', 'Rune general']);
+});
+
+test('the Druid switches seven attribute points at 52', () => {
+  const plants = JSON.parse(readFileSync(new URL('../src/data/paths/druid.json', import.meta.url), 'utf8')) as PathData;
+  const tree = JSON.parse(readFileSync(new URL('../src/data/tree.json', import.meta.url), 'utf8')) as TreeData;
+  const at = plants.act.findIndex((a) => a.t === 'r');
+  const refund = plants.act[at] as RefundStep;
+  assert.equal(refund.lv, 52);
+  assert.equal(plants.act.flatMap((a) => (a.t === 'r' ? a.nodes : [])).length, 29);
+  assert.equal(changeText(refund.change!), '7 attribute points to Strength');
+  const node = refund.change![0][0];
+  assert.equal(nodeInfo(tree, plants, node, at - 1)[0], 'Attribute: Int');
+  assert.equal(nodeInfo(tree, plants, node, at)[0], 'Attribute: Str');
 });

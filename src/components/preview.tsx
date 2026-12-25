@@ -88,9 +88,9 @@ export function Named({ children, currency }: { children: string; currency?: boo
   return parts.map(({ text, card }, i) => (card ? <Trigger key={i} card={previews.cards[card]}>{text}</Trigger> : text));
 }
 
-/** A passive by its place on the tree. */
-export function PassivePreview({ tree, path, node }: Passives & { node: number }) {
-  const card = useMemo(() => nodeCard(tree, path, node), [tree, path, node]);
+/** A passive by its place on the tree, as it is after step `at`. */
+export function PassivePreview({ tree, path, node, at }: Passives & { node: number; at: number }) {
+  const card = useMemo(() => nodeCard(tree, path, node, at), [tree, path, node, at]);
   return <Trigger card={card}>{card.name}</Trigger>;
 }
 
