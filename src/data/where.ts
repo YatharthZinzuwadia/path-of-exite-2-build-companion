@@ -10,6 +10,12 @@ const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/'
 const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
 const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
 const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
+const ENDGAME: Source = ['https://conquestcapped.com/guides/path-of-exile-2/endgame/', 'Endgame guide, 12 Dec'];
+const ARBITER: Source = ['https://conquestcapped.com/guides/path-of-exile-2/arbiter-of-ash/', 'Arbiter guide, 12 Dec'];
+const ASCENDANCY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ascendancy-points-guide/', 'Ascendancy guide, 10 Dec'];
+const EXPEDITION: Source = ['https://conquestcapped.com/guides/path-of-exile-2/expedition-league-guide/', 'Expedition guide, 12 Dec'];
+const BREACH: Source = ['https://conquestcapped.com/guides/path-of-exile-2/breach-league-guide/', 'Breach guide, 12 Dec'];
+const PRICES: Source = ['https://poe.ninja/poe2/economy/conquerorsofwraeclast', 'Prices on 25 Dec'];
 const QUEST_DATA: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
 export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-league-mechanic-rewards-cheat-sheet', 'League supplies, 19 Dec'];
@@ -25,10 +31,36 @@ export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-t
 export const SKILL_AREAS = [1, 4, 7, 11, 15, 19, 23, 27, 32, 37, 42, 47, 53, 59, 62];
 export const SUPPORT_AREAS = [1, 16, 33, 45, 55];
 
+/** A unique to buy on the trade site, with its price on 25 Dec 2026. */
+const unique = (price: string, extra = ''): Where => ({ text: `Buy it with Instant Buyout. It costs about ${price}.${extra}`, map: TRADE_SITE, source: PRICES });
+/** A lineage support to buy, and what else drops it. */
+const lineage = (price: string, from = ''): Where => ({ text: `Buy it at the Currency Exchange from level 65. It costs about ${price}.${from && ` It also drops from ${from}.`}`, source: PRICES });
+
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
 export const ITEMS: Record<string, Where> = {
-  Splinterheart: { text: 'Buy it with Instant Buyout at level 16. You need no unlock to buy. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
+  Splinterheart: { text: 'Buy it with Instant Buyout at level 16. You need no unlock to buy. It costs about 1 Exalted Orb. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
   Greentusk: { text: 'Buy two with Instant Buyout before level 41. You need no unlock to buy. One costs about 4 Exalted Orbs (poe.ninja, 25 Dec). Can’t pay yet? Use a one-hand sword and buckler, and parry by hand.', map: TRADE_SITE, source: TRADING },
+  Blackheart: unique('4 Exalted Orbs'),
+  Plaguefinger: unique('13 Exalted Orbs'),
+  'Nascent Hope': unique('38 Exalted Orbs'),
+  'Heart of the Well': unique('1 Divine Orb', ' Pick one with a damage roll.'),
+  'The Fall of the Axe': unique('2.3 Divine Orbs'),
+  'Rite of Passage': unique('160 Divine Orbs'),
+  Headhunter: unique('285 Divine Orbs'),
+  Mageblood: unique('440 Divine Orbs'),
+  "Daresso's Passion": lineage('5 Exalted Orbs', 'any monster'),
+  "Uruk's Smelting": lineage('12 Exalted Orbs', 'any monster'),
+  "Meginord's Pride": lineage('36 Exalted Orbs'),
+  "Zerphi's Infamy": lineage('2.3 Divine Orbs', 'Atziri, the Red Queen'),
+  "Atalui's Bloodletting": lineage('29 Divine Orbs', 'Maztli, Flesh-Shaper and Ytzara, Blood Oracle'),
+  "Arakaali's Lust": lineage('3 Exalted Orbs', 'any monster'),
+  "Tacati's Ire": lineage('3 Exalted Orbs', 'any monster'),
+  "Khatal's Rejuvenation": lineage('34 Divine Orbs', 'Zahmir, the Blade Sovereign'),
+  "Vorana's Siege": lineage('36 Divine Orbs', 'Medved, the Fallen Seer'),
+  'Her Declaration': lineage('61 Divine Orbs', 'the Arbiter of Divinity'),
+  "Uul-Netol's Embrace": lineage('165 Divine Orbs', 'Xesht, We That Are One'),
+  "Craiceann's Rune of Warding": { text: 'Buy it at the Currency Exchange. It costs about 19 Exalted Orbs. You can’t take it out again, so put it in armour you will keep.', source: PRICES },
+  "Perfect Jeweller's Orb": { text: 'Buy it at the Currency Exchange. It costs about 131 Exalted Orbs. It also drops in maps.', source: PRICES },
   "Lesser Jeweller's Orb": { text: 'The first is in the league supplies of the Buried Shrines (Act 2). The second is in the basket at the Orok Campfire in the Sandswept Marsh (Act 3).', source: SUPPLIES },
 };
 
@@ -65,16 +97,26 @@ export const TASKS: Record<string, Where> = {
   a5d: { area: 'Den of Pleasure', text: 'In the Theater of Flesh. Kill Armando and read the book he leaves.', source: ACT5 },
   a6a: { area: "Oriana's Dream", text: 'In the Church of the Fractured. Kill Oriana and read the book.', source: ACT6 },
   a6b: { area: 'Nexus of Nightmare', text: 'Kill the Beast and talk to Doryani. Travel by World Map to The Ziggurat Refuge and talk to Doryani again: that gives the points.', source: ACT6 },
+  e1: { text: 'World Map → The Ziggurat Refuge. Talk to Doryani there, then open your first map with a tier 1 Waystone.', source: ENDGAME },
+  e2: { text: 'Run the first Precursor Tower on the Atlas. Then run the Ancient Gateway and the Burning Monolith.', source: ENDGAME },
+  e3: { text: 'Clear the Western Gateway, then open the Western Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
+  e4: { text: 'Clear the Eastern Gateway, then open the Eastern Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
+  e5: { text: 'At the Burning Monolith, walk past the Mysterious Obelisk to the Sealed Passageway. Add your two Crisis Fragments and press Activate.', source: ARBITER },
+  e6: { text: 'Both are inside the Fortress on the Atlas. Run each with a tier 15 Waystone. One death fails the map. They give the Origin Spark and the Origin Cradle.', source: ENDGAME },
+  e7: { text: 'In the centre of the Fortress. Bring the Origin Spark and the Origin Cradle. You can retry the story fight without limit.', source: ENDGAME },
+  e8: { text: 'Get a Djinn Barya of level 75 or higher that shows 4 trials: it drops in tier 11+ maps, or buy one on the trade site. Put on relics with Honour Resistance, clear 4 floors of the Trial of the Sekhemas and kill Zarokh.', source: ASCENDANCY },
+  e9: { text: 'Do its events in your maps, follow its questline on the Atlas, and kill its boss.', source: ENDGAME },
 };
 
 /** What to take, and what it adds to the reward totals. */
-type Pick = [text: string, gain?: Reward];
+type Pick = [text: string, gain?: Reward, source?: Source];
 /** Which reward each build takes where a quest offers a choice, by build id and checklist id. */
 export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }> = {
   duel: { source: DUEL_GUIDE, of: {
     a2b: ['30% increased Charm Charges gained'],
     a3b: ['25% increased Stun Threshold'],
     a4d: ['Tawhoa: +5 Dexterity. Tasalio: +5% cold resistance. Ngamahu: +5 Strength', { cold: 5 }],
+    e9: ['Expedition, to Olroth', undefined, EXPEDITION],
     a4f: ['Rakiata’s Lesson: 15% of Armour also applies to elemental damage'],
     a4g: ['30% increased Life recovery from flasks'],
   } },
@@ -82,6 +124,7 @@ export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }>
     a2b: ['30% increased Charm Charges gained'],
     a3b: ['25% increased Stun Threshold'],
     a4d: ['Tawhoa: +5% lightning resistance. Tasalio: +5% cold resistance. Ngamahu: +5% fire resistance', { light: 5, cold: 5, fire: 5 }],
+    e9: ['Breach, to Xesht. It also unlocks Archon of Chayula', undefined, BREACH],
     a4f: ['Kaom’s Lesson: 30% increased Armour, Evasion and Energy Shield'],
     a4g: ['30% increased Life recovery from flasks'],
   } },
@@ -288,6 +331,13 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Zarka', text: 'Flasks and general goods. Disenchants items into orb shards.', source: NPCS },
     { what: 'Hilda', text: 'Gambling and the Currency Exchange. Buy back what you sold by mistake.', source: NPCS },
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
+  ],
+  maps: [
+    { what: 'Doryani', text: 'Waystones, one tier below your best finished map. New stock at every level. Rings, amulets and belts too.', source: NPCS },
+    { what: 'Alva and Ange', text: 'Gambling and the Currency Exchange. Ange also manages your shop.', source: NPCS },
+    { what: 'Oswald', text: 'Armour and melee weapons.', source: NPCS },
+    { what: 'Zolin', text: 'Flasks and general goods. Disenchants items into orb shards.', source: NPCS },
+    { what: 'The Hooded One', text: 'Identifies everything, turns a cut gem back into an uncut gem, and refunds Atlas passives.', source: NPCS },
   ],
 };
 

@@ -21,12 +21,17 @@ const MONK_PLAN: Source = ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk pla
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
 const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
+const guide = (page: string, name: string): Source => [`https://conquestcapped.com/guides/path-of-exile-2/${page}/`, name];
+const ENDGAME = guide('endgame', 'Endgame guide, 12 Dec');
+const ASCENDANCY = guide('ascendancy-points-guide', 'Ascendancy guide, 10 Dec');
+const ANOINT = guide('anoint', 'Anoint guide, 17 Dec');
+const PRICES: Source = ['https://poe.ninja/poe2/economy/conquerorsofwraeclast', 'Prices on 25 Dec'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
 /** The same three steps in every act; only the trader changes. */
-const missingGem = (trader: string): Advice => ({
+const missingGem = (trader: string, free = true): Advice => ({
   what: 'A gem', source: NPCS, text: [
-    'Collect the free gems of this act first.',
+    ...(free ? ['Collect the free gems of this act first.'] : []),
     'Take a cut gem you don’t use to The Hooded One in town. He turns it back into an uncut gem for gold. It must be the same type, and the same level or higher. Never give him a gem with added sockets: they are lost.',
     `Buy the uncut gem from ${trader}, at the Currency Exchange.`,
   ],
@@ -171,6 +176,22 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
   ],
 };
 
+const third: Advice = { what: '3rd Ascendancy, from level 60', text: ['Get a Djinn Barya of level 60 or higher that shows 3 trials. It drops at the end of the campaign, or buy one on the trade site.', 'Enter the Trial of the Sekhemas with the Desert Map in the Ardura Caravan (Act 2).', 'Clear 3 floors. The last boss is Ashar, the Sand Mother.'], source: ASCENDANCY };
+
+/** Things to unlock, step by step. */
+export const UNLOCKS: Partial<Record<ActId, Advice[]>> = {
+  act6: [third],
+  maps: [
+    third,
+    { build: 'monk', what: 'Archon of Chayula', text: ['Find Ailith next to an Unstable Breach in a map. That opens the Monastery of the Keepers, in the south of the Atlas.', 'Talk to Ailith there and open a Wombgift at the Genesis Tree.', 'Finish 5 Breaches in maps. Then use the quest Breachstone on a Breach Stronghold.', 'Reach the Hive Colony. Kill It That Was Tul and It That Was Esh: they drop the Breachlord Sac.', 'Take the hidden passage left of the Genesis Tree. Offer the Sac in The Dreamer’s chamber, then speak to The Dreamer.'], source: guide('archon-of-chayula', 'Archon guide, 16 Dec') },
+    { build: 'monk', what: 'Xesht, the Breach boss', text: 'A Breachlord Sac also opens this fight. You don’t need it for Archon.', source: guide('breach-league-guide', 'Breach guide, 12 Dec') },
+    { build: 'duel', what: 'Olroth, the Expedition boss', text: ['Do an Expedition you find in a map.', 'Travel to the Ruins of Kingsmarch, on the south-east coast of the Atlas.', 'Follow the questline to Olroth.'], source: guide('expedition-league-guide', 'Expedition guide, 12 Dec') },
+    { build: 'duel', what: 'Amulet anoints', text: ['Free Elder Madox at your first Delirium mirror in a map.', 'Go to The Withered Willow, in the south-west of the Atlas.', 'Kill five map bosses while under a Mirror of Delirium.'], source: guide('delirium-league-guide', 'Delirium guide, 12 Dec') },
+    { build: 'duel', what: 'Anoint Frenetic first', text: ['Wait for an amulet you will keep.', 'Buy at the Currency Exchange: Diluted Liquid Ire, Concentrated Liquid Suffering, Diluted Liquid Guilt. About 645 Exalted Orbs together.', 'Put the amulet in the top slot. Ctrl-click the three in that order and press Instil.'], source: ANOINT },
+    { build: 'duel', what: 'Anoint Fervour later', text: 'Same steps with Concentrated Liquid Fear, Diluted Liquid Guilt, Concentrated Liquid Isolation. About 7.5 Divine Orbs.', source: ANOINT },
+  ],
+};
+
 /** The best item bases for the levels of an act. */
 export const BASES: Partial<Record<ActId, Advice[]>> = {
   act1: [
@@ -217,6 +238,12 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Weapon', text: 'Keep the Regalia Longsword. It beats the Dread Longsword of level 61.', source: POB },
     { build: 'monk', what: 'Weapon', text: 'Level 61: Heavy Bow (108 Dex).', source: POB },
     { build: 'monk', what: 'Belt', text: 'Level 62: Fine Belt.', source: POB },
+  ],
+  maps: [
+    { build: 'duel', what: 'Weapon', text: 'Two rare Greatswords, bought on the trade site. They only drop in areas of level 73 or higher.', source: ['https://poe2db.tw/us/Greatsword', 'Greatsword data'] },
+    { build: 'duel', what: 'Runes for your swords', text: 'Perfect Iron Rune: about 450 Exalted Orbs each at the Currency Exchange. A rune can’t be taken out, so wait for swords you will keep.', source: PRICES },
+    { build: 'monk', what: 'Runes for your bow', text: 'Countess Seske’s Rune of Archery (+1 arrow, about 23 Exalted Orbs) and Idol of Thruldana (+1 poison per target, about 14). A rune can’t be taken out, so wait for a bow you will keep.', source: PRICES },
+    { build: 'monk', what: 'Rune for your body armour', text: 'Craiceann’s Rune of Warding, about 19 Exalted Orbs.', source: PRICES },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -278,10 +305,17 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'More gear', text: ['Oriath Harbour: the locked chest on The Fair Marylene. The rare Admiral has the key.', 'The Cisterns: Rafe’s Confession.', 'Eternal Pantheon: the Ring of Statues puzzle.', 'The Hallowed Tombs: the coffin chest in the Cemetery Block. It is trapped.', 'Gardens of Cecilia: the Hedge Maze and the Unfinished Match.', 'Fallen Estates: the Wine Cellar.', 'Estate of the High Templar: the Gemling Apparatus, the wardrobe in Dominus’ Bedchamber and the Exhibit of Wealth.', 'Cradle of the Nine: Oriana’s Office.', 'Noble Terraces: ring the Tolling Bells.', 'Square of the Saviour: the supply chests before the last fight.'], source: ACT5 },
   ],
   act6: [
-    missingGem('Hilda'),
+    missingGem('Hilda', false),
     { what: 'A better weapon', text: ['Check Delwyn after every level-up.', 'Delwyn has none of your type? Gamble for it at Hilda.'], source: NPCS },
     { what: 'Resistances for Oriana and the Beast', text: ['Get fire, cold and lightning to 75%.', 'Change rings first, then runes, then charms.'], source: ACT6 },
     { what: 'Flasks', text: 'Level 60: buy Ultimate flasks from Zarka.', source: LEVELING },
+  ],
+  maps: [
+    missingGem('Alva', false),
+    { what: 'A Waystone of the right tier', text: ['Buy the highest tier Doryani sells. New stock comes at every level.', 'Combine three of one tier into one of the next at the Forgemaster’s Bench.', 'Still short? Buy one on the trade site for a few Exalted Orbs.'], source: ENDGAME },
+    { what: 'Resistances', text: 'Get fire, cold and lightning to 75% before your first map.', source: ENDGAME },
+    { build: 'duel', what: 'Lineage supports', text: ['Level 65: buy Daresso’s Passion, Uruk’s Smelting and Meginord’s Pride at the Currency Exchange.', 'Buy Zerphi’s Infamy next, then Atalui’s Bloodletting.', 'Until then, Eviscerate takes Heavy Swing and the other sockets stay empty.'], source: PRICES },
+    { build: 'monk', what: 'Lineage supports', text: ['Level 65: buy Arakaali’s Lust at the Currency Exchange.', 'Buy the ones that cost Divine Orbs later. Until then their sockets stay empty.'], source: PRICES },
   ],
 };
 

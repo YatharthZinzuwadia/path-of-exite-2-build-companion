@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
 import { ANSWERS, FACTS } from '../src/data/compare.ts';
-import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES } from '../src/data/loot.ts';
+import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES, UNLOCKS } from '../src/data/loot.ts';
 import { FREE_GEMS, ITEMS, PICKS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { SUP } from '../src/data/supports.ts';
 
@@ -111,7 +111,7 @@ for (const id of Object.keys(TASKS)) need(ids.includes(id), `TASKS: unknown chec
 need(unique([...ids, ...freeGems.map((gem) => gem.id)]), 'FREE_GEMS: duplicate id');
 for (const { area } of [...Object.values(TASKS), ...freeGems, ...Object.values(ROUTE).flatMap((route) => route.stops)]) need(!area || areas.has(area), `where.ts: unknown area "${area}"`);
 for (const { of } of Object.values(PICKS)) for (const id of Object.keys(of)) need(id in TASKS, `where.ts: unknown pick "${id}"`);
-const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, SUPPLIES, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT];
+const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, SUPPLIES, UNLOCKS, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT];
 for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
 if (problems.length) {

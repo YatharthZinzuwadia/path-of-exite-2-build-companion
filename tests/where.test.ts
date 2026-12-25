@@ -16,12 +16,13 @@ test('gems say which uncut gem they need and where it drops', () => {
 
 test('ascendancy skills and lineage supports have no uncut gem', () => {
   assert.equal(where('Into the Breach'), '');
-  assert.equal(where("Arakaali's Lust"), '');
+  assert.doesNotMatch(where("Arakaali's Lust"), /Uncut/);
 });
 
 test('orb orders carry over until a later act replaces them', () => {
   const source: [string, string] = ['https://example.com', ''];
   const table = { act1: [{ what: 'A', text: 'old', source }, { what: 'B', text: 'stays', source }], act2: [{ what: 'A', text: 'new', source }] };
   assert.deepEqual(upTo(['act1', 'act2'], 'act2', table).map(({ text }) => text), ['new', 'stays']);
+  assert.deepEqual(upTo(['act1', 'act2', 'maps'], 'maps', table), []);
   assert.deepEqual(upTo(['act1', 'act2'], 'act1', table).map(({ text }) => text), ['old', 'stays']);
 });

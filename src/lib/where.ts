@@ -25,8 +25,10 @@ export function whereOf(card: PreviewCard, supportLevel = 0): Where | undefined 
   return { text: free ? `${drops} Free one in ${free.area}: ${free.text}` : drops, source: GEM_DROPS };
 }
 
-/** The orders of an act plus those of earlier acts, unless a later row for the same thing replaces them. */
+/** The orders of an act plus those of earlier acts, unless a later row for the same thing replaces them.
+ * Maps start fresh: campaign orders are wrong for endgame gear. */
 export function upTo(acts: ActId[], act: ActId, table: Partial<Record<ActId, Advice[]>>): Advice[] {
+  if (act === 'maps') return table.maps ?? [];
   const rows = new Map<string, Advice>();
   for (const id of acts.slice(0, acts.indexOf(act) + 1)) for (const row of table[id] ?? []) rows.set(`${row.build ?? ''}|${row.what}`, row);
   return [...rows.values()];

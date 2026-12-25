@@ -2,7 +2,7 @@
 // "Loot" tab: spares and missing items for an act, then orbs, crafting and what to sell.
 import { useState } from 'react';
 import { ACTS } from '@/data/campaign';
-import { BASES, ORBS, SORT, SUPPLIES } from '@/data/loot';
+import { BASES, ORBS, SORT, SUPPLIES, UNLOCKS } from '@/data/loot';
 import { actIndex } from '@/lib/guide';
 import { upTo } from '@/lib/where';
 import type { ActId, Advice } from '@/lib/types';
@@ -11,7 +11,7 @@ import { ActAdvice, AdviceList, Vendors } from '../where';
 
 /** One card of orders. Hidden while an act has none. */
 function Rows({ title, note, rows }: { title: string; note?: string; rows?: Advice[] }) {
-  return rows && <div className="card"><header><h2>{title}</h2></header>{note && <p className="muted">{note}</p>}<AdviceList rows={rows} /></div>;
+  return rows && rows.length > 0 && <div className="card"><header><h2>{title}</h2></header>{note && <p className="muted">{note}</p>}<AdviceList rows={rows} /></div>;
 }
 
 export function LootTab() {
@@ -28,6 +28,7 @@ export function LootTab() {
       </div>
       <div className="stack">
         <ActAdvice act={act} />
+        <Rows title="Unlock these" rows={UNLOCKS[act]} />
         <Rows title="Best gear for these levels" rows={BASES[act]} />
         <Rows title="League supplies · one per area" note="Only for characters in the Conquerors of Wraeclast league. Free Varric from the prison caravan in Clearfell first. Then kill the guards around the supplies in each area, take them, and return to Varric." rows={SUPPLIES[act]} />
         <Rows title="How to use orbs" note="Right-click the orb, then left-click the item." rows={upTo(ACTS.map(({ id }) => id), act, ORBS)} />
