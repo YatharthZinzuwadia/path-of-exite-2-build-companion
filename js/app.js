@@ -188,17 +188,30 @@ function fitNodes(cv, nodes, minSpan){
 }
 // Node a path step is about (the first one for a refund).
 function focusNode(c){ const a = path().act[c]; if (!a) return path().start; return a.t === 'a' ? a.n : a.nodes[0][0]; }
+// Set while a respec step is zoomed out: from = the zoom before, to = the zoom used.
+let respecZoom = null;
 // Centres the big tree on a step, optionally keeping the current zoom.
+// A respec step zooms out far enough to show every refunded node.
 function centerOn(c, keepZoom){
-  const cv = $('#tree'), n = focusNode(c), [x,y] = TREE.n[n];
-  cam = {x, y, s: keepZoom && cam.s > .05 ? cam.s : (cv.clientWidth || 800) / 3600};
+  const cv = $('#tree'), a = path().act[c], [x,y] = TREE.n[focusNode(c)];
+  const last = respecZoom && respecZoom.to === cam.s ? respecZoom.from : cam.s;
+  const s = keepZoom && last > .05 ? last : (cv.clientWidth || 800) / 3600;
+  respecZoom = null; cam = {x, y, s};
+  if (a && a.t === 'r') {
+    // Fit into the space under the step card, which is about 110px tall.
+    const fit = fitNodes(cv, a.nodes.map(([n]) => n), 0), h = cv.clientHeight || 400, card = 110;
+    const z = Math.min(s, fit.s * (h - card) / h);
+    cam = {x: fit.x, y: fit.y - card / 2 / z, s: z};
+    respecZoom = {from: s, to: z};
+  }
 }
 
 // Redraws the Tree tab: canvas, step card, pulse marker, slider and set buttons.
 function drawMain(){
   if (!TREE || S.tab !== 'tree') return;
-  const cv = $('#tree'), pr = drawTree(cv, cursor, cam, {set:setFilter, ahead:6});
   const acts = path().act, a = acts[cursor], have = stateAt(cursor);
+  // No numbered rings on a respec step: they would cover the red crosses.
+  const cv = $('#tree'), pr = drawTree(cv, cursor, cam, {set:setFilter, ahead: a && a.t === 'r' ? 0 : 6});
   const box = $('#stepinfo'), pulse = $('#pulse');
   const nxt = nextAdds(cursor, 1)[0];
   let html;
@@ -212,6 +225,8 @@ function drawMain(){
   }
   if (nxt !== undefined && a) html += `<div class="muted">Next: ${esc(info(acts[nxt].n)[0])}</div>`;
   box.innerHTML = html;
+  // Clear the tapped node's text once nothing is picked any more.
+  if (picked === null) $('#nodeinfo').textContent = 'Tap any node to read it.';
   if (a && a.t === 'a' && pr) { const [x,y] = TREE.n[a.n]; const px = pr.X(x), py = pr.Y(y); pulse.hidden = px<0||py<0||px>cv.clientWidth||py>cv.clientHeight; pulse.style.left = px+'px'; pulse.style.top = py+'px'; }
   else pulse.hidden = true;
   const range = $('#step-range'); range.max = acts.length - 1; range.min = -1; range.value = cursor;
