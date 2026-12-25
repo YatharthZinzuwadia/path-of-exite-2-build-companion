@@ -1,5 +1,5 @@
 // Pure helpers that read a build's point-by-point passive path.
-import type { NodeKind, PathData, TreeData } from './types.ts';
+import type { NodeKind, PathData, PreviewCard, TreeData } from './types.ts';
 
 /** Weapon set labels by index; 0 means the point is shared by every set. */
 export const SET_NAME = ['', 'I', 'II', 'III'];
@@ -26,6 +26,14 @@ export function stateAt(path: PathData, cursor: number): Map<number, number> {
 /** [name, stats] of a node, falling back to its type for unnamed ones. */
 export function nodeInfo(tree: TreeData, path: PathData, node: number): [string, string[]] {
   return path.info[node] ?? [KIND_NAME[tree.n[node][2]], []];
+}
+
+/** Preview card of a node. Keystones and jewel sockets can't take weapon set points. */
+export function nodeCard(tree: TreeData, path: PathData, node: number): PreviewCard {
+  const [name, mods] = nodeInfo(tree, path, node);
+  const kind = tree.n[node][2];
+  const text = 'KJ'.includes(kind) ? 'Needs a normal level-up point, not a weapon set point.' : undefined;
+  return { kind: 'passive', name, type: KIND_NAME[kind], mods, text };
 }
 
 /** Points used per weapon set: shared points plus the fullest set. */
