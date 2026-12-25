@@ -21,9 +21,13 @@ export type Source = [url: string, label: string];
 export type Note = { text: string; source: Source };
 
 /** How to find something, with an optional map or screenshot to open. */
-export type Where = { text: string; source: Source; map?: Source };
-/** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... */
-export type Advice = { what: string; act?: string; text: string; source: Source };
+export type Where = { text: string; area?: string; source: Source; map?: Source };
+/** A guaranteed uncut gem. Its level is left out when no source states it. */
+export type FreeGem = Where & { id: string; area: string; kind: 'skill' | 'spirit' | 'support'; level?: number };
+/** One area on the way through an act. */
+export type Stop = { area: string; how: string; side?: boolean; wp?: boolean };
+/** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... A list is done step by step. */
+export type Advice = { what: string; act?: string; text: string | string[]; source: Source };
 
 export type Build = {
   id: string;

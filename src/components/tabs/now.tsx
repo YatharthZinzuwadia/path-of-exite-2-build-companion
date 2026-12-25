@@ -102,7 +102,7 @@ export function NowTab() {
           </ul>
         </div>
 
-        <ActAdvice act={act.id} />
+        <ActAdvice act={act.id} now />
       </div>
     </>
   );

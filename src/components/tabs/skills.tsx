@@ -4,6 +4,7 @@ import { SUP } from '@/data/supports';
 import { lockOf } from '@/lib/guide';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
+import { WhereFor } from '../where';
 import { SetBadge, SideNote, SourceLine, StagePicker } from '../ui';
 
 // Orb needed for each socket; the first two are free.
@@ -45,6 +46,7 @@ export function SkillsTab() {
                 {skill.attr && <span className="chip">{skill.attr}</span>}
               </div>
               <p className="what">{skill.what}{tip && <b> <Named>{tip}</Named></b>}</p>
+              <WhereFor name={s} />
               {sup.length > 0 && <Supports names={sup} />}
             </article>
           );

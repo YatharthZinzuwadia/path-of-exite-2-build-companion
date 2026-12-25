@@ -220,8 +220,19 @@ th{font:600 14px var(--display);color:var(--muted)}
 .advice dd{margin:2px 0 0;font-size:14px}
 .advice .act{color:var(--accent)}
 .advice a,.where a{font-size:12px;color:var(--muted)}
-.areas{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;display:grid;gap:3px}
-.areas b{display:inline-block;width:24px;color:var(--accent);font-family:var(--display)}
+.advice ol,.steps{margin:0;padding-left:20px}
+.steps li{padding:3px 0;font-size:14px}
+/* Route map: a line of stops, with side areas on a branch */
+.route{list-style:none;margin:10px 0 6px;padding:0;font-size:13.5px}
+.route li{position:relative;padding:0 0 12px 22px}
+.route li::before{content:'';position:absolute;left:6px;top:9px;bottom:-9px;border-left:2px solid var(--line)}
+.route li:last-child::before{display:none}
+.route li::after{content:'';position:absolute;left:1px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.route .side{padding-left:44px}
+.route .side::after{left:26px;top:5px;width:8px;height:8px;background:var(--panel);border:2px solid var(--accent)}
+.route .side b::before{content:'';position:absolute;left:8px;top:10px;width:18px;border-top:2px solid var(--line)}
+.route b{font:600 16px var(--display)}
+.route .get{color:var(--good)}
 
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}

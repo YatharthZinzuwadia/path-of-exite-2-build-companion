@@ -1,65 +1,109 @@
 'use client';
 // Where to find things, and what to do with them.
 import AREAS from '@/data/areas.json';
-import { SPARE, MISSING } from '@/data/loot';
-import { GEMS, ITEMS } from '@/data/where';
+import { ACTS } from '@/data/campaign';
+import { MISSING, SPARE } from '@/data/loot';
+import { CUTS, FREE_GEMS, ROUTE, TASKS, VENDORS } from '@/data/where';
+import { SUP } from '@/data/supports';
 import { fillAdvice } from '@/lib/guide';
-import type { ActId, Advice, PreviewCard, Where } from '@/lib/types';
+import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
+import { gemName, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
 import { Named } from './preview';
-import { SourceLink } from './ui';
+import { Check, SourceLink } from './ui';
 
-/** Entry for a preview card: by name, or by gem kind for everything cut from an uncut gem. */
-export function whereOf(card: PreviewCard): Where | undefined {
-  if (ITEMS[card.name]) return ITEMS[card.name];
-  if (card.kind === 'support' && !card.lineage) return GEMS.support;
-  // Gems without a colour come from an ascendancy or an item, not from an uncut gem.
-  if (card.kind === 'gem' && card.color) return card.tags?.includes('Persistent') ? GEMS.spirit : GEMS.skill;
-}
+/** Level and bosses of each campaign area. */
+const LEVELS = new Map((AREAS as [number, number, string, string[]][]).map(([, level, name, bosses]) => [name, { level, bosses }]));
 
 /** One line that says where something is. */
 export function WhereLine({ where }: { where?: Where }) {
   return where ? (
     <span className="where">
-      <b>Where:</b> {where.text} {where.map && <><SourceLink source={where.map} /> · </>}<SourceLink source={where.source} />
+      <b>{where.area ?? 'Where'}:</b> {where.text} {where.map && <><SourceLink source={where.map} /> · </>}<SourceLink source={where.source} />
     </span>
   ) : null;
+}
+
+/** The same line for a gem or item by name. */
+export function WhereFor({ name }: { name: string }) {
+  const card = useBuild().previews?.cards[name];
+  return card ? <WhereLine where={whereOf(card, SUP[name])} /> : null;
 }
 
 /** Orders for one situation each, for example "Spare uncut gem: use it on Eviscerate". */
 export function AdviceList({ rows }: { rows: Advice[] }) {
   const { build, level, checks } = useBuild();
+  const fill = (text: string) => <Named currency>{fillAdvice(text, build, level, checks)}</Named>;
   return (
     <dl className="advice">
       {rows.map(({ what, act, text, source }) => (
         <div key={what}>
           <dt><Named currency>{what}</Named></dt>
-          <dd>{act && <b className="act">{act}</b>} <Named currency>{fillAdvice(text, build, level, checks)}</Named> <SourceLink source={source} /></dd>
+          <dd>
+            {act && <b className="act">{act} </b>}
+            {typeof text === 'string' ? fill(text) : <ol>{text.map((step) => <li key={step}>{fill(step)}</li>)}</ol>} <SourceLink source={source} />
+          </dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** "Spare items" and "Can't find something" for one act. */
-export function ActAdvice({ act }: { act: ActId }) {
+type Ticks = { checks: Record<string, 1>; toggle: (id: string, on: boolean) => void };
+
+/** Free uncut gems as a checklist. */
+function FreeGemList({ gems, checks, toggle }: Ticks & { gems: FreeGem[] }) {
+  return <ul className="todo">{gems.map((gem) => <Check key={gem.id} id={gem.id} checks={checks} toggle={toggle}>{gemName(gem)}<WhereLine where={gem} /></Check>)}</ul>;
+}
+
+/** What to cut, free gems, spares and missing items for one act. The Now tab passes `now`: only open gems you are strong enough for. */
+export function ActAdvice({ act, now }: { act: ActId; now?: boolean }) {
+  const { build, level, checks, toggle } = useBuild();
+  const cuts = CUTS[build.id]?.[act] ?? [];
+  const gems = (FREE_GEMS[act] ?? []).filter(({ id, area }) => !now || (!(id in checks) && LEVELS.get(area)!.level <= level + 2));
   const spare = SPARE[act] ?? [];
   const missing = MISSING[act] ?? [];
+  const name = ACTS.find(({ id }) => id === act)!.name;
   return (
     <>
+      {cuts.length > 0 && <div className="card"><header><h2>What to cut your gems into · {name}</h2></header><ol className="steps">{cuts.map((line) => <li key={line}><Named>{line}</Named></li>)}</ol></div>}
       {spare.length > 0 && <div className="card"><header><h2>Spare items? Do this</h2></header><AdviceList rows={spare} /></div>}
       {missing.length > 0 && <div className="card"><header><h2>Missing something? Do this</h2></header><AdviceList rows={missing} /></div>}
+      {gems.length > 0 && <div className="card"><header><h2>Free gems · {name}</h2></header><FreeGemList gems={gems} checks={checks} toggle={toggle} /></div>}
     </>
   );
 }
 
-/** Areas of an act with their monster level and bosses. The first number is the act. */
-export function ActAreas({ act }: { act: number }) {
-  const rows = (AREAS as [number, number, string, string[]][]).filter(([of, level]) => of === act && level > 0);
-  return rows.length > 0 && (
-    <details className="order">
-      <summary>All areas and bosses</summary>
-      <ul className="areas">{rows.map(([, level, name, bosses]) => <li key={name}><b>{level}</b> {name}{bosses.length > 0 && <span className="muted"> · {bosses.join(', ')}</span>}</li>)}</ul>
+/** Who sells and does what in the act's town. */
+export function Vendors({ act }: { act: ActId }) {
+  const rows = VENDORS[act] ?? [];
+  const town = ACTS.find(({ id }) => id === act)!.hub;
+  return rows.length > 0 && <div className="card"><header><h2>Who to visit · {town}</h2></header><AdviceList rows={rows} /></div>;
+}
+
+/** The act as a line of stops: how to get to each area, its level, and what to pick up there. Side areas branch off. */
+export function RouteMap({ act, open }: { act: ActId; open?: boolean }) {
+  const route = ROUTE[act];
+  if (!route) return null;
+  const tasks = ACTS.find(({ id }) => id === act)!.items;
+  return (
+    <details className="order" open={open}>
+      <summary>Route map</summary>
+      <ol className="route">
+        {route.stops.map(({ area, side, wp, how }) => {
+          const { level, bosses } = LEVELS.get(area)!;
+          const get = [...tasks.filter(([id]) => TASKS[id]?.area === area).map(([, , reward]) => reward), ...(FREE_GEMS[act] ?? []).filter((gem) => gem.area === area).map(gemName)];
+          return (
+            <li key={area} className={side ? 'side' : undefined}>
+              <b>{area}</b> <span className="muted">level {level}{wp && ' · waypoint'}</span>
+              <div>{how}</div>
+              {bosses.length > 0 && <div className="muted">Boss: {bosses.join(', ')}</div>}
+              {get.length > 0 && <div className="get">Get: {get.join(' · ')}</div>}
+            </li>
+          );
+        })}
+      </ol>
+      <SourceLink source={route.source} />
     </details>
   );
 }

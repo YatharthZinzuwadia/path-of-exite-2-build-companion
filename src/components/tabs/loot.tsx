@@ -6,7 +6,7 @@ import { ORBS, SORT } from '@/data/loot';
 import { actIndex } from '@/lib/guide';
 import type { ActId } from '@/lib/types';
 import { useBuild } from '../build-context';
-import { ActAdvice, AdviceList } from '../where';
+import { ActAdvice, AdviceList, Vendors } from '../where';
 
 export function LootTab() {
   const { level } = useBuild();
@@ -22,6 +22,7 @@ export function LootTab() {
       </div>
       <div className="grid">
         <ActAdvice act={act} />
+        <Vendors act={act} />
         {ORBS.length > 0 && <div className="card wide"><header><h2>Orbs: what each one is for</h2></header><AdviceList rows={ORBS} /></div>}
         {SORT.length > 0 && <div className="card wide"><header><h2>Sell, salvage or keep</h2></header><AdviceList rows={SORT} /></div>}
       </div>

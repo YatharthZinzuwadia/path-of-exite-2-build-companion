@@ -3,10 +3,12 @@
 import { createContext, use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { CURRENCY_SHORT } from '@/data/currency';
 import { nodeCard } from '@/lib/passives';
+import { SUP } from '@/data/supports';
 import { at, finder, gemLevel, splitNames } from '@/lib/previews';
+import { whereOf } from '@/lib/where';
 import type { PreviewCard } from '@/lib/types';
 import { useBuild, type Passives } from './build-context';
-import { WhereLine, whereOf } from './where';
+import { WhereLine } from './where';
 
 /** Where the card belongs: the box of the name, or a point on the tree. */
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -140,7 +142,7 @@ function CardText({ card }: { card: PreviewCard }) {
   const tooLow = level < Math.max(needLevel, Number(needs.find(([label]) => label === 'Level')?.[1] ?? 0));
   const kind = card.kind === 'support' ? `${card.lineage ? 'Lineage support' : 'Support'} gem` : card.kind === 'gem' ? `${card.type} skill gem` : card.type;
 
-  const where = whereOf(card);
+  const where = whereOf(card, SUP[card.name]);
 
   return (
     <>

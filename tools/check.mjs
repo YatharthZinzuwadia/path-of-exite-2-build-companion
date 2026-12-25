@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
 import { ANSWERS, FACTS } from '../src/data/compare.ts';
+import { MISSING, ORBS, SORT, SPARE } from '../src/data/loot.ts';
+import { FREE_GEMS, ITEMS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { SUP } from '../src/data/supports.ts';
 
 const json = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -101,6 +103,15 @@ need(unique(ids), 'ACTS: duplicate checklist id');
 // Every fact on the Verdict tab needs a source.
 for (const fact of FACTS) need(fact.duel && fact.monk && fact.sources.length > 0 && fact.sources.every(([url]) => url.startsWith('https://')), `FACTS: "${fact.label}" lacks a value or source`);
 need(unique(ANSWERS.map(([question]) => question)), 'ANSWERS: duplicate question');
+
+// Everything with a location must point to a real area, a real checklist item and a source.
+const areas = new Set(json('areas.json').map(([, , name]) => name));
+const freeGems = Object.values(FREE_GEMS).flat();
+for (const id of Object.keys(TASKS)) need(ids.includes(id), `TASKS: unknown checklist id "${id}"`);
+need(unique([...ids, ...freeGems.map((gem) => gem.id)]), 'FREE_GEMS: duplicate id');
+for (const { area } of [...Object.values(TASKS), ...freeGems, ...Object.values(ROUTE).flatMap((route) => route.stops)]) need(!area || areas.has(area), `where.ts: unknown area "${area}"`);
+const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS].flatMap((acts) => Object.values(acts).flat()), ...ORBS, ...SORT];
+for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
 if (problems.length) {
   console.error(problems.join('\n'));
