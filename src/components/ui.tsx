@@ -1,0 +1,73 @@
+'use client';
+// Small pieces used by several tabs.
+import { Fragment, type ReactNode } from 'react';
+import { ACTS } from '@/data/campaign';
+import type { Step, WeaponSet } from '@/lib/types';
+import { useBuild } from './build-context';
+
+/** One checklist row. `id` is the saved id. */
+export function Check({ id, checks, toggle, children }: { id: string; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
+  return (
+    <li>
+      <label>
+        <input type="checkbox" checked={id in checks} onChange={(e) => toggle(id, e.target.checked)} />
+        <span>{children}</span>
+      </label>
+    </li>
+  );
+}
+
+/** A rotation as a row of key caps. */
+export function Sequence({ steps }: { steps: Step[] }) {
+  return (
+    <div className="seq">
+      {steps.map(([button, hint], i) => (
+        <Fragment key={i}>
+          {i > 0 && <span className="arrow">→</span>}
+          <span className="key">{button}{hint && <small>{hint}</small>}</span>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
+export function SetBadge({ set }: { set?: WeaponSet }) {
+  return set ? <span className={`badge ${set}`}>Set {set}</span> : null;
+}
+
+/** Stage switcher for the Skills, Gear and Fight tabs. */
+export function StagePicker({ tab }: { tab: 'skills' | 'gear' | 'fight' }) {
+  const { build, stageOf, pickStage } = useBuild();
+  return (
+    <span className="seg" role="group" aria-label="Stage of the build">
+      {build.stages.map((s) => (
+        <button key={s.id} aria-pressed={s.id === stageOf(tab)} onClick={() => pickStage(tab, s.id)}>
+          {s.name} · {s.from}{s.to < 100 ? `–${s.to}` : '+'}
+        </button>
+      ))}
+    </span>
+  );
+}
+
+const sum = (checks: Record<string, 1>, kind: 'wp' | 'sp' | 'fire' | 'cold' | 'light', all = false) =>
+  ACTS.flatMap((a) => a.items).reduce((total, [id, , , reward]) => total + (all || id in checks ? reward[kind] ?? 0 : 0), 0);
+
+/** Permanent rewards collected so far, out of everything on the checklist. */
+export function RewardMeters({ checks }: { checks: Record<string, 1> }) {
+  const meters = [['Weapon set points', 'wp', ''], ['Spirit', 'sp', ''], ['Cold res', 'cold', '%'], ['Lightning res', 'light', '%'], ['Fire res', 'fire', '%']] as const;
+  return (
+    <div className="meters">
+      {meters.map(([label, kind, unit]) => {
+        const value = sum(checks, kind);
+        const max = sum(checks, kind, true);
+        return (
+          <div className="card meter" key={kind}>
+            <span className="muted">{label}</span>
+            <b>{value}{unit} <small className="muted">/ {max}{unit}</small></b>
+            <div className="track"><i style={{ width: `${(value / max) * 100}%` }} /></div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

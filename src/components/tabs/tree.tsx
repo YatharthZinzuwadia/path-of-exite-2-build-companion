@@ -1,0 +1,216 @@
+'use client';
+// "Tree" tab: the passive tree, one point at a time.
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { centerOn, clampZoom, drawTree, fitNodes, nodeAt } from '@/lib/draw-tree';
+import { nextAdds, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { resolveCursor, useBuild, type Passives } from '../build-context';
+
+export function TreeTab() {
+  const { passives } = useBuild();
+  if (passives === 'failed') return <p>The passive tree did not load. Reload the page.</p>;
+  return passives ? <TreeView {...passives} /> : <div className="treewait muted">Loading the tree…</div>;
+}
+
+function TreeView({ tree, path }: Passives) {
+  const { level, cursor: chosen, setCursor, camera } = useBuild();
+  const cursor = resolveCursor(chosen, path, level);
+  const last = path.act.length - 1;
+  const [filter, setFilter] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const pulse = useRef<HTMLDivElement>(null);
+  // Set by "Whole build", which moves the cursor but frames the camera itself.
+  const keepCamera = useRef(false);
+
+  const draw = useCallback(() => {
+    const cv = canvas.current;
+    const ring = pulse.current;
+    if (!cv || !ring) return;
+    const screen = drawTree(cv, tree, path, cursor, camera.current, { set: filter, ahead: 6, picked });
+    // The pulse sits on the newest point while that is in view.
+    const step = path.act[cursor];
+    ring.hidden = true;
+    if (screen && step?.t === 'a') {
+      const x = screen.X(tree.n[step.n][0]);
+      const y = screen.Y(tree.n[step.n][1]);
+      ring.hidden = x < 0 || y < 0 || x > cv.clientWidth || y > cv.clientHeight;
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+    }
+  }, [tree, path, cursor, filter, picked, camera]);
+
+  // Follow the cursor. Runs before the drawing effect below.
+  useEffect(() => {
+    if (!keepCamera.current) centerOn(camera.current, tree, path, cursor);
+    keepCamera.current = false;
+  }, [tree, path, cursor, camera]);
+
+  useEffect(() => {
+    draw();
+    document.fonts?.ready.then(draw);
+    const resize = new ResizeObserver(draw);
+    resize.observe(canvas.current!);
+    return () => resize.disconnect();
+  }, [draw]);
+
+  const goTo = useCallback((next: number) => {
+    setPicked(null);
+    setCursor(Math.max(-1, Math.min(last, next)));
+  }, [last, setCursor]);
+
+  // Arrow keys step through the points, except while a form field has focus.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (/INPUT|SELECT/.test((e.target as HTMLElement).tagName)) return;
+      const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!by) return;
+      goTo(cursor + by);
+      e.preventDefault();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [cursor, goTo]);
+
+  // Wheel zoom that keeps the point under the mouse still. React's own handler can't stop the page scrolling.
+  useEffect(() => {
+    const cv = canvas.current!;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const cam = camera.current;
+      const box = cv.getBoundingClientRect();
+      const mx = e.clientX - box.left - box.width / 2;
+      const my = e.clientY - box.top - box.height / 2;
+      const s = clampZoom(cam.s * Math.exp(-e.deltaY * 0.0015));
+      cam.x += mx / cam.s - mx / s;
+      cam.y += my / cam.s - my / s;
+      cam.s = s;
+      draw();
+    };
+    cv.addEventListener('wheel', onWheel, { passive: false });
+    return () => cv.removeEventListener('wheel', onWheel);
+  }, [draw, camera]);
+
+  // Active pointers; moved tells a tap from a drag; pinch is the last finger distance.
+  const touch = useRef({ points: new Map<number, [number, number]>(), moved: 0, pinch: 0 }).current;
+  const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    touch.points.set(e.pointerId, [e.clientX, e.clientY]);
+    if (touch.points.size === 1) touch.moved = 0;
+    touch.pinch = 0;
+  };
+  // One pointer pans, two pinch to zoom.
+  const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    const from = touch.points.get(e.pointerId);
+    if (!from) return;
+    const cam = camera.current;
+    const dx = e.clientX - from[0];
+    const dy = e.clientY - from[1];
+    touch.points.set(e.pointerId, [e.clientX, e.clientY]);
+    if (touch.points.size === 1) {
+      cam.x -= dx / cam.s;
+      cam.y -= dy / cam.s;
+      touch.moved += Math.abs(dx) + Math.abs(dy);
+    } else {
+      const [a, b] = [...touch.points.values()];
+      const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (touch.pinch) cam.s = clampZoom((cam.s * distance) / touch.pinch);
+      touch.pinch = distance;
+      touch.moved = 99;
+    }
+    draw();
+  };
+  // A release without movement is a tap: describe the nearest node.
+  const onPointerEnd = (e: PointerEvent<HTMLCanvasElement>) => {
+    if (!touch.points.delete(e.pointerId)) return;
+    touch.pinch = 0;
+    if (e.type === 'pointerup' && !touch.points.size && touch.moved < 6) setPicked(nodeAt(e.currentTarget, tree, camera.current, e.clientX, e.clientY));
+  };
+
+  const zoom = (by: number) => {
+    camera.current.s = clampZoom(camera.current.s * by);
+    draw();
+  };
+  const showLevel = () => {
+    setPicked(null);
+    setCursor(null);
+    // Already there: the cursor won't change, so recentre by hand.
+    centerOn(camera.current, tree, path, resolveCursor(null, path, level));
+    draw();
+  };
+  const showAll = () => {
+    Object.assign(camera.current, fitNodes(canvas.current!, tree, [...stateAt(path, last).keys()], 4000));
+    keepCamera.current = cursor !== last;
+    setCursor(last);
+    draw();
+  };
+
+  return (
+    <>
+      <div className="treebar">
+        <button onClick={() => goTo(cursor - 1)}>◀ Back</button>
+        <button className="go" onClick={() => goTo(cursor + 1)}>Next point ▶</button>
+        <button onClick={showLevel}>My level</button>
+        <button onClick={showAll}>Whole build</button>
+        <span className="seg" role="group" aria-label="Weapon set shown">
+          {['All', 'Set I', 'Set II', 'Set III'].map((label, i) => (
+            <button key={label} aria-pressed={filter === i} onClick={() => setFilter(i)}>{label}</button>
+          ))}
+        </span>
+      </div>
+      <div className="treewrap">
+        <canvas id="tree" ref={canvas} role="img" aria-label="Passive skill tree. The same order is listed as text below."
+          onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} />
+        <div id="pulse" ref={pulse} hidden />
+        <div className="zoom">
+          <button aria-label="Zoom in" onClick={() => zoom(1.4)}>+</button>
+          <button aria-label="Zoom out" onClick={() => zoom(0.7)}>−</button>
+        </div>
+        <StepCard tree={tree} path={path} cursor={cursor} />
+      </div>
+      <PickedNode tree={tree} path={path} node={picked} />
+      <input type="range" min={-1} max={last} value={cursor} aria-label="Passive step" onChange={(e) => goTo(Number(e.target.value))} />
+      <p className="legend">
+        <i className="k0" />Allocate (both sets) <i className="k1" />Weapon set I <i className="k2" />Set II <i className="k3" />Set III <i className="kn" />Coming next <i className="kr" />Refund
+      </p>
+    </>
+  );
+}
+
+/** Describes the current step on top of the tree. */
+function StepCard({ tree, path, cursor }: Passives & { cursor: number }) {
+  const { build } = useBuild();
+  const step = path.act[cursor];
+  if (!step) return <div className="stepinfo"><span>Level 1. Nothing allocated yet.</span><b>Press Next point</b></div>;
+
+  const next = path.act[nextAdds(path, cursor, 1)[0]];
+  const after = next?.t === 'a' && <div className="muted">Next: {nodeInfo(tree, path, next.n)[0]}</div>;
+  if (step.t === 'r') {
+    return (
+      <div className="stepinfo">
+        <b>Respec: refund {step.nodes.length}</b>About {step.gold.toLocaleString('en')} gold at level {step.lv}. Red crosses show which.{after}
+      </div>
+    );
+  }
+  const [name, stats] = nodeInfo(tree, path, step.n);
+  const warning = build.nodeWarnings?.[name];
+  return (
+    <div className="stepinfo">
+      <span className="muted">Point {pointsIn(stateAt(path, cursor))} · level {step.lv}+{step.set > 0 && ` · weapon set ${SET_NAME[step.set]}`}</span>
+      <b>{name}</b>{stats.join(' · ').slice(0, 150)}
+      {'KJ'.includes(tree.n[step.n][2]) && <span className="warn">Use a normal level-up point here. Keystones and jewel sockets can’t take weapon set points.</span>}
+      {warning && <span className="warn">{warning}</span>}
+      {after}
+    </div>
+  );
+}
+
+function PickedNode({ tree, path, node }: Passives & { node: number | null }) {
+  if (node === null) return <div className="nodeinfo muted">Tap any node to read it.</div>;
+  const [name, stats] = nodeInfo(tree, path, node);
+  return (
+    <div className="nodeinfo muted" aria-live="polite">
+      {name}{stats.length > 0 && `: ${stats.join(' · ')}`}
+      {'KJ'.includes(tree.n[node][2]) && '. Needs a normal level-up point, not a weapon set point.'}
+    </div>
+  );
+}

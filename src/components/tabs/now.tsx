@@ -1,0 +1,155 @@
+'use client';
+// "Now" tab: what to do at the current level, as cards.
+import Link from 'next/link';
+import { useEffect, useRef } from 'react';
+import { ACTS, ASCEND_BY } from '@/data/campaign';
+import { drawTree, fitNodes } from '@/lib/draw-tree';
+import { actIndex, loadoutNow, nextUnlock, stageAt, unlockOf } from '@/lib/guide';
+import { cursorForLevel, focusNode, nextAdds, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { tabHref } from '@/lib/tabs';
+import { useBuild, type Passives } from '../build-context';
+import { Check, Sequence, SetBadge } from '../ui';
+
+export function NowTab() {
+  const { build, level, checks, toggle, passives } = useBuild();
+  const stage = stageAt(build, level);
+  const act = ACTS[actIndex(level)];
+  const gear = build.gear[stage.id];
+  const unlock = nextUnlock(build, level);
+  const todo = act.items.filter(([id]) => !(id in checks));
+  const trials = build.asc.map((row, i) => ({ row, id: `asc-${build.id}-${i}`, by: ASCEND_BY[i] }))
+    .filter(({ id, by }) => level >= by && !(id in checks));
+  const all = (tab: string, label: string) => <Link className="link" href={tabHref(build.slug, tab)}>{label}</Link>;
+
+  return (
+    <>
+      <div className="facts">
+        {build.facts.map(([label, value]) => <div className="fact" key={label}><span>{label}</span><b>{value}</b></div>)}
+      </div>
+      <div className="grid">
+        {passives && passives !== 'failed' && <RefundCards {...passives} />}
+
+        {trials.length > 0 && (
+          <div className="card hot wide">
+            <header><h2>Ascendancy waiting</h2></header>
+            <ul className="todo">
+              {trials.map(({ id, row: [order, where, take] }) => (
+                <Check key={id} id={id} checks={checks} toggle={toggle}>{order}: <b>{take}</b><small>{where}</small></Check>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="card">
+          <header><h2>Passive tree</h2>{all('tree', 'Open full tree')}</header>
+          {passives === 'failed' ? <p>The passive tree did not load. Reload the page.</p>
+            : passives ? <NextPassives {...passives} />
+            : <p className="muted tree-wait">Loading the tree…</p>}
+        </div>
+
+        <div className="card">
+          <header><h2>Socket these · {stage.name}</h2>{all('skills', 'All details')}</header>
+          {loadoutNow(build, level).map(({ s, set, sup }) => {
+            const skill = build.skills[s];
+            return (
+              <div className="skillrow" key={s}>
+                <div>
+                  <b>{s}</b> <SetBadge set={set} /> {unlockOf(build, s, stage) === level && <span className="badge new">NEW</span>}
+                  <div className="muted small">{skill.t ? `Uncut ${skill.t}` : skill.role}</div>
+                </div>
+                <div className="chips">{sup.length ? sup.map((n) => <span className="chip" key={n}>{n}</span>) : <span className="muted">no supports</span>}</div>
+              </div>
+            );
+          })}
+          {unlock && <p className="muted after">Next unlock at level {unlock.level}: {unlock.skills.join(', ')}</p>}
+        </div>
+
+        <div className="card">
+          <header><h2>Press this</h2>{all('fight', 'All fights')}</header>
+          {['Packs', 'Bosses'].map((name) => (
+            <div className="scen" key={name}><b>{name}</b><Sequence steps={build.rot[stage.id][name]} /></div>
+          ))}
+        </div>
+
+        <div className="card">
+          <header><h2>Hunt for gear</h2>{all('gear', 'All slots')}</header>
+          <p className="muted before">{gear.note}</p>
+          {Object.entries(gear.slots).slice(0, 4).map(([slot, stats]) => (
+            <div className="skillrow" key={slot}>
+              <b>{slot}</b>
+              <div className="chips">{stats.slice(0, 3).map((v) => <span className="chip" key={v}>{v}</span>)}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="card">
+          <header><h2>{act.name} to-do</h2>{all('campaign', 'All acts')}</header>
+          <Milestones lines={build.milestones[act.id]} />
+          <ul className="todo after">
+            {todo.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small></Check>)}
+            {!todo.length && <li className="muted">All done in this act.</li>}
+          </ul>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function Milestones({ lines }: { lines: string[] }) {
+  return <div className="miles">{lines.map((line) => <div key={line}>{line}</div>)}</div>;
+}
+
+/** Refunds that are due at this level and not yet ticked. */
+function RefundCards({ tree, path }: Passives) {
+  const { build, level, checks, toggle } = useBuild();
+  return path.act.map((step, i) => {
+    const id = `respec-${build.id}-${i}`;
+    if (step.t !== 'r' || step.lv > level || id in checks) return null;
+    return (
+      <div className="card alert wide" key={id}>
+        <header><h2>Respec now: refund {step.nodes.length} points</h2><span className="muted">about {step.gold.toLocaleString('en')} gold</span></header>
+        {build.respecNote?.level === step.lv && <p className="muted">{build.respecNote.text}</p>}
+        <div className="chips">{step.nodes.map(([n]) => <span className="chip" key={n}>{nodeInfo(tree, path, n)[0]}</span>)}</div>
+        <ul className="todo after"><Check id={id} checks={checks} toggle={toggle}>Done. Refunded at The Hooded One / Doryani</Check></ul>
+      </div>
+    );
+  });
+}
+
+/** Last three and next six points, with a small map of them. */
+function NextPassives({ tree, path }: Passives) {
+  const { build, level } = useBuild();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const cursor = cursorForLevel(path, level);
+  const next = nextAdds(path, cursor, 6);
+  const latest = path.act.map((_, i) => i).slice(0, cursor + 1).filter((i) => path.act[i].t === 'a').slice(-3);
+
+  useEffect(() => {
+    const cv = canvas.current!;
+    const draw = () => {
+      const nodes = [...next.map((i) => focusNode(path, i)), focusNode(path, cursor)];
+      drawTree(cv, tree, path, cursor, fitNodes(cv, tree, nodes, 2200), { set: 0, ahead: 6 });
+    };
+    draw();
+    document.fonts?.ready.then(draw);
+    const resize = new ResizeObserver(draw);
+    resize.observe(cv);
+    return () => resize.disconnect();
+    // `next` follows from cursor.
+  }, [tree, path, cursor]);
+
+  const chip = (i: number, order?: number) => {
+    const step = path.act[i];
+    if (step.t !== 'a') return null;
+    const set = SET_NAME[step.set];
+    return <span className={`chip ${set}`} key={i}>{order && <b>{order}</b>}{nodeInfo(tree, path, step.n)[0]}{set && ` (${set})`}</span>;
+  };
+  return (
+    <>
+      <p className="before">At level {level} you should have <b>{pointsIn(stateAt(path, cursor))}</b> points per weapon set.</p>
+      {latest.length > 0 && <div className="chips"><span className="muted">Latest:</span>{latest.map((i) => chip(i))}</div>}
+      <div className="chips after"><span className="muted">Next:</span>{next.length ? next.map((i, j) => chip(i, j + 1)) : <span>Tree complete.</span>}</div>
+      <Link href={tabHref(build.slug, 'tree')} aria-label="Open the full tree"><canvas className="mini" ref={canvas} /></Link>
+    </>
+  );
+}
