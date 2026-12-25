@@ -1,9 +1,9 @@
-Passive tree layout, node names and stats, and refund gold values are derived from
+Passive tree layout, class and ascendancy data, node names and stats, and refund gold values are derived from
 Path of Building Community (PoE2), used under the MIT licence below.
 
 Path of Exile 2 and its game content belong to Grinding Gear Games.
 Build choices follow public Maxroll planners and guides, linked in the app.
-The Barlow fonts load from Google Fonts (SIL Open Font License).
+The Barlow fonts come from Google Fonts (SIL Open Font License).
 
 ----
 
