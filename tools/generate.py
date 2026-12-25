@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuilds data/tree.js and data/paths.js from tools/trees.txt and Path of Building game data.
+"""Rebuilds the generated JSON in src/data from tools/trees.txt and Path of Building game data.
+
+Writes tree.json, paths/<build>.json, classes.json and respec.json.
 
 Usage: python3 tools/generate.py <path to a PathOfBuilding-PoE2 checkout> [--tree-version 1_0]
 """
@@ -11,8 +13,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Class start node ids in the passive tree.
-START = {'duel': '50986', 'monk': '44683'}
+# One entry per build guide. stages: tree names in trees.txt, or 'bridge' to pre-spend points of the next tree.
+# stage_levels: earliest level of a stage. shared: ignore weapon sets in the first stage.
+BUILDS = {
+    'duel': {'class': 'Duelist', 'ascendancy': 'Master at Arms',
+             'stages': ['duel.two-hander', 'bridge', 'duel.swap', 'duel.endgame'], 'stage_levels': {2: 41},
+             'attributes': ['duel.attributes'], 'class_options': True},
+    'monk': {'class': 'Monk', 'ascendancy': 'Acolyte of Chayula',
+             'stages': ['monk.campaign', 'monk.mapping', 'monk.minmax'], 'stage_levels': {}, 'shared': True,
+             'attributes': ['monk.campaign-attributes', 'monk.attributes'], 'class_options': False},
+}
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.
 QUEST_POINTS = [(10, 2), (13, 4), (22, 6), (29, 8), (34, 10), (44, 12), (47, 16), (56, 18), (59, 20), (63, 22), (64, 24)]
@@ -24,6 +34,10 @@ args = parser.parse_args()
 
 tree_data = json.loads((args.pob / 'src/TreeData' / args.tree_version / 'tree.json').read_text(encoding='utf-8'))
 NODES = tree_data['nodes']
+
+# Class name -> start node id. Two classes share each start.
+CLASS_START = {name: key for key, node in NODES.items() for name in node.get('classesStart', [])}
+START = {build: CLASS_START[conf['class']] for build, conf in BUILDS.items()}
 
 # Refund gold price per point, indexed by level - 1.
 misc = (args.pob / 'src/Data/Misc.lua').read_text(encoding='utf-8')
@@ -148,7 +162,7 @@ def level_needed(have, build):
     largest_set = max(sum(1 for v in have.values() if v == s) for s in (1, 2, 3))
     for level in range(1, 101):
         # Master at Arms (from level 30): +1 point, and 6 normal points become weapon set points.
-        maa = build == 'duel' and level >= 30
+        maa = BUILDS[build]['ascendancy'] == 'Master at Arms' and level >= 30
         normal = (level - 1) + (1 - 6 if maa else 0)
         weapon = quest_points(level) + (6 if maa else 0)
         if largest_set + max(0, shared - normal) <= weapon:
@@ -224,13 +238,17 @@ def kind(node_id):
 
 
 trees, attrs = read_inputs()
-duel = build_path('duel', [trees['duel.two-hander'], 'bridge', trees['duel.swap'], trees['duel.endgame']], {2: 41})
-monk = build_path('monk', [[(i, 0) for i, _ in trees['monk.campaign']], trees['monk.mapping'], trees['monk.minmax']], {})
+actions_of = {}
+for build, conf in BUILDS.items():
+    stages = [name if name == 'bridge' else trees[name] for name in conf['stages']]
+    if conf.get('shared'):
+        stages[0] = [(i, 0) for i, _ in stages[0]]
+    actions_of[build] = build_path(build, stages, conf['stage_levels'])
 
 # ---------- geometry ----------
 constants = tree_data['constants']
 RADII, ANGLES, GROUPS = constants['orbitRadii'], constants['orbitAnglesByOrbit'], tree_data['groups']
-used = {a['id'] for a in duel + monk if a['t'] == 'a'} | set(START.values())
+used = {a['id'] for actions in actions_of.values() for a in actions if a['t'] == 'a'} | set(START.values())
 
 keep = {}
 for key, node in NODES.items():
@@ -289,22 +307,58 @@ def to_indexes(actions):
     return actions
 
 
-duel_info = node_info(duel, attrs['duel.attributes'], 'Duelist')
-monk_info = node_info(monk, {**attrs['monk.campaign-attributes'], **attrs['monk.attributes']}, None)
+def ascendancy(name, variant=None):
+    """Notables (with their choices) and merged small passives of one ascendancy.
 
-tree = {'n': [[round(keep[k][0]), round(keep[k][1]), kind(k)] for k in ids],
-        'e': [[index_of[e[0]], index_of[e[1]]] + e[2:] for e in edges]}
-paths = {'duel': {'start': index_of[START['duel']], 'act': to_indexes(duel), 'info': duel_info},
-         'monk': {'start': index_of[START['monk']], 'act': to_indexes(monk), 'info': monk_info}}
+    A variant such as Abyssal Lich swaps some nodes of the ascendancy it replaces.
+    """
+    notables, small = [], {}
+    for key, node in sorted(NODES.items(), key=lambda item: item[1].get('name', '')):
+        if node.get('ascendancyName') != name or node.get('isAscendancyStart'):
+            continue
+        options = node.get('options')
+        swap = options.get(variant, {}) if variant and isinstance(options, dict) else {}
+        title, stats = swap.get('name', node.get('name', '?')), swap.get('stats', node.get('stats', []))
+        if any('to reveal new Passive Skills' in stat for stat in stats):
+            continue  # Placeholder slots, not passives of their own.
+        if node.get('isNotable'):
+            choices = [{'name': o['name'], 'stats': o.get('stats', [])} for o in options] if isinstance(options, list) else []
+            notables.append({'name': title, 'stats': stats, 'choices': choices})
+        else:
+            for stat in stats:
+                small[stat] = small.get(stat, 0) + 1
+    return {'notables': sorted(notables, key=lambda n: n['name']), 'small': [[s, n] for s, n in small.items()]}
 
-HEADS = {
-    'tree': ('TREE_DATA', "// Generated data. n: nodes [x, y, type] (s small, A attribute, N notable, K keystone, J jewel socket).\n"
-                          "// e: edges [from, to] or, for arcs, [from, to, centreX, centreY, radius]."),
-    'paths': ('PATH_DATA', "// Generated data, per build. act: ordered steps, {t:'a'} allocates node n (set 0 = shared, 1-3 = weapon set)\n"
-                           "// and {t:'r'} refunds nodes for gold. lv: character level. info: node index -> [name, stats]."),
-}
-for name, data in (('tree', tree), ('paths', paths)):
-    var, head = HEADS[name]
-    body = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-    (ROOT / 'data' / f'{name}.js').write_text(f'{head}\nwindow.{var} = {body};\n', encoding='utf-8')
-print('wrote data/tree.js and data/paths.js')
+
+def slug(name):
+    return name.lower().replace("'", '').replace(' ', '-')
+
+
+classes = []
+for entry in sorted(tree_data['classes'], key=lambda c: c['name']):
+    ascendancies = []
+    for asc in entry['ascendancies']:
+        base = asc.get('replace')
+        ascendancies.append({'id': slug(asc['name']), 'name': asc['name'], 'variantOf': base,
+                             **ascendancy(base or asc['name'], asc['name'] if base else None)})
+    classes.append({'id': slug(entry['name']), 'name': entry['name'], 'str': entry['base_str'], 'dex': entry['base_dex'],
+                    'int': entry['base_int'], 'ascendancies': ascendancies})
+
+OUT = ROOT / 'src/data'
+
+
+def write(name, data):
+    """Write compact JSON; compact because the browser downloads the tree and paths."""
+    (OUT / name).parent.mkdir(parents=True, exist_ok=True)
+    (OUT / name).write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
+write('tree.json', {'n': [[round(keep[k][0]), round(keep[k][1]), kind(k)] for k in ids],
+                    'e': [[index_of[e[0]], index_of[e[1]]] + e[2:] for e in edges]})
+for build, conf in BUILDS.items():
+    choices = {k: v for name in conf['attributes'] for k, v in attrs[name].items()}
+    info = node_info(actions_of[build], choices, conf['class'] if conf['class_options'] else None)
+    write(f'paths/{build}.json', {'start': index_of[START[build]], 'act': to_indexes(actions_of[build]), 'info': info})
+write('classes.json', classes)
+write('respec.json', RESPEC)
+print('wrote src/data')

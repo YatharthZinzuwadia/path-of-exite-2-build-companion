@@ -1,16 +1,16 @@
 # Updating after a patch
 
 1. Read the official patch notes and hotfixes: https://pathofexile2.com
-2. Check both builds against:
-   - Maxroll guides and planners (links are in `js/content.js`)
+2. Check every build against:
+   - Maxroll guides and planners (links are in each file in `src/data/builds/`)
    - the poe.ninja ladder: https://poe.ninja/poe2/builds/conquerorsofwraeclast (changes each league)
-3. Text changes go in `js/content.js`. Verdict numbers go in `renderVerdict()` in `js/app.js`.
-4. Passive tree changes:
+3. Text changes go in `src/data/builds/`, `campaign.ts` or `supports.ts`. Verdict numbers go in `src/data/compare.ts`.
+4. Passive tree, class and ascendancy changes:
    - `git clone https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 ../pob`
    - Edit `tools/trees.txt` if a planner tree changed. There is no importer: node ids are copied from the planner.
    - `python3 tools/generate.py ../pob` (add `--tree-version` if the tree folder changed)
-5. `node tools/check.mjs`
-6. Update the patch number and date in `index.html`, `README.md` and `CLAUDE.md`.
+5. `npm run check`
+6. Update the patch number and date in `src/lib/site.ts`, `README.md` and `CLAUDE.md`.
 
 The shipped data was built from Path of Building commit `cce19dd`.
 

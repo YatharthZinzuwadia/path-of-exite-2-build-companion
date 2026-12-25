@@ -1,18 +1,18 @@
 // Data integrity check. Run with `node tools/check.mjs`; exits non-zero and lists every problem.
 import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { BUILDS } from '../src/data/builds/index.ts';
+import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
+import { SCORES } from '../src/data/compare.ts';
+import { SUP } from '../src/data/supports.ts';
 
-// Run the browser data files in a sandbox with a stand-in `window`.
-const sandbox = vm.createContext({ window: {} });
-for (const file of ['data/tree.js', 'data/paths.js', 'js/content.js']) {
-  vm.runInContext(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), sandbox, { filename: file });
-}
-const { TREE_DATA: tree, PATH_DATA: paths } = sandbox.window;
-const { BUILDS, ACTS, SUP, SCORES } = vm.runInContext('({ BUILDS, ACTS, SUP, SCORES })', sandbox);
+const json = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
+const tree = json('tree.json');
+const classes = json('classes.json');
 
 const problems = [];
 // Records a problem when the condition is false.
 const need = (ok, message) => { if (!ok) problems.push(message); };
+const unique = (list) => new Set(list).size === list.length;
 
 // Neighbour lists from the drawn edges.
 const adjacent = tree.n.map(() => []);
@@ -30,7 +30,8 @@ function reachable(nodes, start) {
   return seen.size;
 }
 
-for (const [build, data] of Object.entries(paths)) {
+// Walks one build's passive path point by point.
+function checkPath(build, data) {
   const have = new Map();   // node -> weapon set (0 = shared)
   let level = 1;
   data.act.forEach((action, step) => {
@@ -53,27 +54,44 @@ for (const [build, data] of Object.entries(paths)) {
       }
     }
   });
+  return data.act.length;
 }
 
-for (const [id, build] of Object.entries(BUILDS)) {
-  need(Boolean(paths[id]), `${id}: no passive path`);
+const steps = BUILDS.map((build) => {
+  const { id } = build;
+  const owner = classes.find((c) => c.id === build.classId);
+  need(owner?.name === build.cls, `${id}: class "${build.cls}" does not match classId`);
+  need(owner?.ascendancies.some((a) => a.id === build.ascendancyId && a.name === build.ascendancy), `${id}: ascendancy "${build.ascendancy}" does not match ascendancyId`);
+
+  // Stages must cover levels 1 to 100 without gaps or overlaps.
+  let next = 1;
   for (const stage of build.stages) {
+    need(stage.from === next, `${id}: stage ${stage.id} should start at level ${next}`);
+    next = stage.to + 1;
     // Every stage needs all four stage-keyed sections.
     for (const section of ['loadout', 'rot', 'gear', 'spirit']) need(Boolean(build[section][stage.id]), `${id}: ${section} is missing stage ${stage.id}`);
+    // The Now tab always shows these two rotations.
+    for (const fight of ['Packs', 'Bosses']) need(Boolean(build.rot[stage.id]?.[fight]), `${id}: stage ${stage.id} has no "${fight}" rotation`);
     for (const slot of build.loadout[stage.id] ?? []) {
       need(Boolean(build.skills[slot.s]), `${id}: skill "${slot.s}" is not listed in skills`);
       for (const support of slot.sup) need(support in SUP, `${id}: support "${support}" is not listed in SUP`);
     }
   }
-}
+  need(next === 101, `${id}: stages should end at level 100`);
+  for (const name of Object.keys(build.shortNames ?? {})) need(Boolean(build.skills[name]), `${id}: shortNames has unknown skill "${name}"`);
+  for (const act of ACTS) need(Boolean(build.milestones[act.id]), `${id}: milestones is missing ${act.id}`);
+  need(build.asc.length === ASCEND_BY.length, `${id}: asc needs ${ASCEND_BY.length} rows`);
+  return checkPath(id, json(`paths/${id}.json`));
+});
+need(unique(BUILDS.map((b) => b.id)) && unique(BUILDS.map((b) => b.slug)), 'BUILDS: duplicate id or slug');
 
 // Checklist ids are what gets saved, so they must be unique.
 const ids = ACTS.flatMap(act => act.items.map(item => item[0]));
-need(new Set(ids).size === ids.length, 'ACTS: duplicate checklist id');
+need(unique(ids), 'ACTS: duplicate checklist id');
 for (const [metric, ...scores] of SCORES) need(scores.length === 2 && scores.every(v => v >= 0 && v <= 10), `SCORES: bad row "${metric}"`);
 
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${Object.values(paths).map(p => p.act.length).join(' + ')} passive steps, ${ids.length} checklist items`);
+console.log(`OK: ${steps.join(' + ')} passive steps, ${ids.length} checklist items, ${classes.length} classes`);

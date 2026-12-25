@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { duel } from '../src/data/builds/duel.ts';
+import { monk } from '../src/data/builds/monk.ts';
+import { buttonLock, loadoutNow, lockOf, nextUnlock, stageAt } from '../src/lib/guide.ts';
+import { cursorForLevel, nextAdds, pointsIn, stateAt } from '../src/lib/passives.ts';
+import type { PathData } from '../src/lib/types.ts';
+
+const path = JSON.parse(readFileSync(new URL('../src/data/paths/duel.json', import.meta.url), 'utf8')) as PathData;
+
+test('the Duelist swaps at level 41', () => {
+  assert.equal(stageAt(duel, 40).id, 'lvl');
+  assert.equal(stageAt(duel, 41).id, 'swap');
+  assert.deepEqual(nextUnlock(duel, 40), { level: 41, skills: ['Engage', 'Eviscerate', 'War Banner'].sort((a, b) => order(a) - order(b)) });
+});
+const order = (skill: string) => duel.loadout.swap.findIndex((x) => x.s === skill);
+
+test('skills are locked until their level or ascendancy', () => {
+  assert.equal(lockOf(duel, 'Eviscerate', 40, {}), 'lv 41');
+  assert.equal(lockOf(duel, 'Eviscerate', 41, {}), null);
+  assert.equal(lockOf(monk, 'Into the Breach', 10, {}), '1st Ascendancy');
+  assert.equal(lockOf(monk, 'Into the Breach', 10, { 'asc-monk-0': 1 }), null);
+  assert.equal(buttonLock(monk, 'Archon', 70, {}), '4th Ascendancy');
+  assert.equal(buttonLock(duel, 'Dodge roll', 1, {}), null);
+});
+
+test('the Now tab only lists gems you can use', () => {
+  assert.deepEqual(loadoutNow(duel, 1, {}).map((x) => x.s), ['Bloodied Blade', 'Charged Slash']);
+});
+
+test('refunds remove points from the passive path', () => {
+  assert.equal(cursorForLevel(path, 1), -1);
+  const refund = path.act.findIndex((a) => a.t === 'r');
+  assert.ok(stateAt(path, refund).size < stateAt(path, refund - 1).size);
+  assert.equal(pointsIn(stateAt(path, path.act.length - 1)), 120);
+  assert.deepEqual(nextAdds(path, path.act.length - 1, 6), []);
+});

@@ -1,0 +1,40 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type { ComponentType } from 'react';
+import { PassiveList } from '@/components/passive-list';
+import { CampaignTab } from '@/components/tabs/campaign';
+import { FightTab } from '@/components/tabs/fight';
+import { GearTab } from '@/components/tabs/gear';
+import { SkillsTab } from '@/components/tabs/skills';
+import { TreeTab } from '@/components/tabs/tree';
+import { VerdictTab } from '@/components/tabs/verdict';
+import { BUILDS, buildBySlug } from '@/data/builds';
+import { buildMetadata } from '@/lib/build-metadata';
+import { TABS, type TabId } from '@/lib/tabs';
+
+type Props = PageProps<'/builds/[build]/[tab]'>;
+type OwnPageTab = Exclude<TabId, 'now'>;
+
+const CONTENT: Record<OwnPageTab, ComponentType> = {
+  tree: TreeTab, skills: SkillsTab, gear: GearTab, campaign: CampaignTab, fight: FightTab, verdict: VerdictTab,
+};
+
+export const dynamicParams = false;
+export const generateStaticParams = () => BUILDS.flatMap((b) => TABS.filter((t) => t.id !== 'now').map((t) => ({ build: b.slug, tab: t.id })));
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { build, tab } = await params;
+  return buildMetadata(build, tab);
+}
+
+export default async function BuildTabPage({ params }: Props) {
+  const { build: slug, tab } = await params;
+  const build = buildBySlug(slug);
+  const Content = CONTENT[tab as OwnPageTab];
+  if (!build || !Content) notFound();
+  return (
+    <>
+      <Content />
+      {tab === 'tree' && <PassiveList buildId={build.id} />}
+    </>
+  );
+}

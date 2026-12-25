@@ -4,3 +4,7 @@ node_modules/
 __pycache__/
 .vercel/
 .netlify/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
