@@ -24,7 +24,7 @@ export const monk: Build = {
     'Gas Arrow':{t:7,lv:22,attr:'41 Dex',role:'Area',what:'Necrotic poison cloud.'},
     'Herald of Plague':{t:8,lv:26,attr:'48 Dex',role:'Spirit clear',what:'Poison spreads on kill. Buffed in 1.0.1.'},
     'Blasphemy':{t:8,lv:26,attr:'48 Int',role:'Spirit aura',what:'Turns your curse into an aura.'},
-    'Despair':{t:9,lv:31,attr:'57 Int',role:'Curse',what:'Lowers chaos resistance. Goes in Blasphemy.'},
+    'Despair':{t:9,lv:31,attr:'57 Int',role:'Curse',what:'Lowers chaos resistance.'},
     'Ghost Dance':{t:4,lv:10,attr:'13 Dex · 13 Int',role:'Spirit defence',what:'Recovers energy shield when hit.'},
     'Shroud':{t:1,lv:1,attr:'',role:'Escape',what:'Dash + stealth. Needs a dagger.'},
     'Into the Breach':{t:0,lv:0,attr:'',role:'Ascendancy',what:'Flames of Chayula appear around you.'},
