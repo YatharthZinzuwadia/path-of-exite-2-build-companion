@@ -3,7 +3,7 @@
 import AREAS from '@/data/areas.json';
 import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
-import { CUTS, FREE_GEMS, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
+import { CUTS, FREE_GEMS, LOOK, LOOK_SOURCE, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
 import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
 import { gemName, whereOf } from '@/lib/where';
@@ -107,13 +107,14 @@ export function RouteMap({ act, open }: { act: ActId; open?: boolean }) {
             <li key={area} className={side ? 'side' : undefined}>
               <b>{area}</b> <span className="muted">level {level}{wp && ' · waypoint'}</span>
               <div>{how}</div>
+              {LOOK[area] && <div><b>Look for:</b> {LOOK[area]}</div>}
               {bosses.length > 0 && <div className="muted">Boss: {bosses.join(', ')}</div>}
               {get.length > 0 && <div className="get">Get: {get.join(' · ')}</div>}
             </li>
           );
         })}
       </ol>
-      <SourceLink source={route.source} />
+      <p className="muted">Area layouts are random, so go by the landmarks. <SourceLink source={route.source} />{route.stops.some(({ area }) => LOOK[area]) && <> · <SourceLink source={LOOK_SOURCE} /></>}</p>
     </details>
   );
 }

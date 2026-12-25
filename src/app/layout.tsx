@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </nav>
         {children}
         <footer className="wrap muted">
-          Patch {PATCH} · {LEAGUE} · checked {CHECKED} · <SaveState /> · Fan-made, not affiliated with Grinding Gear Games
+          Patch {PATCH} · {LEAGUE} · checked {CHECKED} · <SaveState /> · This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.
         </footer>
         <Restored />
       </body>

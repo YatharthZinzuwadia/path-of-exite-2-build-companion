@@ -20,9 +20,9 @@ export const CURRENCY: Record<string, PreviewCard> = Object.fromEntries([
   sockets('Lesser', 3), sockets('Greater', 4), sockets('Perfect', 5),
 ]);
 
-/** Short names used only in the crafting and loot texts, where "Vaal" can't mean anything else. */
+/** Short names used only in the crafting and loot texts, where they can't mean anything else. */
 export const CURRENCY_SHORT: Record<string, string> = {
   Transmute: 'Orb of Transmutation', Augment: 'Orb of Augmentation', Regal: 'Regal Orb', Exalt: 'Exalted Orb', Exalts: 'Exalted Orb',
-  Divine: 'Divine Orb', Annulment: 'Orb of Annulment', Fracturing: 'Fracturing Orb', Vaal: 'Vaal Orb',
+  Divine: 'Divine Orb', Annulment: 'Orb of Annulment', Fracturing: 'Fracturing Orb',
   Thawing: 'Essence of Thawing', Grounding: 'Essence of Grounding',
 };

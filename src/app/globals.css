@@ -131,10 +131,6 @@ th{font:600 14px var(--display);color:var(--muted)}
 .tool label.full{grid-column:1/-1}
 .tool input,.tool select{color:var(--text);font-size:15px;width:100%}
 .out{font:600 20px var(--display);min-height:26px}
-.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.flow .node{border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--raise);font:600 15px var(--display)}
-.flow .node small{display:block;font:400 12px var(--body);color:var(--muted)}
-.flow em{font-style:normal;color:var(--accent)}
 
 /* Campaign meters */
 .meter{display:flex;flex-direction:column;gap:3px}

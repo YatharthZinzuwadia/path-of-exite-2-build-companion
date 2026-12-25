@@ -32,7 +32,7 @@ export function LootTab() {
         <Rows title="Best gear for these levels" rows={BASES[act]} />
         <Rows title="League supplies · one per area" note="Only for characters in the Conquerors of Wraeclast league. Free Varric from the prison caravan in Clearfell first. Then kill the guards around the supplies in each area, take them, and return to Varric." rows={SUPPLIES[act]} />
         <Rows title="How to use orbs" note="Right-click the orb, then left-click the item." rows={upTo(ACTS.map(({ id }) => id), act, ORBS)} />
-        <Rows title="Items you won’t wear" note="Follow the first line that fits." rows={SORT} />
+        <Rows title="Items you won’t wear" note="Follow the first line that fits." rows={act === 'maps' ? SORT.maps : SORT.campaign} />
         <Vendors act={act} />
       </div>
       <p className="muted">What an orb, gem or place does comes from the linked source. Which item goes first is worked out for this build.</p>

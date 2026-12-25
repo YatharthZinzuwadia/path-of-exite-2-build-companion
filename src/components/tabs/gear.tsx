@@ -1,22 +1,15 @@
 'use client';
-// "Gear" tab: slot priorities, uniques, calculators, crafting and loot rules.
+// "Gear" tab: slot priorities, uniques, calculators and defence targets.
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import RESPEC from '@/data/respec.json';
+import { tabHref } from '@/lib/tabs';
 import { useBuild } from '../build-context';
 import { Named } from '../preview';
 import { Check, StagePicker } from '../ui';
 
 // Phones show these as a label on each cell (data-th).
 const UNIQUE_HEADS = ['Item', 'Base', 'Req. level', 'Get it', 'Need', 'Cheaper option'];
-const LOOT: [string, string][] = [
-  ['Pick up', 'All orbs, gems, runes, essences, jewels, rares on bases you use'],
-  ['Use now', 'Transmute, Augment, Regal while levelling'],
-  ['Save', 'Divine, Annulment, Fracturing, Vaal, and Exalts until the item is a keeper. Spend Jeweller’s Orbs on your main skill'],
-  ['Salvage', 'Socketed or quality gear, at Renly’s bench (Act 1)'],
-  ['Sell', 'Everything else worth carrying'],
-  ['Ignore', 'White and blue items on bases below your level'],
-];
-const CRAFT: [string, string?][] = [['White base', 'highest you can use'], ['Transmute', 'keep if damage'], ['Augment'], ['Regal', 'or Lesser Essence of Abrasion'], ['Exalt', 'if spare']];
 
 export function GearTab() {
   const { build, checks, toggle, stageOf } = useBuild();
@@ -42,20 +35,8 @@ export function GearTab() {
         <ResistanceCalc />
         <RespecCalc />
         <div className="card">
-          <header><h2>Craft a weapon</h2></header>
-          <div className="flow">
-            {CRAFT.map(([name, hint], i) => <span className="flow" key={name}>{i > 0 && <em>→</em>}<span className="node"><Named currency>{name}</Named>{hint && <small><Named currency>{hint}</Named></small>}</span></span>)}
-          </div>
-          <p className="muted"><Named currency>Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket.</Named> Early Sanguar Resin/Thread/Oil upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p>
-        </div>
-        <div className="card">
-          <header><h2>Loot rules</h2></header>
-          <div className="scroll">
-            <table>
-              <thead><tr><th>Do</th><th>With</th></tr></thead>
-              <tbody>{LOOT.map(([verb, what]) => <tr key={verb}><td><b>{verb}</b></td><td><Named currency>{what}</Named></td></tr>)}</tbody>
-            </table>
-          </div>
+          <header><h2>Orbs, crafting and what to sell</h2></header>
+          <p>The orders for your level are on the <Link href={tabHref(build.slug, 'loot')}>Loot tab</Link>.</p>
         </div>
         <div className="card">
           <header><h2>Defence targets</h2></header>

@@ -25,6 +25,10 @@ const guide = (page: string, name: string): Source => [`https://conquestcapped.c
 const ENDGAME = guide('endgame', 'Endgame guide, 12 Dec');
 const ASCENDANCY = guide('ascendancy-points-guide', 'Ascendancy guide, 10 Dec');
 const ANOINT = guide('anoint', 'Anoint guide, 17 Dec');
+const WAYSTONES = guide('waystone-crafting', 'Waystone guide, 12 Dec');
+const ORB_GUIDE = guide('currency-guide', 'Currency guide, 10 Dec');
+const DESECRATION = guide('desecration-crafting', 'Desecration guide, 12 Dec');
+const TRADE = guide('poe-2-currency-trading', 'Trading guide, 13 Dec');
 const PRICES: Source = ['https://poe.ninja/poe2/economy/conquerorsofwraeclast', 'Prices on 25 Dec'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
@@ -83,6 +87,18 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { what: 'Gnawed bones', text: 'Use every one now. They stop working above item level 64.', source: BONES },
     { what: 'Essence crystals in the Domain of the Beast', text: 'Use them on your gear before the last fight.', source: ACT6 },
     { what: 'Strongboxes in the Nexus of Nightmare', text: 'Open them after the Beast is dead.', source: ACT6 },
+  ],
+  maps: [
+    { build: 'duel', what: 'Uncut Skill Gem', text: ['Cut Slicing Winds and Rending Dash if you miss them.', 'Raise Eviscerate, Sandblast, Slicing Winds, then Infernal Cry. Leave Engage low.', 'Sell the rest at the Currency Exchange.'], source: SKILLS },
+    { build: 'monk', what: 'Uncut Skill Gem', text: ['Raise Poisonburst Arrow, Toxic Growth, Vine Arrow, then Gas Arrow.', 'Sell the rest at the Currency Exchange.'], source: SKILLS },
+    { build: 'duel', what: 'Uncut Spirit Gem', text: ['Cut War Banner, Scavenged Plating and Overwhelming Presence if you miss them.', 'Raise War Banner, then Scavenged Plating.', 'Sell the rest.'], source: SKILLS },
+    { build: 'monk', what: 'Uncut Spirit Gem', text: ['Cut Ghost Dance if you miss it.', 'Raise Herald of Plague, Plague Bearer, then Wind Dancer.', 'Sell the rest.'], source: SKILLS },
+    { what: 'Uncut Support Gem', text: 'Cut the supports you miss on the Skills tab. Sell the rest.', source: TRADE },
+    { what: 'Waystones', text: ['Tier 1 to 5: use Transmute. Add an Orb of Alchemy when you have a spare.', 'Tier 6 to 13: use an Orb of Alchemy on every one.', 'Tier 14 and 15: add Exalts up to 5 modifiers. Stop there: a sixth takes away your revive.', 'Too many of one tier? Combine 3 into 1 of the next tier. Never mix magic and rare ones.'], source: WAYSTONES },
+    { what: 'Jewels', text: 'Combine 1 Ruby, 1 Sapphire and 1 Emerald into a Diamond at the Forgemaster’s Bench. Combine any other 3 of one kind and rarity into a new one.', source: BENCH },
+    { what: 'Charms, flasks, relics', text: 'Combine 3 of the same base and rarity into a new one.', source: BENCH },
+    { build: 'duel', what: 'Gold', text: ['Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
+    { build: 'monk', what: 'Gold', text: ['Hold 127,025 before the tree change at level 90.', 'Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
   ],
 };
 
@@ -240,10 +256,21 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Belt', text: 'Level 62: Fine Belt.', source: POB },
   ],
   maps: [
-    { build: 'duel', what: 'Weapon', text: 'Two rare Greatswords, bought on the trade site. They only drop in areas of level 73 or higher.', source: ['https://poe2db.tw/us/Greatsword', 'Greatsword data'] },
-    { build: 'duel', what: 'Runes for your swords', text: 'Perfect Iron Rune: about 450 Exalted Orbs each at the Currency Exchange. A rune can’t be taken out, so wait for swords you will keep.', source: PRICES },
-    { build: 'monk', what: 'Runes for your bow', text: 'Countess Seske’s Rune of Archery (+1 arrow, about 23 Exalted Orbs) and Idol of Thruldana (+1 poison per target, about 14). A rune can’t be taken out, so wait for a bow you will keep.', source: PRICES },
-    { build: 'monk', what: 'Rune for your body armour', text: 'Craiceann’s Rune of Warding, about 19 Exalted Orbs.', source: PRICES },
+    { build: 'duel', what: 'Weapon', text: ['Keep the Regalia Longsword until level 72.', 'Level 72: Lithe Blade.', 'Level 73: buy two rare Greatswords (114 Str, 41 Dex each, before Giant’s Blood).'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Helmet', text: ['Level 65: Warmonger Greathelm.', 'Level 70: Masked Greathelm.', 'Level 75: Paragon Greathelm.', 'Level 80: Imperial Greathelm.'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Body armour', text: ['Level 65: Soldier Cuirass.', 'Level 73: Abyssal Cuirass.', 'Level 80: Warlord Cuirass.'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Gloves', text: ['Level 65: Knightly Mitts.', 'Level 70: Ornate Mitts.', 'Level 75: Vaal Mitts.', 'Level 80: Massive Mitts.'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Boots', text: ['Level 65: Bulwark Greaves.', 'Level 70: Ornate Greaves.', 'Level 75: Vaal Greaves.', 'Level 80: Tasalian Greaves.'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Jewellery', text: 'Jade Amulet with +3 melee levels, Prismatic Ring, Ruby Ring, Plate Belt.', source: DUEL_PLAN },
+    { build: 'duel', what: 'Runes', text: ['Swords: 2 Perfect Iron Runes each, about 450 Exalted Orbs apiece.', 'Helmet and boots: Greater Storm Rune. Body: Greater Body Rune and Greater Storm Rune. Gloves: Soul Core of Citaqualotl.', 'A resistance is short? Put its rune in place of Greater Storm.', 'You can’t take a rune out, so wait for gear you will keep.'], source: DUEL_PLAN },
+    { build: 'monk', what: 'Weapon', text: ['Level 61: Heavy Bow (108 Dex).', 'Level 67: Ironwood Shortbow (134 Dex).', 'Level 72: Cavalry Bow (149 Dex).', 'Level 78: Obliterator Bow (163 Dex).'], source: MONK_PLAN },
+    { build: 'monk', what: 'Quiver', text: 'Primed Quiver.', source: MONK_PLAN },
+    { build: 'monk', what: 'Daggers (set II, for Shroud)', text: 'Two Simple Daggers with attack speed.', source: MONK_PLAN },
+    { build: 'monk', what: 'Helmet', text: ['Level 70: Sorcerous Tiara (99 Int).', 'Level 80: Ancestral Tiara (115 Int).'], source: MONK_PLAN },
+    { build: 'monk', what: 'Body armour', text: ['Evasion and energy shield, with Spirit.', 'Level 80: Corsair Coat (121 Dex).'], source: MONK_PLAN },
+    { build: 'monk', what: 'Boots', text: 'Level 70: Charmed Shoes (51 Dex, 51 Int).', source: MONK_PLAN },
+    { build: 'monk', what: 'Jewellery', text: 'Bloodstone Amulet with Spirit, Ruby Ring, Sapphire Ring, Long Belt.', source: MONK_PLAN },
+    { build: 'monk', what: 'Runes', text: ['Bow: Countess Seske’s Rune of Archery (about 23 Exalted Orbs) and Idol of Thruldana (about 14).', 'Body: Craiceann’s Rune of Warding (about 19) and Greater Desert Rune. Helmet: Rune of Reach. Boots: Farrul’s Rune of the Chase.', 'A resistance is short? Put its rune in place of Greater Desert.', 'You can’t take a rune out, so wait for gear you will keep.'], source: MONK_PLAN },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -313,7 +340,9 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
   maps: [
     missingGem('Alva', false),
     { what: 'A Waystone of the right tier', text: ['Buy the highest tier Doryani sells. New stock comes at every level.', 'Combine three of one tier into one of the next at the Forgemaster’s Bench.', 'Still short? Buy one on the trade site for a few Exalted Orbs.'], source: ENDGAME },
-    { what: 'Resistances', text: 'Get fire, cold and lightning to 75% before your first map.', source: ENDGAME },
+    { what: 'Resistances', text: ['Get fire, cold and lightning to 75% before your first map.', 'Wear rings with your lowest resistance.', 'Put Greater Desert, Storm or Glacial Runes in armour.', 'Wear the matching charm.', 'Still short? Buy a ring on the trade site.'], source: ENDGAME },
+    { what: 'Boots with 30% movement speed, or any better rare', text: 'Buy it on the trade site with Instant Buyout.', source: TRADE },
+    { what: 'A Perfect Jeweller’s Orb', text: 'Buy it at the Currency Exchange, about 131 Exalted Orbs.', source: PRICES },
     { build: 'duel', what: 'Lineage supports', text: ['Level 65: buy Daresso’s Passion, Uruk’s Smelting and Meginord’s Pride at the Currency Exchange.', 'Buy Zerphi’s Infamy next, then Atalui’s Bloodletting.', 'Until then, Eviscerate takes Heavy Swing and the other sockets stay empty.'], source: PRICES },
     { build: 'monk', what: 'Lineage supports', text: ['Level 65: buy Arakaali’s Lust at the Currency Exchange.', 'Buy the ones that cost Divine Orbs later. Until then their sockets stay empty.'], source: PRICES },
   ],
@@ -327,7 +356,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Regal Orb', act: 'Use', text: 'On a magic item with two good modifiers: weapon first, then boots with movement speed, then a ring.', source: LEVELING },
     { what: 'Orb of Alchemy', act: 'Use', text: 'On a white weapon of the best base you can wear, when your own weapon is not rare.', source: LEVELING },
     { what: 'Artificer’s Orb', act: 'Use', text: 'On your weapon until it has 2 sockets, then on body armour.', source: LEVELING },
-    { what: 'Exalt, Chaos, Divine, Annulment, Vaal, Fracturing, Chance', act: 'Keep', text: 'They are for gear you wear in the endgame.', source: LEVELING },
+    { what: 'Exalt, Chaos, Divine, Annulment, Vaal Orb, Fracturing, Chance', act: 'Keep', text: 'They are for gear you wear in the endgame.', source: LEVELING },
     { build: 'duel', what: 'Gemcutter’s Prism', act: 'Keep', text: 'It is for Eviscerate at level 41.', source: LEVELING },
     { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow.', source: LEVELING },
     { what: 'Blacksmith’s Whetstone', act: 'Keep', text: 'Use it from level 30.', source: LEVELING },
@@ -357,6 +386,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'The first on Vine Arrow, once you cut Deliberation. Keep the second for Toxic Growth in Act 4.', source: SKILLS },
     { what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: 'Any you still have, on items of item level 35 or lower. They stop dropping after Act 2.', source: FORGEMARKS },
     { what: 'Three of the same Lesser Rune', act: 'Combine', text: 'At the Forgemaster’s Bench, into one better rune. Kill Mektul and bring Oswald the Hammer of Kamasa to open the bench.', source: BENCH },
+    { what: 'Crimson Iron and later metals', act: 'Use', text: 'On an item with one bad modifier. They replace one, so aim at the worst.', source: FORGEMARKS },
     { what: 'Golden idols', act: 'Sell', text: 'All of them, to Oswald.', source: CAMPAIGN },
     { what: 'Soul Cores and Time-Lost jewels', act: 'Keep', text: 'In your stash.', source: LEVELING },
     { what: 'Inscribed Ultimatum', act: 'Use', text: 'The Chimeral one, for your 2nd Ascendancy. Keep any other.', source: ACT3 },
@@ -366,6 +396,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Exalted Orb', act: 'Keep', text: 'You have both Greentusks? Save the rest for endgame gear.', source: LEVELING },
     { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Eviscerate if it has 2 sockets, then on Engage, then on Infernal Cry.', source: SKILLS },
     { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Toxic Growth if it has 2 sockets, then on Gas Arrow.', source: SKILLS },
+    { what: 'Any Jeweller’s Orb', act: 'Rule', text: 'Never spend one on an ascendancy skill: those get sockets as you level. A Greater or Perfect one works straight on a gem with 2 sockets.', source: SKILLS },
     { build: 'duel', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Eviscerate.', source: SKILLS },
     { build: 'monk', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Toxic Growth.', source: SKILLS },
     { build: 'duel', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Eviscerate, all you saved, up to 20% quality.', source: LEVELING },
@@ -378,19 +409,61 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Greater Iron Rune', act: 'Use', text: 'In your weapon.', source: LEVELING },
     { what: 'Greater Desert, Glacial and Storm Rune', act: 'Use', text: 'In armour, for your lowest resistance: fire, cold, lightning.', source: LEVELING },
   ],
+  maps: [
+    { what: 'Orb of Transmutation', act: 'Use', text: 'On Waystones of tier 1 to 5. Spares go on a white item of your final base.', source: WAYSTONES },
+    { what: 'Orb of Augmentation', act: 'Use', text: 'On a magic item of your final base.', source: ORB_GUIDE },
+    { what: 'Regal Orb', act: 'Use', text: 'On a magic item of your final base with two good modifiers.', source: ORB_GUIDE },
+    { what: 'Orb of Alchemy', act: 'Use', text: 'On Waystones first. Spares go on a white item of your final base.', source: ENDGAME },
+    { what: 'Exalted Orb', act: 'Use', text: 'On Waystones of tier 14 and 15 first. The rest is money for upgrades.', source: WAYSTONES },
+    { what: 'Chaos Orb and Divine Orb', act: 'Keep', text: 'They are your money for upgrades.', source: ENDGAME },
+    { what: 'Vaal Orb', act: 'Use', text: 'Only on a spare tier 15 Waystone, to make it tier 16. Never on gear you wear.', source: WAYSTONES },
+    { what: 'Orb of Annulment, Fracturing Orb, Orb of Chance', act: 'Sell', text: 'At the Currency Exchange.', source: ORB_GUIDE },
+    { what: 'Artificer’s Orb', act: 'Use', text: 'On gear you keep, until it holds the runes listed under Best gear. Sell the rest.', source: ORB_GUIDE },
+    { what: 'Any Jeweller’s Orb', act: 'Rule', text: 'Never spend one on an ascendancy skill: those get sockets as you level. A Greater or Perfect one works straight on a gem with 2 sockets.', source: SKILLS },
+    { build: 'duel', what: 'Perfect Jeweller’s Orb', act: 'Use', text: 'On Eviscerate, then Sandblast. Sell the rest.', source: SKILLS },
+    { build: 'monk', what: 'Perfect Jeweller’s Orb', act: 'Use', text: 'On Poisonburst Arrow, Toxic Growth, Vine Arrow, then Plague Bearer. Sell the rest.', source: SKILLS },
+    { build: 'duel', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Engage, Infernal Cry, Slicing Winds, Rending Dash, then War Banner. Sell the rest.', source: SKILLS },
+    { build: 'monk', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Gas Arrow, then Shroud. Sell the rest.', source: SKILLS },
+    { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Sell', text: 'Every skill needs more than 3 sockets now.', source: SKILLS },
+    { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Despair, then Wind Dancer. Sell the rest.', source: SKILLS },
+    { build: 'duel', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Eviscerate, then Sandblast. Sell the rest.', source: SKILLS },
+    { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow, Toxic Growth, then Vine Arrow. Sell the rest.', source: SKILLS },
+    { what: 'Whetstone, Armourer’s Scrap, Glassblower’s Bauble', act: 'Use', text: 'Whetstones on your weapon, Scraps on armour, Baubles on flasks. Sell the rest.', source: ORB_GUIDE },
+    { what: 'Preserved Jawbone, Rib and Collarbone', act: 'Use', text: ['On a rare item you wear with an empty modifier slot. Jawbone: weapon or quiver. Rib: armour. Collarbone: ring, amulet or belt. Never on a full item: it replaces a random modifier.', 'Reveal the modifier at the Well of Souls on the Atlas, east of your start.'], source: DESECRATION },
+    { what: 'Preserved Cranium', act: 'Use', text: 'On a rare jewel you keep.', source: BONES },
+    { what: 'Ancient bones', act: 'Keep', text: 'For your final weapon and armour.', source: BONES },
+    { what: 'Gnawed bones and Preserved Vertebrae', act: 'Sell', text: 'Gnawed bones stop working above item level 64.', source: BONES },
+    { what: 'Tablets', act: 'Use', text: 'In the Map Device, with a Waystone. A Waystone with 3 to 5 modifiers takes two.', source: guide('precursor-towers', 'Tablet guide, 13 Dec') },
+  ],
 };
 
 /** What to do with an item you won't wear. The first row that fits counts. */
-export const SORT: Advice[] = [
-  { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
-  { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
-  { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At Renly’s Salvage Bench in Act 1. Each socket gives an Artificer’s Shard. No bench yet? Keep it in your stash until level 13.', source: SALVAGE },
-  { what: 'Any other unique', act: 'Disenchant', text: 'At the town’s disenchanter. It gives a Chance Shard.', source: SALVAGE },
-  { what: 'Magic and rare gear in Act 1', act: 'Sell', text: 'To Renly, for gold.', source: LEVELING },
-  { what: 'Rare gear from Act 2', act: 'Disenchant', text: 'At the town’s disenchanter. It gives Regal shards.', source: LEVELING },
-  { what: 'Magic gear from Act 2', act: 'Disenchant', text: 'It gives Transmute shards. More Transmutes than you use? Sell magic gear for gold instead.', source: LEVELING },
-  { what: 'Essences, runes, orbs and uncut gems you don’t need', act: 'Sell', text: 'From Act 4, at the Currency Exchange.', source: LEVELING },
-  { what: 'Iron and resistance runes, and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
-  { what: 'Old flasks and double charms', act: 'Sell', text: 'For gold.', source: LEVELING },
-  { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
-];
+export const SORT: { campaign: Advice[]; maps: Advice[] } = {
+  campaign: [
+    { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At Renly’s Salvage Bench in Act 1. Each socket gives an Artificer’s Shard. No bench yet? Keep it in your stash until level 13.', source: SALVAGE },
+    { what: 'Any other unique', act: 'Disenchant', text: 'At the town’s disenchanter. It gives a Chance Shard.', source: SALVAGE },
+    { what: 'Magic and rare gear in Act 1', act: 'Sell', text: 'To Renly, for gold.', source: LEVELING },
+    { what: 'Rare gear from Act 2', act: 'Disenchant', text: 'At the town’s disenchanter. It gives Regal shards.', source: LEVELING },
+    { what: 'Magic gear from Act 2', act: 'Disenchant', text: 'It gives Transmute shards. More Transmutes than you use? Sell magic gear for gold instead.', source: LEVELING },
+    { what: 'Essences, runes, orbs and uncut gems you don’t need', act: 'Sell', text: 'From Act 4, at the Currency Exchange.', source: LEVELING },
+    { what: 'Iron and resistance runes, and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
+    { what: 'Old flasks and double charms', act: 'Sell', text: 'For gold.', source: LEVELING },
+    { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
+  ],
+  maps: [
+    { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+    { what: 'Lineage supports on your Skills tab', act: 'Keep', text: 'Every other lineage support: sell it at the Currency Exchange. Some are worth many Divine Orbs.', source: TRADE },
+    { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At the Salvage Bench in your hideout.', source: SALVAGE },
+    { what: 'Rare gear and other uniques', act: 'Disenchant', text: 'At Doryani or Zolin. Rare items with 6 modifiers give two Regal shards.', source: SALVAGE },
+    { what: 'Magic gear', act: 'Sell', text: 'For gold.', source: LEVELING },
+    { build: 'monk', what: 'Quest Breachstone and Breachlord Sac', act: 'Keep', text: 'Until Archon of Chayula is unlocked.', source: guide('archon-of-chayula', 'Archon guide, 16 Dec') },
+    { what: 'Essences, omens, catalysts, soul cores, expedition currency, Breachstones', act: 'Sell', text: 'At the Currency Exchange. Keep only what is listed under Best gear.', source: TRADE },
+    { build: 'duel', what: 'Liquid Emotions', act: 'Keep', text: 'The ones for Frenetic and Fervour, listed under Unlock these. Sell every other one.', source: ANOINT },
+    { build: 'monk', what: 'Liquid Emotions', act: 'Sell', text: 'At the Currency Exchange.', source: TRADE },
+    { what: 'Iron and resistance runes', act: 'Combine', text: '3 normal ones make 1 Greater at the bench. Sell every other rune.', source: BENCH },
+    { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
+  ],
+};
