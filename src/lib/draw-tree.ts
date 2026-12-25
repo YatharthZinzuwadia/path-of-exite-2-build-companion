@@ -3,7 +3,15 @@ import { focusNode, nextAdds, nodeInfo, stateAt } from './passives.ts';
 import type { NodeKind, PathData, TreeData } from './types.ts';
 
 /** Centre in tree units; s = screen pixels per unit. */
-export type Camera = { x: number; y: number; s: number };
+export type Camera = {
+  x: number;
+  y: number;
+  s: number;
+  /** Set on a refund step: the zoom before it and the zoom chosen for it. */
+  refund?: { from: number; to: number };
+};
+/** Zoom the Tree tab opens with. */
+export const START_ZOOM = 800 / 3600;
 export type DrawOptions = {
   /** Weapon set to show, 0 for all. */
   set: number;
@@ -192,11 +200,23 @@ export function fitNodes(canvas: HTMLCanvasElement, tree: TreeData, nodes: numbe
   };
 }
 
-/** Moves the camera onto a path step, keeping the zoom. */
-export function centerOn(camera: Camera, tree: TreeData, path: PathData, cursor: number) {
+/** Height of the step card that covers the top of the canvas on refund steps, roughly. */
+const CARD = 110;
+
+/** Moves the camera onto a path step, keeping the zoom. A refund step zooms out to show every refunded node. */
+export function centerOn(canvas: HTMLCanvasElement, camera: Camera, tree: TreeData, path: PathData, cursor: number) {
+  const step = path.act[cursor];
   const [x, y] = tree.n[focusNode(path, cursor)];
-  camera.x = x;
-  camera.y = y;
+  // Leaving a refund step goes back to the zoom before it, unless the player has zoomed since.
+  const before = camera.refund?.to === camera.s ? camera.refund.from : camera.s;
+  const s = before > 0.05 ? before : (canvas.clientWidth || 800) / 3600;
+  Object.assign(camera, { x, y, s, refund: undefined });
+  if (step?.t !== 'r') return;
+  // Fit the nodes into the space under the card.
+  const h = canvas.clientHeight || 400;
+  const fit = fitNodes(canvas, tree, step.nodes.map(([n]) => n), 0);
+  const to = Math.min(s, (fit.s * (h - CARD)) / h);
+  Object.assign(camera, { x: fit.x, y: fit.y - CARD / 2 / to, s: to, refund: { from: s, to } });
 }
 
 /** Node nearest to a point on the canvas, or null when none is close. */

@@ -2,6 +2,7 @@
 // Small pieces used by several tabs.
 import { Fragment, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
+import { buttonLock } from '@/lib/guide';
 import type { Step, WeaponSet } from '@/lib/types';
 import { useBuild } from './build-context';
 
@@ -17,16 +18,21 @@ export function Check({ id, checks, toggle, children }: { id: string; checks: Re
   );
 }
 
-/** A rotation as a row of key caps. */
+/** A rotation as a row of key caps. A button you can't use yet is dimmed and says why. */
 export function Sequence({ steps }: { steps: Step[] }) {
+  const { build, level, checks } = useBuild();
   return (
     <div className="seq">
-      {steps.map(([button, hint], i) => (
-        <Fragment key={i}>
-          {i > 0 && <span className="arrow">→</span>}
-          <span className="key">{button}{hint && <small>{hint}</small>}</span>
-        </Fragment>
-      ))}
+      {steps.map(([button, hint], i) => {
+        const lock = buttonLock(build, button, level, checks);
+        const note = lock ?? hint;
+        return (
+          <Fragment key={i}>
+            {i > 0 && <span className="arrow">→</span>}
+            <span className={`key ${lock ? 'locked' : ''}`}>{button}{note && <small>{note}</small>}</span>
+          </Fragment>
+        );
+      })}
     </div>
   );
 }

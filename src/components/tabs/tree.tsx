@@ -26,9 +26,10 @@ function TreeView({ tree, path }: Passives) {
     const cv = canvas.current;
     const ring = pulse.current;
     if (!cv || !ring) return;
-    const screen = drawTree(cv, tree, path, cursor, camera.current, { set: filter, ahead: 6, picked });
-    // The pulse sits on the newest point while that is in view.
     const step = path.act[cursor];
+    // No numbered rings on a refund step: they would cover the red crosses.
+    const screen = drawTree(cv, tree, path, cursor, camera.current, { set: filter, ahead: step?.t === 'r' ? 0 : 6, picked });
+    // The pulse sits on the newest point while that is in view.
     ring.hidden = true;
     if (screen && step?.t === 'a') {
       const x = screen.X(tree.n[step.n][0]);
@@ -41,7 +42,7 @@ function TreeView({ tree, path }: Passives) {
 
   // Follow the cursor. Runs before the drawing effect below.
   useEffect(() => {
-    if (!keepCamera.current) centerOn(camera.current, tree, path, cursor);
+    if (!keepCamera.current) centerOn(canvas.current!, camera.current, tree, path, cursor);
     keepCamera.current = false;
   }, [tree, path, cursor, camera]);
 
@@ -134,7 +135,7 @@ function TreeView({ tree, path }: Passives) {
     setPicked(null);
     setCursor(null);
     // Already there: the cursor won't change, so recentre by hand.
-    centerOn(camera.current, tree, path, resolveCursor(null, path, level));
+    centerOn(canvas.current!, camera.current, tree, path, resolveCursor(null, path, level));
     draw();
   };
   const showAll = () => {
@@ -170,7 +171,7 @@ function TreeView({ tree, path }: Passives) {
       <PickedNode tree={tree} path={path} node={picked} />
       <input type="range" min={-1} max={last} value={cursor} aria-label="Passive step" onChange={(e) => goTo(Number(e.target.value))} />
       <p className="legend">
-        <i className="k0" />Allocate (both sets) <i className="k1" />Weapon set I <i className="k2" />Set II <i className="k3" />Set III <i className="kn" />Coming next <i className="kr" />Refund
+        <span><i className="k0" />Allocate (both sets)</span><span><i className="k1" />Weapon set I</span><span><i className="k2" />Set II</span><span><i className="k3" />Set III</span><span><i className="kn" />Coming next</span><span><i className="kr" />Refund</span>
       </p>
     </>
   );

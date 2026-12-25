@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { ACTS, ASCEND_BY } from '@/data/campaign';
 import { drawTree, fitNodes } from '@/lib/draw-tree';
-import { actIndex, loadoutNow, nextUnlock, stageAt, unlockOf } from '@/lib/guide';
+import { actIndex, ascendancyCheck, loadoutNow, lockOf, nextUnlock, stageAt } from '@/lib/guide';
 import { cursorForLevel, focusNode, nextAdds, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
@@ -17,7 +17,7 @@ export function NowTab() {
   const gear = build.gear[stage.id];
   const unlock = nextUnlock(build, level);
   const todo = act.items.filter(([id]) => !(id in checks));
-  const trials = build.asc.map((row, i) => ({ row, id: `asc-${build.id}-${i}`, by: ASCEND_BY[i] }))
+  const trials = build.asc.map((row, i) => ({ row, id: ascendancyCheck(build, i), by: ASCEND_BY[i] }))
     .filter(({ id, by }) => level >= by && !(id in checks));
   const all = (tab: string, label: string) => <Link className="link" href={tabHref(build.slug, tab)}>{label}</Link>;
 
@@ -49,19 +49,23 @@ export function NowTab() {
 
         <div className="card">
           <header><h2>Socket these · {stage.name}</h2>{all('skills', 'All details')}</header>
-          {loadoutNow(build, level).map(({ s, set, sup }) => {
+          {loadoutNow(build, level, checks).map(({ s, set, sup, isNew, tip }) => {
             const skill = build.skills[s];
+            const lock = lockOf(build, s, level, checks);
+            // New at this very level, or added by the stage that starts here.
+            const fresh = skill.lv === level || (stage.from === level && isNew);
             return (
-              <div className="skillrow" key={s}>
+              <div className={`skillrow ${lock ? 'locked' : ''}`} key={s}>
                 <div>
-                  <b>{s}</b> <SetBadge set={set} /> {unlockOf(build, s, stage) === level && <span className="badge new">NEW</span>}
+                  <b>{s}</b> <SetBadge set={set} /> {lock ? <span className="badge lock">{lock}</span> : fresh && <span className="badge new">NEW</span>}
                   <div className="muted small">{skill.t ? `Uncut ${skill.t}` : skill.role}</div>
+                  {tip && <div className="small">{tip}</div>}
                 </div>
                 <div className="chips">{sup.length ? sup.map((n) => <span className="chip" key={n}>{n}</span>) : <span className="muted">no supports</span>}</div>
               </div>
             );
           })}
-          {unlock && <p className="muted after">Next unlock at level {unlock.level}: {unlock.skills.join(', ')}</p>}
+          {unlock && <p className="muted after">Next to add, at level {unlock.level}: {unlock.skills.join(', ')}</p>}
         </div>
 
         <div className="card">

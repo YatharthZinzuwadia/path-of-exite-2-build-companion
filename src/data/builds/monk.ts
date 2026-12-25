@@ -132,6 +132,8 @@ export const monk: Build = {
     ['Mageblood','Utility Belt',55,'Far endgame','Luxury','Rare life + res belt']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res is easy with Chayula’s Gift','Defence is evasion + energy shield + deflection','Upgrade energy shield before damage if you die'],
+  // Shorter names the rotations use for some skills.
+  shortNames:{'Poisonburst Arrow':'Poisonburst','Archon of Chayula':'Archon'},
   // Build steps shown under each act of the campaign checklist.
   milestones:{
     act1:['Start: Poisonburst Arrow','Lv 14 Toxic Growth, lv 16 Splinterheart'],

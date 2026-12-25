@@ -129,6 +129,8 @@ export const duel: Build = {
     ["Atalui's Bloodletting",'Lineage support','—','When affordable','Strong','Heavy Swing']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res at 0+ early, higher later','Top ladder players run about 2,500–4,000 life','Keep an instant life flask'],
+  // Shorter names the rotations use for some skills.
+  shortNames:{'Infernal Cry':'Cry'},
   // Build steps shown under each act of the campaign checklist.
   milestones:{
     act1:['Start: Bloodied Blade + Charged Slash','Lv 6 Infernal Cry, lv 10 Herald of Ash'],

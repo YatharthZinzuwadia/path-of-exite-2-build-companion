@@ -40,6 +40,8 @@ export type Build = {
   anoint: string;
   uniques: [item: string, base: string, level: number | string, when: string, need: string, cheaper: string][];
   targets: string[];
+  /** Skill name -> shorter name its rotation buttons use. */
+  shortNames?: Record<string, string>;
   milestones: Record<ActId, string[]>;
   respecNote?: { level: number; text: string };
   nodeWarnings?: Record<string, string>;

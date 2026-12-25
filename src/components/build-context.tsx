@@ -4,7 +4,7 @@ import { createContext, use, useCallback, useEffect, useMemo, useRef, useState, 
 import { stageAt } from '@/lib/guide';
 import { cursorForLevel } from '@/lib/passives';
 import { openBuild, setCheck, setLevel, useCharacter } from '@/lib/progress-store';
-import type { Camera } from '@/lib/draw-tree';
+import { START_ZOOM, type Camera } from '@/lib/draw-tree';
 import type { Build, PathData, TreeData } from '@/lib/types';
 
 type StagedTab = 'skills' | 'gear' | 'fight';
@@ -44,7 +44,7 @@ export function BuildProvider({ build, children }: { build: Build; children: Rea
   const [cursor, setCursor] = useState<number | null>(null);
   const [picked, setPicked] = useState<Partial<Record<StagedTab, string>>>({});
   const [tools, setTools] = useState<Record<string, string>>({});
-  const camera = useRef<Camera>({ x: 0, y: 0, s: 0.22 });
+  const camera = useRef<Camera>({ x: 0, y: 0, s: START_ZOOM });
 
   useEffect(() => openBuild(build.id), [build.id]);
 

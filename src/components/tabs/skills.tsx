@@ -1,7 +1,7 @@
 'use client';
 // "Skills" tab: gems, supports, spirit order and ascendancy table.
 import { SUP } from '@/data/supports';
-import { unlockOf } from '@/lib/guide';
+import { lockOf } from '@/lib/guide';
 import { useBuild } from '../build-context';
 import { SetBadge, StagePicker } from '../ui';
 
@@ -23,9 +23,8 @@ function Supports({ names }: { names: string[] }) {
 }
 
 export function SkillsTab() {
-  const { build, level, stageOf } = useBuild();
+  const { build, level, checks, stageOf } = useBuild();
   const id = stageOf('skills');
-  const stage = build.stages.find((s) => s.id === id)!;
   return (
     <>
       <div className="bar"><StagePicker tab="skills" /></div>
@@ -33,12 +32,14 @@ export function SkillsTab() {
       <div className="grid">
         {build.loadout[id].map(({ s, set, sup, isNew, tip }) => {
           const skill = build.skills[s];
+          const lock = lockOf(build, s, level, checks);
           return (
-            <article className={`card skill ${skill.lv > level ? 'locked' : ''}`} key={s}>
+            <article className={`card skill ${lock ? 'locked' : ''}`} key={s}>
               <header><h2>{s}</h2><span><SetBadge set={set} /> {isNew && <span className="badge new">{isNew}</span>}</span></header>
               <div className="chips">
-                <span className="chip">{skill.role}</span>
-                {skill.t > 0 && <><span className="chip">Uncut gem {skill.t}</span><span className="chip">Level {unlockOf(build, s, stage)}+</span></>}
+                {!(lock && skill.role === 'Ascendancy') && <span className="chip">{skill.role}</span>}
+                {skill.t > 0 ? <><span className="chip">Uncut gem {skill.t}</span><span className="chip">Level {skill.lv}+</span></>
+                  : lock && <span className="chip">{lock}</span>}
                 {skill.attr && <span className="chip">{skill.attr}</span>}
               </div>
               <p className="what">{skill.what}{tip && <b> {tip}</b>}</p>

@@ -5,6 +5,8 @@ import RESPEC from '@/data/respec.json';
 import { useBuild } from '../build-context';
 import { Check, StagePicker } from '../ui';
 
+// Phones show these as a label on each cell (data-th).
+const UNIQUE_HEADS = ['Item', 'Base', 'Req. level', 'Get it', 'Need', 'Cheaper option'];
 const LOOT: [string, string][] = [
   ['Pick up', 'All orbs, gems, runes, essences, jewels, rares on bases you use'],
   ['Use now', 'Transmute, Augment, Regal while levelling'],
@@ -28,9 +30,9 @@ export function GearTab() {
         <div className="card wide">
           <header><h2>Uniques, in order</h2></header>
           <div className="scroll">
-            <table>
-              <thead><tr><th>Item</th><th>Base</th><th>Req. level</th><th>Get it</th><th>Need</th><th>Cheaper option</th></tr></thead>
-              <tbody>{build.uniques.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}</tbody>
+            <table className="stack">
+              <thead><tr>{UNIQUE_HEADS.map((head) => <th key={head}>{head}</th>)}</tr></thead>
+              <tbody>{build.uniques.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i} data-th={UNIQUE_HEADS[i]}>{cell}</td>)}</tr>)}</tbody>
             </table>
           </div>
         </div>
@@ -43,7 +45,7 @@ export function GearTab() {
           <div className="flow">
             {CRAFT.map(([name, hint], i) => <span className="flow" key={name}>{i > 0 && <em>→</em>}<span className="node">{name}{hint && <small>{hint}</small>}</span></span>)}
           </div>
-          <p className="muted">Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket. Early Crimson Copper/Leather/Silver upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p>
+          <p className="muted">Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket. Early Sanguar Resin/Thread/Oil upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p>
         </div>
         <div className="card">
           <header><h2>Loot rules</h2></header>
@@ -121,7 +123,7 @@ function AttributeCalc() {
         {usesStr && <Field id="str" label="Your Strength" />}
         <Field id="dex" label="Your Dexterity" />
         {reductions.length > 0 && (
-          <label>Reductions<select value={tools.reduction ?? 0} onChange={(e) => setTool('reduction', e.target.value)}>{reductions.map(([name], i) => <option key={name} value={i}>{name}</option>)}</select></label>
+          <label className="full">Reductions<select value={tools.reduction ?? 0} onChange={(e) => setTool('reduction', e.target.value)}>{reductions.map(([name], i) => <option key={name} value={i}>{name}</option>)}</select></label>
         )}
       </div>
       <div className="out">
