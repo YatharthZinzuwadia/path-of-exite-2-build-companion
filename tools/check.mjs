@@ -81,6 +81,10 @@ const steps = BUILDS.map((build) => {
   for (const name of Object.keys(build.shortNames ?? {})) need(Boolean(build.skills[name]), `${id}: shortNames has unknown skill "${name}"`);
   for (const act of ACTS) need(Boolean(build.milestones[act.id]), `${id}: milestones is missing ${act.id}`);
   need(build.asc.length === ASCEND_BY.length, `${id}: asc needs ${ASCEND_BY.length} rows`);
+  // Every gem, support and unique needs its preview card.
+  const previews = json(`previews/${id}.json`);
+  const named = [...Object.keys(build.skills), ...Object.values(build.loadout).flat().flatMap((slot) => slot.sup), ...build.uniques.map(([item]) => item.replace(/ ×\d+$/, ''))];
+  for (const name of new Set(named)) need(name in previews, `${id}: no preview card for "${name}". Run tools/previews.py (docs/updating.md)`);
   return checkPath(id, json(`paths/${id}.json`));
 });
 need(unique(BUILDS.map((b) => b.id)) && unique(BUILDS.map((b) => b.slug)), 'BUILDS: duplicate id or slug');

@@ -9,8 +9,9 @@
    - `git clone https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2 ../pob`
    - Edit `tools/trees.txt` if a planner tree changed. There is no importer: node ids are copied from the planner.
    - `python3 tools/generate.py ../pob` (add `--tree-version` if the tree folder changed)
-5. `npm run check`
-6. Update the patch number and date in `src/lib/site.ts`, `README.md` and `CLAUDE.md`.
+5. Preview cards, also after adding a gem, support or item to a build: `pip install lupa`, then `python3 tools/previews.py ../pob`
+6. `npm run check`
+7. Update the patch number and date in `src/lib/site.ts`, `README.md` and `CLAUDE.md`.
 
 The shipped data was built from Path of Building commit `cce19dd`.
 

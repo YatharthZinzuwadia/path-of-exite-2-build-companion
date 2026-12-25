@@ -8,6 +8,7 @@ import { actIndex, MAX_LEVEL, stageAt } from '@/lib/guide';
 import { TABS, tabHref } from '@/lib/tabs';
 import type { Build, BuildSummary } from '@/lib/types';
 import { BuildProvider, useBuild } from './build-context';
+import { PreviewProvider } from './preview';
 
 export function BuildShell({ build, builds, children }: { build: Build; builds: BuildSummary[]; children: ReactNode }) {
   const tab = usePathname().split('/')[3] ?? 'now';
@@ -34,7 +35,7 @@ export function BuildShell({ build, builds, children }: { build: Build; builds: 
             </nav>
           </div>
         </header>
-        <main className="wrap progress-dependent">{children}</main>
+        <main className="wrap progress-dependent"><PreviewProvider>{children}</PreviewProvider></main>
       </div>
     </BuildProvider>
   );

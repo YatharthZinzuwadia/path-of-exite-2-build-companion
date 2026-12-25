@@ -5,9 +5,10 @@ import { useEffect, useRef } from 'react';
 import { ACTS, ASCEND_BY } from '@/data/campaign';
 import { drawTree, fitNodes } from '@/lib/draw-tree';
 import { actIndex, ascendancyCheck, loadoutNow, lockOf, nextUnlock, stageAt } from '@/lib/guide';
-import { cursorForLevel, focusNode, nextAdds, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
+import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
 import { Check, Sequence, SetBadge } from '../ui';
 
 export function NowTab() {
@@ -24,8 +25,9 @@ export function NowTab() {
   return (
     <>
       <div className="facts">
-        {build.facts.map(([label, value]) => <div className="fact" key={label}><span>{label}</span><b>{value}</b></div>)}
+        {build.facts.map(([label, value]) => <div className="fact" key={label}><span>{label}</span><b><Named>{value}</Named></b></div>)}
       </div>
+      <p className="muted small before"><PreviewHint /></p>
       <div className="grid">
         {passives && passives !== 'failed' && <RefundCards {...passives} />}
 
@@ -34,7 +36,7 @@ export function NowTab() {
             <header><h2>Ascendancy waiting</h2></header>
             <ul className="todo">
               {trials.map(({ id, row: [order, where, take] }) => (
-                <Check key={id} id={id} checks={checks} toggle={toggle}>{order}: <b>{take}</b><small>{where}</small></Check>
+                <Check key={id} id={id} checks={checks} toggle={toggle}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
               ))}
             </ul>
           </div>
@@ -57,15 +59,15 @@ export function NowTab() {
             return (
               <div className={`skillrow ${lock ? 'locked' : ''}`} key={s}>
                 <div>
-                  <b>{s}</b> <SetBadge set={set} /> {lock ? <span className="badge lock">{lock}</span> : fresh && <span className="badge new">NEW</span>}
+                  <b><Preview name={s} /></b> <SetBadge set={set} /> {lock ? <span className="badge lock">{lock}</span> : fresh && <span className="badge new">NEW</span>}
                   <div className="muted small">{skill.t ? `Uncut ${skill.t}` : skill.role}</div>
-                  {tip && <div className="small">{tip}</div>}
+                  {tip && <div className="small"><Named>{tip}</Named></div>}
                 </div>
-                <div className="chips">{sup.length ? sup.map((n) => <span className="chip" key={n}>{n}</span>) : <span className="muted">no supports</span>}</div>
+                <div className="chips">{sup.length ? sup.map((n) => <span className="chip" key={n}><Preview name={n} /></span>) : <span className="muted">no supports</span>}</div>
               </div>
             );
           })}
-          {unlock && <p className="muted after">Next to add, at level {unlock.level}: {unlock.skills.join(', ')}</p>}
+          {unlock && <p className="muted after">Next to add, at level {unlock.level}: <Named>{unlock.skills.join(', ')}</Named></p>}
         </div>
 
         <div className="card">
@@ -80,8 +82,8 @@ export function NowTab() {
           <p className="muted before">{gear.note}</p>
           {Object.entries(gear.slots).slice(0, 4).map(([slot, stats]) => (
             <div className="skillrow" key={slot}>
-              <b>{slot}</b>
-              <div className="chips">{stats.slice(0, 3).map((v) => <span className="chip" key={v}>{v}</span>)}</div>
+              <b><Named>{slot}</Named></b>
+              <div className="chips">{stats.slice(0, 3).map((v) => <span className="chip" key={v}><Named>{v}</Named></span>)}</div>
             </div>
           ))}
         </div>
@@ -100,7 +102,7 @@ export function NowTab() {
 }
 
 export function Milestones({ lines }: { lines: string[] }) {
-  return <div className="miles">{lines.map((line) => <div key={line}>{line}</div>)}</div>;
+  return <div className="miles">{lines.map((line) => <div key={line}><Named>{line}</Named></div>)}</div>;
 }
 
 /** Refunds that are due at this level and not yet ticked. */
@@ -113,7 +115,7 @@ function RefundCards({ tree, path }: Passives) {
       <div className="card alert wide" key={id}>
         <header><h2>Respec now: refund {step.nodes.length} points</h2><span className="muted">about {step.gold.toLocaleString('en')} gold</span></header>
         {build.respecNote?.level === step.lv && <p className="muted">{build.respecNote.text}</p>}
-        <div className="chips">{step.nodes.map(([n]) => <span className="chip" key={n}>{nodeInfo(tree, path, n)[0]}</span>)}</div>
+        <div className="chips">{step.nodes.map(([n]) => <span className="chip" key={n}><PassivePreview tree={tree} path={path} node={n} /></span>)}</div>
         <ul className="todo after"><Check id={id} checks={checks} toggle={toggle}>Done. Refunded at The Hooded One / Doryani</Check></ul>
       </div>
     );
@@ -146,7 +148,7 @@ function NextPassives({ tree, path }: Passives) {
     const step = path.act[i];
     if (step.t !== 'a') return null;
     const set = SET_NAME[step.set];
-    return <span className={`chip ${set}`} key={i}>{order && <b>{order}</b>}{nodeInfo(tree, path, step.n)[0]}{set && ` (${set})`}</span>;
+    return <span className={`chip ${set}`} key={i}>{order && <b>{order}</b>}<PassivePreview tree={tree} path={path} node={step.n} />{set && ` (${set})`}</span>;
   };
   return (
     <>

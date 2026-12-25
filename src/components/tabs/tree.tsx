@@ -2,8 +2,9 @@
 // "Tree" tab: the passive tree, one point at a time.
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { centerOn, clampZoom, drawTree, fitNodes, nodeAt } from '@/lib/draw-tree';
-import { nextAdds, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
+import { nextAdds, nodeCard, nodeInfo, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { resolveCursor, useBuild, type Passives } from '../build-context';
+import { usePreviews } from '../preview';
 
 export function TreeTab() {
   const { passives } = useBuild();
@@ -15,6 +16,7 @@ function TreeView({ tree, path }: Passives) {
   const { level, cursor: chosen, setCursor, camera } = useBuild();
   const cursor = resolveCursor(chosen, path, level);
   const last = path.act.length - 1;
+  const { show, hide } = usePreviews();
   const [filter, setFilter] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -99,10 +101,21 @@ function TreeView({ tree, path }: Passives) {
     if (touch.points.size === 1) touch.moved = 0;
     touch.pinch = 0;
   };
-  // One pointer pans, two pinch to zoom.
+  /** Opens the card of the node at a screen position, or closes it when there is none. */
+  const preview = (clientX: number, clientY: number, pinned: boolean) => {
+    const node = nodeAt(canvas.current!, tree, camera.current, clientX, clientY);
+    if (node === null) hide(true);
+    else show({ card: nodeCard(tree, path, node), box: { left: clientX, right: clientX, top: clientY - 10, bottom: clientY + 10 }, pinned });
+    return node;
+  };
+  // One pointer pans, two pinch to zoom, a mouse without a button previews.
   const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
     const from = touch.points.get(e.pointerId);
-    if (!from) return;
+    if (!from) {
+      if (e.pointerType === 'mouse') preview(e.clientX, e.clientY, false);
+      return;
+    }
+    if (touch.moved > 6) hide(true);
     const cam = camera.current;
     const dx = e.clientX - from[0];
     const dy = e.clientY - from[1];
@@ -120,11 +133,11 @@ function TreeView({ tree, path }: Passives) {
     }
     draw();
   };
-  // A release without movement is a tap: describe the nearest node.
+  // A release without movement is a tap: mark the nearest node and keep its card open.
   const onPointerEnd = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!touch.points.delete(e.pointerId)) return;
     touch.pinch = 0;
-    if (e.type === 'pointerup' && !touch.points.size && touch.moved < 6) setPicked(nodeAt(e.currentTarget, tree, camera.current, e.clientX, e.clientY));
+    if (e.type === 'pointerup' && !touch.points.size && touch.moved < 6) setPicked(preview(e.clientX, e.clientY, true));
   };
 
   const zoom = (by: number) => {
@@ -160,7 +173,7 @@ function TreeView({ tree, path }: Passives) {
       </div>
       <div className="treewrap">
         <canvas id="tree" ref={canvas} role="img" aria-label="Passive skill tree. The same order is listed as text below."
-          onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} />
+          onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onPointerLeave={() => hide()} />
         <div id="pulse" ref={pulse} hidden />
         <div className="zoom">
           <button aria-label="Zoom in" onClick={() => zoom(1.4)}>+</button>
@@ -168,7 +181,7 @@ function TreeView({ tree, path }: Passives) {
         </div>
         <StepCard tree={tree} path={path} cursor={cursor} />
       </div>
-      <PickedNode tree={tree} path={path} node={picked} />
+      <p className="nodeinfo muted">Hover or tap any node to read it.</p>
       <input type="range" min={-1} max={last} value={cursor} aria-label="Passive step" onChange={(e) => goTo(Number(e.target.value))} />
       <p className="legend">
         <span><i className="k0" />Allocate (both sets)</span><span><i className="k1" />Weapon set I</span><span><i className="k2" />Set II</span><span><i className="k3" />Set III</span><span><i className="kn" />Coming next</span><span><i className="kr" />Refund</span>
@@ -201,17 +214,6 @@ function StepCard({ tree, path, cursor }: Passives & { cursor: number }) {
       {'KJ'.includes(tree.n[step.n][2]) && <span className="warn">Use a normal level-up point here. Keystones and jewel sockets can’t take weapon set points.</span>}
       {warning && <span className="warn">{warning}</span>}
       {after}
-    </div>
-  );
-}
-
-function PickedNode({ tree, path, node }: Passives & { node: number | null }) {
-  if (node === null) return <div className="nodeinfo muted">Tap any node to read it.</div>;
-  const [name, stats] = nodeInfo(tree, path, node);
-  return (
-    <div className="nodeinfo muted" aria-live="polite">
-      {name}{stats.length > 0 && `: ${stats.join(' · ')}`}
-      {'KJ'.includes(tree.n[node][2]) && '. Needs a normal level-up point, not a weapon set point.'}
     </div>
   );
 }

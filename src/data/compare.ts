@@ -1,6 +1,8 @@
 // The Verdict tab: Duelist (Eviscerate) against Monk (Poisonburst Arrow).
 // Every fact here needs a source for game version 1.0 or later. No invented scores.
 
+import { CURRENCY_SOURCE } from './currency.ts';
+
 const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
 const EVISCERATE_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/';
 const POISONBURST_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/';
@@ -53,4 +55,6 @@ export const SOURCES: [url: string, label: string][] = [
   ['https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/', 'Endgame route'],
   ['https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/', 'Crafting'],
   ['https://www.poe2wiki.net/wiki/Ascension_trials', 'Ascension trials'],
+  ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2', 'Previews: Path of Building data'],
+  [CURRENCY_SOURCE, 'Previews: currency'],
 ];

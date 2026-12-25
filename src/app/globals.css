@@ -76,7 +76,7 @@ a{color:var(--accent)}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .fact{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px}
 .fact b{display:block;font:600 16px var(--display)}
-.fact span{color:var(--muted)}
+.fact>span{color:var(--muted)}
 
 /* Checklists */
 .todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -179,7 +179,7 @@ th{font:600 14px var(--display);color:var(--muted)}
 .stepinfo .warn{color:var(--bad);display:block;margin-top:4px}
 #pulse{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;pointer-events:none;animation:pulse 1.3s ease-out infinite}
 @keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
-.nodeinfo{min-height:44px;padding:8px 2px;font-size:14px}
+.nodeinfo{margin:0;padding:8px 2px;font-size:14px}
 .legend{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--accent)}
@@ -189,6 +189,24 @@ th{font:600 14px var(--display);color:var(--muted)}
 /* Passive order as text */
 .order{margin-top:12px}
 .order summary{cursor:pointer;color:var(--accent)}
+
+/* Preview cards, laid out like the game's tooltips. --tone is the colour of the header and frame. */
+.has-preview,.hint{text-decoration:underline dotted color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:3px}
+.has-preview{cursor:help}
+.has-preview:hover,.has-preview[aria-expanded="true"]{text-decoration-color:var(--accent);color:var(--accent)}
+.preview{--tone:#c8c8c8;position:fixed;z-index:20;width:max-content;max-width:min(380px,calc(100vw - 16px));min-width:min(270px,calc(100vw - 16px));overflow-y:auto;overscroll-behavior:contain;background:#08090c;border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);box-shadow:0 10px 34px rgba(0,0,0,.65);font-size:13.5px;line-height:1.4;text-align:center;pointer-events:none}
+.preview.pinned{pointer-events:auto}
+.preview.gem,.preview.support{--tone:#35b8ae} .preview.unique{--tone:#dc8a4c} .preview.passive{--tone:#d9bd7c} .preview.rune,.preview.currency{--tone:#b9ab88}
+.preview>header{padding:7px 14px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tone) 26%,transparent),transparent);border-bottom:1px solid color-mix(in srgb,var(--tone) 45%,transparent)}
+.preview>header b{display:block;font:600 19px/1.2 var(--display);color:var(--tone)}
+.preview p{margin:0;white-space:pre-line}
+.preview>:not(header){padding:7px 14px}
+/* Fading rule between the parts */
+.preview>:not(header)+*{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tone) 55%,transparent),transparent) top/100% 1px no-repeat}
+.preview .about{color:var(--tone);font-style:italic}
+.preview .mods{color:#a3a3ff}
+.preview .part{color:var(--text);font:600 14.5px var(--display)}
+.preview .mods>div+div{margin-top:6px}
 
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}
@@ -201,7 +219,7 @@ a.card:hover{border-color:var(--accent)}
 .build-card>header,.class-card>header{margin-bottom:0}
 .build-card h3{color:var(--accent)}
 .build-card .facts{margin:6px 0 0}
-.fact span{display:block}
+.fact>span{display:block}
 .classes{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .continue{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;border-color:var(--accent)}
 .continue b{font:700 20px var(--display);color:var(--accent)}

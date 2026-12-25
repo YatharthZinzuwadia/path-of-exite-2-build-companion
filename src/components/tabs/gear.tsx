@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import RESPEC from '@/data/respec.json';
 import { useBuild } from '../build-context';
+import { Named } from '../preview';
 import { Check, StagePicker } from '../ui';
 
 // Phones show these as a label on each cell (data-th).
@@ -25,14 +26,14 @@ export function GearTab() {
       <div className="bar"><StagePicker tab="gear" /><span className="muted">{note}</span></div>
       <div className="grid">
         {Object.entries(slots).map(([slot, stats]) => (
-          <article className="card slot" key={slot}><h2>{slot}</h2><ul>{stats.map((v) => <li key={v}>{v}</li>)}</ul></article>
+          <article className="card slot" key={slot}><h2><Named>{slot}</Named></h2><ul>{stats.map((v) => <li key={v}><Named>{v}</Named></li>)}</ul></article>
         ))}
         <div className="card wide">
           <header><h2>Uniques, in order</h2></header>
           <div className="scroll">
             <table className="stack">
               <thead><tr>{UNIQUE_HEADS.map((head) => <th key={head}>{head}</th>)}</tr></thead>
-              <tbody>{build.uniques.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i} data-th={UNIQUE_HEADS[i]}>{cell}</td>)}</tr>)}</tbody>
+              <tbody>{build.uniques.map((row) => <tr key={row[0]}>{row.map((cell, i) => <td key={i} data-th={UNIQUE_HEADS[i]}><Named>{String(cell)}</Named></td>)}</tr>)}</tbody>
             </table>
           </div>
         </div>
@@ -43,16 +44,16 @@ export function GearTab() {
         <div className="card">
           <header><h2>Craft a weapon</h2></header>
           <div className="flow">
-            {CRAFT.map(([name, hint], i) => <span className="flow" key={name}>{i > 0 && <em>→</em>}<span className="node">{name}{hint && <small>{hint}</small>}</span></span>)}
+            {CRAFT.map(([name, hint], i) => <span className="flow" key={name}>{i > 0 && <em>→</em>}<span className="node"><Named currency>{name}</Named>{hint && <small><Named currency>{hint}</Named></small>}</span></span>)}
           </div>
-          <p className="muted">Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket. Early Sanguar Resin/Thread/Oil upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p>
+          <p className="muted"><Named currency>Resists on armour: Essence of Insulation (fire), Thawing (cold), Grounding (lightning). Artificer’s Orb adds a rune socket.</Named> Early Sanguar Resin/Thread/Oil upgrade a mod; Crimson Iron and later replace one, so aim them at your worst.</p>
         </div>
         <div className="card">
           <header><h2>Loot rules</h2></header>
           <div className="scroll">
             <table>
               <thead><tr><th>Do</th><th>With</th></tr></thead>
-              <tbody>{LOOT.map(([verb, what]) => <tr key={verb}><td><b>{verb}</b></td><td>{what}</td></tr>)}</tbody>
+              <tbody>{LOOT.map(([verb, what]) => <tr key={verb}><td><b>{verb}</b></td><td><Named currency>{what}</Named></td></tr>)}</tbody>
             </table>
           </div>
         </div>
@@ -107,7 +108,7 @@ function AttributeCalc() {
   const { build, tools, setTool } = useBuild();
   const number = useNumbers();
   const { title, note, multiplier, reductions, bases } = build.attributes;
-  const [, str, dex] = bases[Number(tools.base ?? 0)];
+  const [baseName, str, dex] = bases[Number(tools.base ?? 0)];
   const reduction = reductions[Number(tools.reduction ?? 0)]?.[1] ?? 0;
   const need = (base: number) => Math.ceil(base * multiplier * (1 - reduction));
   // Builds that need no Strength don't ask for it.
@@ -127,7 +128,7 @@ function AttributeCalc() {
         )}
       </div>
       <div className="out">
-        Needs about {usesStr && `${need(str)} Str · `}{need(dex)} Dex{' '}
+        <Named>{baseName}</Named>: needs about {usesStr && `${need(str)} Str · `}{need(dex)} Dex{' '}
         {Number.isFinite(haveStr) && Number.isFinite(haveDex) && <Good ok={ok}>{ok ? '✓ Yes' : '✗ Not yet'}</Good>}
       </div>
       <span className="muted">{note}</span>

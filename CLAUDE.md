@@ -17,8 +17,8 @@ Local imports in files that `tools/` or `tests/` load need the `.ts` ending, bec
 - `src/components/`: `build-shell` (header), `build-context` (state shared by tabs), `tabs/` (one file per tab)
 - `src/lib/`: logic without UI: `guide`, `passives`, `draw-tree`, `progress`, `types`; `site.ts` has the patch number
 - `src/data/builds/`: one file per build. `campaign`, `supports`, `compare`, `classes` sit next to it
-- `src/data/*.json`, `src/data/paths/`: generated. Never edit by hand
-- `tools/generate.py`, `tools/trees.txt`: rebuild the generated data
+- `src/data/*.json`, `src/data/paths/`, `src/data/previews/`: generated. Never edit by hand
+- `tools/generate.py`, `tools/trees.txt`: rebuild the generated data; `tools/previews.py`: rebuild the preview cards
 
 ## Commands
 - Run: `npm run dev`

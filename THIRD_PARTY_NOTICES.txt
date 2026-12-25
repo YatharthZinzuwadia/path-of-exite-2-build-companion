@@ -1,4 +1,4 @@
-Passive tree layout, class and ascendancy data, node names and stats, and refund gold values are derived from
+Passive tree layout, class and ascendancy data, node names and stats, preview card text, and refund gold values are derived from
 Path of Building Community (PoE2), used under the MIT licence below.
 
 Path of Exile 2 and its game content belong to Grinding Gear Games.

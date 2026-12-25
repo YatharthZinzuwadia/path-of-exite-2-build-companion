@@ -5,6 +5,7 @@ import { ACTS } from '@/data/campaign';
 import { buttonLock } from '@/lib/guide';
 import type { Step, WeaponSet } from '@/lib/types';
 import { useBuild } from './build-context';
+import { Named } from './preview';
 
 /** One checklist row. `id` is the saved id. */
 export function Check({ id, checks, toggle, children }: { id: string; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
@@ -29,7 +30,7 @@ export function Sequence({ steps }: { steps: Step[] }) {
         return (
           <Fragment key={i}>
             {i > 0 && <span className="arrow">→</span>}
-            <span className={`key ${lock ? 'locked' : ''}`}>{button}{note && <small>{note}</small>}</span>
+            <span className={`key ${lock ? 'locked' : ''}`}><Named>{button}</Named>{note && <small>{note}</small>}</span>
           </Fragment>
         );
       })}
