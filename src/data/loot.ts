@@ -4,6 +4,7 @@ import type { ActId, Advice, Source } from '../lib/types.ts';
 import { NPCS } from './where.ts';
 
 const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
+const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
 /** The same three steps in every act; only the trader changes. */
@@ -34,6 +35,18 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'A rune', text: 'Loot the Titan’s Sword in The Titan Grotto.', source: ACT2 },
     { what: 'An Artificer’s Orb', text: 'Open the Faridun War Cache after a bridge in the Mawdun Quarry. A second one lies with The Unremembered, a skeleton at the edge of Deshar.', source: ACT2 },
     { what: 'The Salvage Bench', text: 'Missed Renly’s tools in Act 1? Get them in the Mawdun Quarry.', source: ACT2 },
+  ],
+  act3: [
+    missingGem('Alva'),
+    { what: 'A better weapon', text: ['Loot the rare weapon in Narag’s Hut (The Matlan Waterways), past the arch of hanging skulls.', 'Check Sebastian Carroway in the Infested Barrens after every level-up.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Alva.'], source: ACT3 },
+    { what: 'A Lesser Jeweller’s Orb', text: 'Kill Garkam and Ranbu at the Orok Campfire in the Sandswept Marsh, then open the basket.', source: ACT3 },
+    { what: 'Gloves', text: 'Open the chest in the Troubled Camp in the Jungle Ruins. They are rare.', source: ACT3 },
+    { what: 'Boots', text: 'Open the chest in the Troubled Camp in the Infested Barrens. They are rare.', source: ACT3 },
+    { what: 'Body armour', text: 'Clear the Ravaged Camp in the Chimeral Wetlands.', source: ACT3 },
+    { what: 'A belt', text: 'Find the Ravaged Corpse in The Matlan Waterways and take it to Servi.', source: ACT3 },
+    { what: 'A ring', text: 'Loot the Hanging Tree in the Sandswept Marsh.', source: ACT3 },
+    { what: 'An amulet', text: 'Search the Toxic Bloom flower field in the Chimeral Wetlands.', source: ACT3 },
+    { what: 'A charm', text: 'Bring Ignagduk’s Ghastly Spear from The Azak Bog to Servi.', source: ACT3 },
   ],
 };
 

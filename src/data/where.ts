@@ -6,6 +6,8 @@ const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-an
 const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/', 'Act 1 guide, 12 Dec'];
 const ACT1_DATA: Source = ['https://poe2db.tw/us/Act_1', 'Act 1 game data'];
 const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
+const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
+const UTZAAL: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
@@ -18,6 +20,8 @@ export const SUPPORT_AREAS = [1, 16, 33, 45, 55];
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
 export const ITEMS: Record<string, Where> = {
   Splinterheart: { text: 'No boss drops it for certain. Use every Orb of Chance on a white Recurve Bow: it becomes Splinterheart or is destroyed. Until then, wear your bow with the highest physical damage.', source: ['https://exiledb.com/tools/chance', 'Orb of Chance results, 1.0.0'] },
+  Greentusk: { text: 'Buy both on the official trade site (pathofexile.com/trade2) before level 41. They cost about 20 Exalted Orbs each on 16 Dec.', source: ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'] },
+  "Lesser Jeweller's Orb": { area: 'Sandswept Marsh', text: 'Kill Garkam and Ranbu at the Orok Campfire, then open the basket. This is the first free one.', source: ACT3 },
 };
 
 /** Campaign checklist items, by their saved id. area is a name in areas.json. */
@@ -34,6 +38,12 @@ export const TASKS: Record<string, Where> = {
   a2c: { area: 'Deshar', text: 'Loot the Final Letter from the corpse of Fallen Dekhara. Bring it to Shambrin in the caravan.', source: ACT2 },
   a2d: { area: 'The Spires of Deshar', text: 'Pray at the shrine of the Sisters of Garukhan. The statues around you attack.', source: ACT2 },
   a2e: { area: 'Trial of the Sekhemas', text: 'Kill Balbala behind the Ancient Passage door in the Traitor’s Passage and take her Barya. Use it at the trial, next to the caravan. Clear floor 1 and kill Rattlecage.', source: TRIAL },
+  a3a: { area: 'Jungle Ruins', text: 'Kill it.', source: ACT3 },
+  a3b: { area: 'The Venom Crypts', text: 'The entrance is next to the Jungle Ruins waypoint. Bring the Corpse-snake Venom to Servi in town. You also get an Artificer’s Orb.', source: ACT3 },
+  a3c: { area: "Jiquani's Machinarium", text: 'Put a Small Soul Core in the Stone Altar to open the hidden room. Kill Blackjaw, then right-click the Flame Core.', source: ACT3 },
+  a3d: { area: 'The Azak Bog', text: 'Touch every effigy of the Flameskin Ritual first: it helps against her fire. Kill her, then right-click the Gemrot Skull.', source: ACT3 },
+  a3e: { area: 'Aggorat', text: 'Kill Vaal enemies until a Sacrificial Heart drops. Put it on the sacrifice altar and stab it.', source: ACT3 },
+  a3f: { area: 'The Temple of Chaos', text: 'Kill Xyclucian in the Chimeral Wetlands and take the Chimeral Inscribed Ultimatum. Use it in the Temple of Chaos, next to the Wetlands.', source: ACT3 },
 };
 
 /** Uncut gems every character gets for free. Ids are saved when ticked: never change them. */
@@ -66,6 +76,12 @@ export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
     { id: 'g2h', area: 'The Titan Grotto', kind: 'support', level: 2, text: 'Kill Zalmarath. Bring the Flame Ruby to Zarka.', source: TIPS },
     { id: 'g2i', area: 'Path of Mourning', kind: 'support', level: 2, text: 'Find the Hushed Urn.', source: TIPS },
     { id: 'g2j', area: 'Trial of the Sekhemas', kind: 'spirit', text: 'Kill Rattlecage for the first time.', source: TIPS },
+  ],
+  act3: [
+    { id: 'g3a', area: 'Sandswept Marsh', kind: 'skill', level: 9, text: 'Kill Rootdredge.', source: TIPS },
+    { id: 'g3b', area: 'The Azak Bog', kind: 'spirit', level: 10, text: 'Kill Ignagduk, then right-click the Gemrot Skull.', source: TIPS },
+    // The game data says level 11, one guide says 10, so no level is shown.
+    { id: 'g3c', area: 'The Molten Vault', kind: 'skill', text: 'Kill Mektul. Bring the Hammer of Kamasa to Oswald. You also get an Artificer’s Orb.', source: UTZAAL },
   ],
 };
 
@@ -107,6 +123,25 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'The Spires of Deshar', how: 'From the Path of Mourning.' },
     { area: 'Dreadnought', how: 'Desert Map.' },
   ] },
+  act3: { source: ACT3, stops: [
+    { area: 'Sandswept Marsh', how: 'You start here. Cross it to reach town.' },
+    { area: 'Jungle Ruins', wp: true, how: 'Leave town.' },
+    { area: 'The Venom Crypts', side: true, how: 'Entrance next to the Jungle Ruins waypoint.' },
+    { area: 'Infested Barrens', wp: true, how: 'From the Jungle Ruins.' },
+    { area: 'Chimeral Wetlands', wp: true, how: 'From the Infested Barrens.' },
+    { area: 'The Temple of Chaos', side: true, how: 'From the Chimeral Wetlands. Bring the Ultimatum from Xyclucian.' },
+    { area: "Jiquani's Machinarium", wp: true, how: 'From the Wetlands, past Xyclucian.' },
+    { area: "Jiquani's Sanctum", wp: true, how: 'From the Machinarium.' },
+    { area: 'The Matlan Waterways', how: 'Use the Stone Altar in the Jungle Ruins to raise it.' },
+    { area: 'The Azak Bog', side: true, how: 'From the Infested Barrens.' },
+    { area: 'The Drowned City', wp: true, how: 'Drain the water, then talk to Alva at the foot of the Ziggurat.' },
+    { area: 'The Molten Vault', side: true, how: 'From The Drowned City.' },
+    { area: 'Apex of Filth', wp: true, how: 'From The Drowned City.' },
+    { area: 'Temple of Kopec', how: 'From the Apex of Filth.' },
+    { area: 'Utzaal', how: 'Through Alva’s time portal in the Ziggurat.' },
+    { area: 'Aggorat', how: 'From Utzaal.' },
+    { area: 'The Black Chambers', how: 'From Aggorat.' },
+  ] },
 };
 
 /** Who does what in each town. */
@@ -125,6 +160,16 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Sekhema Asala', text: 'Weapons and armour. Buy back what you sold by mistake.', source: ACT2 },
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: ACT2 },
   ],
+  act3: [
+    { what: 'Oswald', text: 'Armour and melee weapons. Sell him your golden idols.', source: ACT3 },
+    { what: 'Servi', text: 'Flasks, charms, jewellery and caster weapons. Disenchants items into orb shards.', source: ACT3 },
+    { what: 'Alva', text: 'Gambling and the Currency Exchange.', source: ACT3 },
+    { what: 'Doryani', text: 'Rings, amulets, belts, staves and wands.', source: ACT3 },
+    { what: 'The Hooded One', text: 'Identifies everything, refunds passives, and turns a cut gem back into an uncut gem.', source: ACT3 },
+    { what: 'Gwendolyn Albright (hidden)', text: 'Armour. In the Troubled Camp in the Jungle Ruins. New stock at every level.', source: ACT3 },
+    { what: 'Sebastian Carroway (hidden)', text: 'Weapons. In the Troubled Camp in the Infested Barrens. New stock at every level.', source: ACT3 },
+    { what: 'Cauldron Keeper (hidden)', text: 'Jewellery and caster gear. In the Apex of Filth.', source: ACT3 },
+  ],
 };
 
 /** What each build cuts its uncut gems into, by build id. Follows the build's own gem list. */
@@ -141,7 +186,15 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Level 7 gem from Zarka (The Halani Gates): Skewer. Cut it at level 22.',
       'First two level 2 support gems: Volt, then Raging Cry.',
       'Next support gem: a second Rapid Attacks I, for Skewer.',
+      'Spirit gem from The Lost City: War Banner. Switch it on at level 41.',
       'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
+    ],
+    act3: [
+      'Gem from Oswald (The Molten Vault): Eviscerate. Cut it at level 41. Does it read level 10? Use your first level 11 drop instead, from the Temple of Kopec onwards.',
+      'Any spare Uncut Skill Gem: Engage. Its level does not matter.',
+      'Spirit gem from Ignagduk: keep it uncut for Overwhelming Presence.',
+      'Support gems, in this order: Heightened Charges, Momentum, Charge Profusion I, Vampirism, Close Combat I. Close Combat I needs level 3.',
+      'First level 4 support gems, from The Black Chambers onwards: two Rapid Attacks II, then Rage II, then Echoing Cry.',
     ],
   },
   monk: {
@@ -157,9 +210,17 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Level 7 gem from Zarka (The Halani Gates): Gas Arrow. Cut it at level 22.',
       'No Vine Arrow yet? Cut it from the level 5 gem from Zarka (Vastiri Outskirts).',
       'Level 2 support gems, in this order: Bursting Plague, Deadly Poison I, Persistent Ground I, Encroaching Ground.',
+      'Level 1 support gems left over: Rapid Attacks I and Conceal, for Shroud.',
+      'Spirit gem from The Lost City: Wind Dancer. Switch it on once you have 90 Spirit.',
       'First Uncut Spirit Gem of level 8 or higher, from Deshar onwards: Herald of Plague. Cut it at level 26.',
       'Leave the sockets of Into the Breach empty. Its supports need level 3 gems, from Act 3.',
       'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
+    ],
+    act3: [
+      'Level 9 gem from Rootdredge: Despair. Cut it at level 31.',
+      'Spirit gem from Ignagduk: Herald of Plague. Already have it? Cut Blasphemy.',
+      'Level 3 support gems, in this order: Harmonic Remnants II, Deliberation, Remnant Potency.',
+      'First level 4 support gems, from The Black Chambers onwards: Deadly Poison II, Abundant Remnants II, Long Fuse I.',
     ],
   },
 };

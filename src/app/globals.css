@@ -68,6 +68,9 @@ footer{padding-bottom:24px;font-size:13px}
 .card.alert{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
 .card.hot{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
 .wide{grid-column:1/-1}
+/* Cards of very different heights, packed into columns without gaps. */
+.stack{columns:320px;column-gap:12px}
+.stack>.card{break-inside:avoid;margin-bottom:12px}
 .link{font-size:14px;text-decoration:none;white-space:nowrap}
 .link:hover{text-decoration:underline}
 a{color:var(--accent)}

@@ -20,9 +20,11 @@ export function LootTab() {
           {ACTS.map((a) => <button key={a.id} aria-pressed={a.id === act} onClick={() => setPicked(a.id)}>{a.name}</button>)}
         </span>
       </div>
-      <div className="grid">
+      <div className="stack">
         <ActAdvice act={act} />
         <Vendors act={act} />
+      </div>
+      <div className="grid">
         {ORBS.length > 0 && <div className="card wide"><header><h2>Orbs: what each one is for</h2></header><AdviceList rows={ORBS} /></div>}
         {SORT.length > 0 && <div className="card wide"><header><h2>Sell, salvage or keep</h2></header><AdviceList rows={SORT} /></div>}
       </div>
