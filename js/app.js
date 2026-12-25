@@ -259,7 +259,8 @@ function renderNow(){
     <div class="chips" style="margin-top:8px"><span class="muted">Next:</span>${nexts.map((i,j)=>chip(i,j+1)).join('') || '<span>Tree complete.</span>'}</div>
     <canvas class="mini" id="mini" data-act="tab" data-v="tree" aria-label="Next points on the tree"></canvas></div>`);
 
-  // Skill card, plus the next level that unlocks something not used in an earlier stage.
+  // Skill card, plus the next level that adds something not used in an earlier stage.
+  // NEW: the gem unlocks at this very level, or this level starts the stage that adds it.
   const lo = loadoutNow().filter(x => b.skills[x.s].role !== 'Ascendancy' || !lockOf(x.s));
   let upcoming = [];
   for (const s of b.stages) for (const x of b.loadout[s.id]) {
@@ -270,8 +271,8 @@ function renderNow(){
   const seen = new Set(); upcoming = upcoming.filter(([,n]) => !seen.has(n) && seen.add(n));
   const nextLv = upcoming.length ? upcoming[0][0] : null;
   cards.push(`<div class="card"><header><h3>Socket these · ${esc(st.name)}</h3><button class="link" data-act="tab" data-v="skills">All details</button></header>
-    ${lo.map(x => { const k = b.skills[x.s], lock = lockOf(x.s); return `<div class="skillrow${lock?' locked':''}"><div><b>${esc(x.s)}</b> ${x.set?`<span class="badge ${x.set}">Set ${x.set}</span>`:''} ${lock ? `<span class="badge lock">${esc(lock)}</span>` : unlockOf(x.s,st)===l?'<span class="badge new">NEW</span>':''}<div class="muted" style="font-size:12px">${k.t ? 'Uncut '+k.t : esc(k.role)}</div></div><div class="chips">${x.sup.map(n=>`<span class="chip">${esc(n)}</span>`).join('') || '<span class="muted">no supports</span>'}</div></div>`; }).join('')}
-    ${nextLv ? `<p class="muted" style="margin:10px 0 0">Next unlock at level ${nextLv}: ${upcoming.filter(u=>u[0]===nextLv).map(u=>esc(u[1])).join(', ')}</p>` : ''}</div>`);
+    ${lo.map(x => { const k = b.skills[x.s], lock = lockOf(x.s); return `<div class="skillrow${lock?' locked':''}"><div><b>${esc(x.s)}</b> ${x.set?`<span class="badge ${x.set}">Set ${x.set}</span>`:''} ${lock ? `<span class="badge lock">${esc(lock)}</span>` : k.lv===l || (st.from===l && x.isNew) ? '<span class="badge new">NEW</span>' : ''}<div class="muted" style="font-size:12px">${k.t ? 'Uncut '+k.t : esc(k.role)}</div></div><div class="chips">${x.sup.map(n=>`<span class="chip">${esc(n)}</span>`).join('') || '<span class="muted">no supports</span>'}</div></div>`; }).join('')}
+    ${nextLv ? `<p class="muted" style="margin:10px 0 0">Next to add, at level ${nextLv}:${upcoming.filter(u=>u[0]===nextLv).map(u=>esc(u[1])).join(', ')}</p>` : ''}</div>`);
 
   // Short rotation for packs and bosses.
   const rot = b.rot[st.id];
