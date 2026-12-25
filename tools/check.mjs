@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
-import { SCORES } from '../src/data/compare.ts';
+import { ANSWERS, FACTS } from '../src/data/compare.ts';
 import { SUP } from '../src/data/supports.ts';
 
 const json = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -88,7 +88,9 @@ need(unique(BUILDS.map((b) => b.id)) && unique(BUILDS.map((b) => b.slug)), 'BUIL
 // Checklist ids are what gets saved, so they must be unique.
 const ids = ACTS.flatMap(act => act.items.map(item => item[0]));
 need(unique(ids), 'ACTS: duplicate checklist id');
-for (const [metric, ...scores] of SCORES) need(scores.length === 2 && scores.every(v => v >= 0 && v <= 10), `SCORES: bad row "${metric}"`);
+// Every fact on the Verdict tab needs a source.
+for (const fact of FACTS) need(fact.duel && fact.monk && fact.sources.length > 0 && fact.sources.every(([url]) => url.startsWith('https://')), `FACTS: "${fact.label}" lacks a value or source`);
+need(unique(ANSWERS.map(([question]) => question)), 'ANSWERS: duplicate question');
 
 if (problems.length) {
   console.error(problems.join('\n'));

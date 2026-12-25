@@ -1,52 +1,54 @@
-// Verdict scores out of 10. These are my judgement, not measured data. Higher is better.
-// Rows are [metric, Duelist, Monk].
-export const SCORES: [metric: string, duel: number, monk: number][] = [
- ['Campaign levelling',8,6],['Early-game power',7,6],['Mid-game power',9,8],['Mapping speed',9,8],['Boss damage',10,7],
- ['Boss survivability',7,8],['Mapping survivability',8,8],['Single-target damage',10,7],['Clear speed',9,9],['Low-budget strength',7,8],
- ['High-investment ceiling',10,7],['Easy to play',6,8],['Gear independence',5,8],['Easy to maintain',6,8],['Patch resilience',5,7]
-];
+// The Verdict tab: Duelist (Eviscerate) against Monk (Poisonburst Arrow).
+// Every fact here needs a source for game version 1.0 or later. No invented scores.
+
+const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
+const EVISCERATE_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/';
+const POISONBURST_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/';
 
 export const VERDICT = {
-  title: 'Play the Duelist: Eviscerate Master at Arms',
-  text: 'You put power first. It has the highest ceiling and boss damage of the two, and it is the most played ascendancy on the ladder. The price: melee, a two-Greentusk swap at 41, heavy attribute needs, and the biggest nerf risk.',
+  title: 'My pick: Duelist, Eviscerate Master at Arms',
+  text: 'It is by far the most played build of the two at level 90+. That is a sign of power, not proof. The Monk is rated higher by the tier lists, costs less, and uses its main skill from level 1.',
 };
 
-// Rows are [question, answer, which build it names].
+// Rows are [question, answer, which build it names]. Each one is backed by a row in FACTS.
 export const ANSWERS: [string, string, 'duel' | 'monk'][] = [
-  ['Stronger overall', 'Duelist', 'duel'], ['Higher ceiling', 'Duelist', 'duel'], ['Better boss killer', 'Duelist', 'duel'],
-  ['Faster maps', 'Duelist, slightly', 'duel'], ['Easier for a new player', 'Monk', 'monk'], ['Less gear dependent', 'Monk', 'monk'],
-  ['Safer from one nerf', 'Monk', 'monk'], ['My pick for you', 'Duelist', 'duel'],
+  ['Most played', 'Duelist', 'duel'], ['Rated higher', 'Monk', 'monk'], ['Cheaper', 'Monk', 'monk'],
+  ['Main skill at level 1', 'Monk', 'monk'], ['My pick', 'Duelist', 'duel'],
 ];
 
-// Character counts from the poe.ninja ladder.
+type Fact = { label: string; duel: string; monk: string; sources: [url: string, label: string][] };
+export const FACTS: Fact[] = [
+  { label: 'Tier, launch lists averaged', duel: 'B', monk: 'S', sources: [['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec']] },
+  { label: 'Tier at Maxroll', duel: 'A', monk: 'S', sources: [['https://kami-labs.fr/en/path-of-exile-2/tier-list-de-poe2-1-0-croisee/', 'quoted by Kami Labs, 17 Dec']] },
+  { label: 'Difficulty', duel: 'Medium', monk: 'Medium', sources: [['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec']] },
+  { label: 'Main skill from', duel: 'Level 41', monk: 'Level 1. Slow on bosses until 14', sources: [[EVISCERATE_COSTS, 'Duelist guide'], ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide']] },
+  { label: 'Must-have unique', duel: 'Greentusk: 97% use it', monk: 'None', sources: [[`${NINJA}?class=Master+at+Arms&skills=Eviscerate`, 'poe.ninja, 25 Dec'], ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide']] },
+  { label: 'Starter gear cost', duel: 'About 30 Exalted', monk: 'About 6 Exalted', sources: [[EVISCERATE_COSTS, 'Duelist'], [POISONBURST_COSTS, 'Monk, both 16 Dec']] },
+  { label: 'Endgame gear cost', duel: 'About 23 Divine', monk: 'About 6 Divine', sources: [[EVISCERATE_COSTS, 'Duelist'], [POISONBURST_COSTS, 'Monk, both 16 Dec']] },
+  { label: 'Level 90+ players who reached 95', duel: '61%', monk: '59%', sources: [['https://raidrelay.com/poe-2-leveling-builds', 'RaidRelay, 24 Dec']] },
+  { label: 'Changed in patch 1.0.1', duel: 'No Eviscerate change listed', monk: 'Buff: Herald of Plague hits 3–5 enemies, was 1', sources: [['https://www.dsogaming.com/patches/path-of-exile-2-update-1-0-1-released-full-patch-notes/', 'patch notes, 24 Dec']] },
+];
+
+// Character counts read from the poe.ninja softcore trade ladder, which lists level 90 and up.
 export const LADDER = {
   title: 'Ladder, 25 Dec',
-  total: '124,014 characters',
-  rows: [['Master at Arms', 28408, '23.0%'], ['Acolyte of Chayula', 16965, '13.9%'], ['Martial Artist', 1105, '0.9%']] as [string, number, string][],
-  notes: [
-    'Among Master at Arms: Eviscerate 81%, Greentusk 86%, Giant’s Blood 90%. Maxroll’s starter tier list puts both picks in S tier.',
-    'Popular is not the same as strong. poe.ninja damage figures rest on assumptions: top Eviscerate reads 253M, top Poisonburst 13M (spreading poison is likely not counted). The highest Monk figure is an Eviscerate Acolyte in mirror-tier gear, a possible late pivot with no maintained guide.',
-  ],
+  total: 124037,
+  url: NINJA,
+  rows: [
+    ['Duelists playing Eviscerate', 22943, 'duel'], ['All Masters at Arms', 28506, 'duel'],
+    ['Monks playing Poisonburst', 767, 'monk'], ['All Acolytes of Chayula', 16933, 'monk'],
+  ] as [name: string, count: number, build: 'duel' | 'monk'][],
+  note: 'Most Acolytes play other skills, so the ascendancy being popular says little about this Monk build. Popular is not the same as strong.',
 };
 
-// Rows are [question, Duelist, Monk].
-export const NERFS: [string, string, string][] = [
-  ['Likely target', 'Eviscerate', 'Poison spread'],
-  ['Unique it leans on', 'Greentusk', 'None'],
-  ['Ascendancy good alone', 'Yes: weapon sets', 'Yes: chaos defence'],
-  ['Fallback on same tree', 'Two-hander strikes', 'Other poison bow skills'],
-  ['Would it be dead?', 'Unlikely, loses its ceiling', 'Unlikely, slower clear'],
+export const LIMITS = [
+  'No source for 1.0 scores both builds on boss damage, clear speed or survival in the same way, so this page doesn’t either.',
+  'Prices move daily. Compare the two costs with each other, not with today’s market.',
+  'The ladder starts at level 90. It says nothing about levelling.',
 ];
-
-export const BUDGET = {
-  duel: 'cheap through 64 with two Greentusks. Strong endgame needs a big 2H sword with +levels. The top ladder gear costs a fortune.',
-  monk: 'a good bow and rares carry you a long way. Mageblood and Headhunter are pure luxury.',
-};
 
 export const SOURCES: [url: string, label: string][] = [
   ['https://pathofexile2.com/community/post/24252', 'Official 1.0.1 patch notes'],
-  ['https://poe.ninja/poe2/builds/conquerorsofwraeclast', 'poe.ninja ladder'],
-  ['https://maxroll.gg/poe2/tierlists/league-starter-build-tier-list', 'Maxroll tier list'],
   ['https://outputlag.com/guides/path-of-exile-2-permanent-campaign-buffs-rewards-checklist/', 'Campaign rewards'],
   ['https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/', 'Endgame route'],
   ['https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/', 'Crafting'],

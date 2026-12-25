@@ -1,8 +1,10 @@
-// "Verdict" tab: the comparison, ladder numbers, nerf risk and sources.
+// "Verdict" tab: sourced comparison of the two builds, ladder numbers and sources.
+import { Fragment } from 'react';
 import { BUILDS, buildTitle } from '@/data/builds';
-import { ANSWERS, BUDGET, LADDER, NERFS, SCORES, SOURCES, VERDICT } from '@/data/compare';
+import { ANSWERS, FACTS, LADDER, LIMITS, SOURCES, VERDICT } from '@/data/compare';
 
-const Source = ({ url, children }: { url: string; children: string }) => <li><a href={url} target="_blank" rel="noopener">{children}</a></li>;
+const Out = ({ url, children }: { url: string; children: string }) => <a href={url} target="_blank" rel="noopener">{children}</a>;
+const Source = (props: { url: string; children: string }) => <li><Out {...props} /></li>;
 
 export function VerdictTab() {
   const most = Math.max(...LADDER.rows.map(([, count]) => count));
@@ -12,37 +14,35 @@ export function VerdictTab() {
       <div className="qa">{ANSWERS.map(([question, answer, build]) => <div key={question}>{question}<b className={build}>{answer}</b></div>)}</div>
       <div className="grid">
         <div className="card wide">
-          <header><h2><span className="duel">Duelist</span> vs <span className="monk">Monk</span></h2><span className="muted">My ratings out of 10, not measured data</span></header>
-          {SCORES.map(([metric, duel, monk]) => (
-            <div className="vs" key={metric}>
-              <div className="l"><span>{duel}</span><i style={{ width: `${duel * 9}%` }} /></div>
-              <div className="name">{metric}</div>
-              <div className="r"><span>{monk}</span><i style={{ width: `${monk * 9}%` }} /></div>
+          <header><h2>Side by side</h2><span className="muted">Sources for 1.0 or later</span></header>
+          <table className="versus">
+            <thead><tr><th /><th className="duel">Duelist</th><th className="monk">Monk</th></tr></thead>
+            <tbody>
+              {FACTS.map(({ label, duel, monk, sources }) => (
+                <tr key={label}>
+                  <td>
+                    <b>{label}</b>
+                    <div className="small muted">{sources.map(([url, name], i) => <Fragment key={name}>{i > 0 && ', '}<Out url={url}>{name}</Out></Fragment>)}</div>
+                  </td>
+                  <td>{duel}</td>
+                  <td>{monk}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="card">
+          <header><h2>{LADDER.title}</h2><Out url={LADDER.url}>{`${LADDER.total.toLocaleString('en')} characters`}</Out></header>
+          {LADDER.rows.map(([name, count, build]) => (
+            <div className={`lad ${build}`} key={name}>
+              <span>{name}</span><div><i style={{ width: `${(count / most) * 100}%` }} /></div><span>{((count / LADDER.total) * 100).toFixed(1)}%</span>
             </div>
           ))}
+          <p className="muted">{LADDER.note}</p>
         </div>
         <div className="card">
-          <header><h2>{LADDER.title}</h2><span className="muted">{LADDER.total}</span></header>
-          {LADDER.rows.map(([name, count, share]) => (
-            <div className="lad" key={name}><span>{name}</span><div><i style={{ width: `${(count / most) * 100}%` }} /></div><span>{share}</span></div>
-          ))}
-          {LADDER.notes.map((note) => <p className="muted" key={note}>{note}</p>)}
-        </div>
-        <div className="card">
-          <header><h2>If the nerf bat swings</h2></header>
-          <div className="scroll">
-            <table>
-              <thead><tr><th /><th className="duel">Duelist</th><th className="monk">Monk</th></tr></thead>
-              <tbody>{NERFS.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
-            </table>
-          </div>
-          <p className="muted">No build is future-proof. Re-check after any balance patch.</p>
-        </div>
-        <div className="card">
-          <header><h2>Budget, honestly</h2></header>
-          <p><b className="duel">Duelist:</b> {BUDGET.duel}</p>
-          <p><b className="monk">Monk:</b> {BUDGET.monk}</p>
-          <p className="muted">No prices listed: trade prices move daily.</p>
+          <header><h2>What this can’t tell you</h2></header>
+          <ul>{LIMITS.map((text) => <li key={text}>{text}</li>)}</ul>
         </div>
         <div className="card">
           <header><h2>Sources and assumptions</h2></header>

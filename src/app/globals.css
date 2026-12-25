@@ -159,15 +159,11 @@ th{font:600 14px var(--display);color:var(--muted)}
 .qa div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
 .qa b{display:block;font:700 20px var(--display)}
 .duel{color:var(--duel)} .monk{color:var(--monk)}
-.vs{display:grid;grid-template-columns:1fr minmax(120px,170px) 1fr;gap:8px;align-items:center;font-size:13px;padding:3px 0}
-.vs .l,.vs .r{display:flex;align-items:center;gap:6px}
-.vs .l{flex-direction:row-reverse}
-.vs i{height:10px;border-radius:3px;display:block}
-.vs .l i{background:var(--duel)} .vs .r i{background:var(--monk)}
-.vs span{font:600 14px var(--display);width:18px;text-align:center;flex:none}
-.vs .name{text-align:center;color:var(--muted)}
+.versus td:first-child{width:40%}
+.versus .small a{color:inherit}
 .lad{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
-.lad i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.lad i{display:block;height:12px;border-radius:3px;background:currentColor}
+.lad span{color:var(--text)}
 
 /* Passive tree canvas and overlays */
 .treebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
@@ -228,7 +224,6 @@ button:disabled{opacity:.5;cursor:default}
   .lvl-btns button{padding:2px 7px}
   #lvl-where{white-space:normal;font-size:15px;line-height:1.1}
   .scen{grid-template-columns:1fr;gap:6px}
-  .vs{grid-template-columns:1fr 104px 1fr}
   .skillrow{grid-template-columns:1fr}
   .top{position:static}
   /* All seven tabs fit without sideways scrolling. */
