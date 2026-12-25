@@ -29,6 +29,13 @@ test('the Now tab only lists gems you can use', () => {
   assert.deepEqual(loadoutNow(duel, 1, {}).map((x) => x.s), ['Bloodied Blade', 'Charged Slash']);
 });
 
+test('the Monk keeps casting Despair while mapping', () => {
+  assert.ok(monk.loadout.map.some((x) => x.s === 'Despair'));
+  assert.equal(monk.rot.map.Bosses[0][0], 'Despair');
+  // The campaign already sockets it inside Blasphemy, so it isn't announced as a new gem.
+  assert.deepEqual(nextUnlock(monk, 40), { level: 65, skills: ['Ghost Dance'] });
+});
+
 test('refunds remove points from the passive path', () => {
   assert.equal(cursorForLevel(path, 1), -1);
   const refund = path.act.findIndex((a) => a.t === 'r');

@@ -49,6 +49,7 @@ export const monk: Build = {
       {s:'Toxic Growth',set:'I',sup:['Concentrated Area','Escalating Poison','Deadly Poison II','Long Fuse II',"Arakaali's Lust"]},
       {s:'Vine Arrow',set:'I',sup:['Prolonged Duration II','Deliberation','Swift Affliction II','Magnified Area II','Stoicism II']},
       {s:'Plague Bearer',set:'I',sup:['Chaos Mastery','Astral Projection','Deadly Poison II','Exploit Weakness','Magnified Area II']},
+      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],isNew:'Replaces Blasphemy',tip:'Cast it yourself on bosses.'},
       {s:'Herald of Plague',sup:['Chaos Mastery']},
       {s:'Wind Dancer',sup:['Maim','Blinding Potency','Life Leech III']},
       {s:'Ghost Dance',sup:['Cooldown Recovery II'],isNew:'New'},
@@ -62,7 +63,7 @@ export const monk: Build = {
       {s:'Toxic Growth',set:'I',sup:['Concentrated Area','Escalating Poison','Deadly Poison II','Long Fuse II',"Arakaali's Lust"]},
       {s:'Vine Arrow',set:'I',sup:['Prolonged Duration II','Deliberation','Swift Affliction II','Magnified Area II','Stoicism II']},
       {s:'Plague Bearer',set:'I',sup:['Astral Projection',"Tacati's Ire","Vorana's Siege",'Deadly Poison II','Exploit Weakness']},
-      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],isNew:'Cast by hand'},
+      {s:'Despair',set:'II',sup:['Cursed Ground','Heightened Curse','Magnified Area II'],tip:'Cast it yourself on bosses.'},
       {s:'Herald of Plague',sup:['Chaos Mastery']},
       {s:'Wind Dancer',sup:['Maim','Blinding Potency','Life Leech III']},
       {s:'Ghost Dance',sup:['Cooldown Recovery II','Her Declaration']},
@@ -92,7 +93,7 @@ export const monk: Build = {
     map:{
       'Packs':[['Poisonburst','spam'],['Plague Bearer','at 100%']],
       'Rares':[['Vine Arrow'],['Toxic Growth'],['Poisonburst']],
-      'Bosses':[['Archon','when full'],['Vine Arrow ×2'],['Toxic Growth'],['Poisonburst'],['Toxic Growth'],['Plague Bearer']],
+      'Bosses':[['Despair'],['Archon','when full'],['Vine Arrow ×2'],['Toxic Growth'],['Poisonburst'],['Toxic Growth'],['Plague Bearer']],
       'Danger':[['Shroud'],['Dodge roll']]
     },
     max:{
