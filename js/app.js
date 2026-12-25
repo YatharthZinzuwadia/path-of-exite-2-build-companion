@@ -497,7 +497,11 @@ document.addEventListener('change', e => {
     save();
     const y = window.scrollY; renderAll(); window.scrollTo(0, y);
     const again = document.getElementById('c-' + t.dataset.check); if (again) again.focus({preventScroll:true});
-  } else if (t.id === 'lvl-input') setLevel(+t.value);
+  } else if (t.id === 'lvl-input') {
+    // Empty or non-numeric text keeps the level; the box always ends up showing the level in use.
+    if (t.value.trim() !== '') setLevel(+t.value);
+    t.value = L();
+  }
 });
 // Calculator fields and both sliders.
 document.addEventListener('input', e => {
