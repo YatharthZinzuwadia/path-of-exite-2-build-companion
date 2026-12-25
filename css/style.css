@@ -93,6 +93,7 @@ canvas.mini{width:100%;height:220px;display:block;background:#090b0f;border-radi
 .skillrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
 .skillrow:first-of-type{border-top:0}
 .skillrow .chip{font-size:12px;padding:2px 8px}
+.skillrow.locked{opacity:.5}
 
 /* Stage switcher */
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px}
@@ -132,6 +133,7 @@ th{font:600 14px var(--display);color:var(--muted)}
 .seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .key{border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--raise);padding:5px 11px;font:600 16px var(--display);text-align:center}
 .key small{display:block;font:400 11px var(--body);color:var(--muted)}
+.key.locked{opacity:.45;border-style:dashed}
 .arrow{color:var(--accent)}
 
 /* Verdict tab */

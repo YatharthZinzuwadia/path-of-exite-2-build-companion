@@ -52,6 +52,16 @@ const path = () => PATHS[S.build];
 const unlockOf = (name, stage) => Math.max(B().skills[name].lv, stage.from);
 // Skills of the current stage that are already unlocked.
 const loadoutNow = () => { const st = stageAt(L()); return B().loadout[st.id].filter(x => B().skills[x.s].lv <= Math.max(L(), 1)); };
+// Level by which each ascendancy should be done (entry i+1 belongs to ascendancy i).
+const ASC_DUE = [1, 22, 40, 60, 75];
+// What a skill still needs before you can use it ('' once you have it). Skills with lv 0
+// come from the ascendancy row that names them, ticked off or due by level.
+function lockOf(name){
+  const k = B().skills[name];
+  if (k.lv) return k.lv > L() ? 'lv ' + k.lv : '';
+  const i = B().asc.findIndex(a => a[2].endsWith(name) || a[3].includes('Grants ' + name));
+  return i < 0 || checked(`asc-${S.build}-${i}`) || L() >= ASC_DUE[i+1] ? '' : B().asc[i][0] + ' Ascendancy';
+}
 // Checklist state, and the HTML for one checklist row (data-check is the saved id).
 const checked = k => !!S.checks[k];
 const ck = (key, html) => `<li><label><input type="checkbox" id="c-${esc(key)}" data-check="${esc(key)}" ${checked(key)?'checked':''}><span>${html}</span></label></li>`;
@@ -235,9 +245,8 @@ function renderNow(){
       <ul class="todo" style="margin-top:10px">${ck(key, 'Done. Refunded at The Hooded One / Doryani')}</ul></div>`);
   });
 
-  // Level by which each ascendancy should be done (entry i+1 belongs to ascendancy i).
-  const due = [1, 22, 40, 60, 75];
-  const ascDue = b.asc.map((x,i)=>({x,i})).filter(({i}) => l >= due[i+1] && !checked(`asc-${S.build}-${i}`));
+  // Ascendancies that are due and not ticked yet.
+  const ascDue = b.asc.map((x,i)=>({x,i})).filter(({i}) => l >= ASC_DUE[i+1] && !checked(`asc-${S.build}-${i}`));
   if (ascDue.length) cards.push(`<div class="card hot wide"><header><h3>Ascendancy waiting</h3></header><ul class="todo">${ascDue.map(({x,i}) => ck(`asc-${S.build}-${i}`, `${x[0]}: <b>${esc(x[2])}</b><small>${esc(x[1])}</small>`)).join('')}</ul></div>`);
 
   // Passive tree card: last three and next six points.
@@ -251,7 +260,7 @@ function renderNow(){
     <canvas class="mini" id="mini" data-act="tab" data-v="tree" aria-label="Next points on the tree"></canvas></div>`);
 
   // Skill card, plus the next level that unlocks something not used in an earlier stage.
-  const lo = loadoutNow().filter(x => b.skills[x.s].role !== 'Ascendancy' || l >= 22);
+  const lo = loadoutNow().filter(x => b.skills[x.s].role !== 'Ascendancy' || !lockOf(x.s));
   let upcoming = [];
   for (const s of b.stages) for (const x of b.loadout[s.id]) {
     const u = unlockOf(x.s, s);
@@ -261,7 +270,7 @@ function renderNow(){
   const seen = new Set(); upcoming = upcoming.filter(([,n]) => !seen.has(n) && seen.add(n));
   const nextLv = upcoming.length ? upcoming[0][0] : null;
   cards.push(`<div class="card"><header><h3>Socket these · ${esc(st.name)}</h3><button class="link" data-act="tab" data-v="skills">All details</button></header>
-    ${lo.map(x => { const k = b.skills[x.s]; return `<div class="skillrow"><div><b>${esc(x.s)}</b> ${x.set?`<span class="badge ${x.set}">Set ${x.set}</span>`:''} ${unlockOf(x.s,st)===l?'<span class="badge new">NEW</span>':''}<div class="muted" style="font-size:12px">${k.t ? 'Uncut '+k.t : esc(k.role)}</div></div><div class="chips">${x.sup.map(n=>`<span class="chip">${esc(n)}</span>`).join('') || '<span class="muted">no supports</span>'}</div></div>`; }).join('')}
+    ${lo.map(x => { const k = b.skills[x.s], lock = lockOf(x.s); return `<div class="skillrow${lock?' locked':''}"><div><b>${esc(x.s)}</b> ${x.set?`<span class="badge ${x.set}">Set ${x.set}</span>`:''} ${lock ? `<span class="badge lock">${esc(lock)}</span>` : unlockOf(x.s,st)===l?'<span class="badge new">NEW</span>':''}<div class="muted" style="font-size:12px">${k.t ? 'Uncut '+k.t : esc(k.role)}</div></div><div class="chips">${x.sup.map(n=>`<span class="chip">${esc(n)}</span>`).join('') || '<span class="muted">no supports</span>'}</div></div>`; }).join('')}
     ${nextLv ? `<p class="muted" style="margin:10px 0 0">Next unlock at level ${nextLv}: ${upcoming.filter(u=>u[0]===nextLv).map(u=>esc(u[1])).join(', ')}</p>` : ''}</div>`);
 
   // Short rotation for packs and bosses.
@@ -292,18 +301,22 @@ function drawMini(){
   if (c >= 0) nodes.push(focusNode(c)); else nodes.push(path().start);
   drawTree(cv, c, fitNodes(cv, nodes, 2200), {set:0, ahead:6});
 }
-// A rotation as a row of key caps.
-const seq = steps => `<div class="seq">${steps.map(s => `<span class="key">${esc(s[0])}${s[1]?`<small>${esc(s[1])}</small>`:''}</span>`).join('<span class="arrow">→</span>')}</div>`;
+// Short names the rotations use for some skills.
+const SHORT = {'Poisonburst Arrow':'Poisonburst', 'Archon of Chayula':'Archon', 'Infernal Cry':'Cry'};
+// Lock note for a rotation key: the first skill it names that you don't have yet.
+const keyLock = label => Object.keys(B().skills).filter(n => label.includes(SHORT[n] || n)).map(lockOf).find(Boolean) || '';
+// A rotation as a row of key caps. A key you can't use yet is dimmed and says why.
+const seq = steps => `<div class="seq">${steps.map(s => { const lock = keyLock(s[0]), hint = lock || s[1]; return `<span class="key${lock?' locked':''}">${esc(s[0])}${hint?`<small>${esc(hint)}</small>`:''}</span>`; }).join('<span class="arrow">→</span>')}</div>`;
 // Stage switcher shared by the Skills, Gear and Fight tabs.
 const stageSeg = (which) => { const cur = view[which] || stageAt(L()).id; return `<span class="seg">${B().stages.map(s => `<button data-act="stage" data-w="${which}" data-v="${s.id}" aria-pressed="${s.id===cur}">${esc(s.name)} · ${s.from}${s.to<100?'–'+s.to:'+'}</button>`).join('')}</span>`; };
 
 // "Skills" tab: gems, supports, spirit order and ascendancy table.
 function renderSkills(){
-  const b = B(), id = view.skill || stageAt(L()).id, st = b.stages.find(s=>s.id===id);
+  const b = B(), id = view.skill || stageAt(L()).id;
   const cards = b.loadout[id].map(x => {
-    const k = b.skills[x.s], u = unlockOf(x.s, st), locked = k.lv > L();
-    return `<article class="card skill ${locked?'locked':''}"><header style="margin:0"><h3>${esc(x.s)}</h3><span>${x.set?`<span class="badge ${x.set}">Set ${x.set}</span> `:''}${x.isNew?`<span class="badge new">${esc(x.isNew)}</span>`:''}</span></header>
-      <div class="chips"><span class="chip">${esc(k.role)}</span>${k.t ? `<span class="chip">Uncut gem ${k.t}</span><span class="chip">Level ${u}+</span>` : ''}${k.attr?`<span class="chip">${esc(k.attr)}</span>`:''}</div>
+    const k = b.skills[x.s], lock = lockOf(x.s);
+    return `<article class="card skill ${lock?'locked':''}"><header style="margin:0"><h3>${esc(x.s)}</h3><span>${x.set?`<span class="badge ${x.set}">Set ${x.set}</span> `:''}${x.isNew?`<span class="badge new">${esc(x.isNew)}</span>`:''}</span></header>
+      <div class="chips"><span class="chip">${esc(k.role)}</span>${k.t ? `<span class="chip">Uncut gem ${k.t}</span><span class="chip">Level ${k.lv}+</span>` : lock ? `<span class="chip">${esc(lock)}</span>` : ''}${k.attr?`<span class="chip">${esc(k.attr)}</span>`:''}</div>
       <p class="what">${esc(k.what)}${x.tip?' <b>'+esc(x.tip)+'</b>':''}</p>${x.sup.length?supList(x):''}</article>`;
   }).join('');
   $('#p-skills').innerHTML = `<div class="bar">${stageSeg('skill')}</div>
