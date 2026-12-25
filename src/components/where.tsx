@@ -5,7 +5,6 @@ import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
 import { CUTS, FREE_GEMS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
-import { fillAdvice } from '@/lib/guide';
 import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
 import { gemName, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
@@ -32,11 +31,11 @@ export function WhereFor({ name }: { name: string }) {
 
 /** Orders for one situation each, for example "Spare uncut gem: use it on Eviscerate". */
 export function AdviceList({ rows }: { rows: Advice[] }) {
-  const { build, level, checks } = useBuild();
-  const fill = (text: string) => <Named currency>{fillAdvice(text, build, level, checks)}</Named>;
+  const { build } = useBuild();
+  const fill = (text: string) => <Named currency>{text}</Named>;
   return (
     <dl className="advice">
-      {rows.map(({ what, act, text, source }) => (
+      {rows.filter((row) => !row.build || row.build === build.id).map(({ what, act, text, source }) => (
         <div key={what}>
           <dt><Named currency>{what}</Named></dt>
           <dd>

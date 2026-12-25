@@ -7,8 +7,10 @@ const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/'
 const ACT1_DATA: Source = ['https://poe2db.tw/us/Act_1', 'Act 1 game data'];
 const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
 const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
-const UTZAAL: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
+const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
+const QUEST_DATA: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
+export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-league-mechanic-rewards-cheat-sheet', 'League supplies, 19 Dec'];
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
 export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-tiers-and-uncut-gems', 'Gem drop levels, 25 Dec'];
@@ -20,8 +22,8 @@ export const SUPPORT_AREAS = [1, 16, 33, 45, 55];
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
 export const ITEMS: Record<string, Where> = {
   Splinterheart: { text: 'No boss drops it for certain. Use every Orb of Chance on a white Recurve Bow: it becomes Splinterheart or is destroyed. Until then, wear your bow with the highest physical damage.', source: ['https://exiledb.com/tools/chance', 'Orb of Chance results, 1.0.0'] },
-  Greentusk: { text: 'Buy both on the official trade site (pathofexile.com/trade2) before level 41. They cost about 20 Exalted Orbs each on 16 Dec.', source: ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'] },
-  "Lesser Jeweller's Orb": { area: 'Sandswept Marsh', text: 'Kill Garkam and Ranbu at the Orok Campfire, then open the basket. This is the first free one.', source: ACT3 },
+  Greentusk: { text: 'Buy both on the official trade site (pathofexile.com/trade2) before level 41. They cost about 20 Exalted Orbs each on 16 Dec. Until you have them, use a one-hand sword and buckler, and parry by hand.', source: ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'] },
+  "Lesser Jeweller's Orb": { text: 'The first is in the league supplies of the Buried Shrines (Act 2). The second is in the basket at the Orok Campfire in the Sandswept Marsh (Act 3).', source: SUPPLIES },
 };
 
 /** Campaign checklist items, by their saved id. area is a name in areas.json. */
@@ -44,6 +46,13 @@ export const TASKS: Record<string, Where> = {
   a3d: { area: 'The Azak Bog', text: 'Touch every effigy of the Flameskin Ritual first: it helps against her fire. Kill her, then right-click the Gemrot Skull.', source: ACT3 },
   a3e: { area: 'Aggorat', text: 'Kill Vaal enemies until a Sacrificial Heart drops. Put it on the sacrifice altar and stab it.', source: ACT3 },
   a3f: { area: 'The Temple of Chaos', text: 'Kill Xyclucian in the Chimeral Wetlands and take the Chimeral Inscribed Ultimatum. Use it in the Temple of Chaos, next to the Wetlands.', source: ACT3 },
+  a4a: { area: "Journey's End", text: 'Kill Captain Hartlin and bring the Verisium to Dannig for spikes. Free Freya at the Karui totems, kill Omniphobia, then talk to Tujen in town.', source: ACT4 },
+  a4b: { area: 'Halls of the Dead', text: 'Kill Yama the White. Take the Silver Coin into the Trial of the Ancestors and give it to Navali.', source: ACT4 },
+  a4c: { area: 'Eye of Hinekora', text: 'First kill Diamora in the Singing Caverns and free Matiki from the cage. Then pass the three tests here and enter the Silent Hall, behind a checkpoint near the end.', source: ACT4 },
+  a4d: { area: 'Halls of the Dead', text: 'The tests of Tawhoa, Tasalio and Ngamahu. Take the resistance from each one.', source: ACT4 },
+  a4e: { area: 'Isle of Kin', text: 'Kill the Blind Beast, then drink the Sulphite Potion.', source: ACT4 },
+  a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town. Pick Kaom’s Lesson.', source: ACT4 },
+  a4g: { area: 'Abandoned Prison', text: 'Find the Chapel Key, open the Chapel and use the Goddess of Justice.', source: ACT4 },
 };
 
 /** Uncut gems every character gets for free. Ids are saved when ticked: never change them. */
@@ -81,7 +90,16 @@ export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
     { id: 'g3a', area: 'Sandswept Marsh', kind: 'skill', level: 9, text: 'Kill Rootdredge.', source: TIPS },
     { id: 'g3b', area: 'The Azak Bog', kind: 'spirit', level: 10, text: 'Kill Ignagduk, then right-click the Gemrot Skull.', source: TIPS },
     // The game data says level 11, one guide says 10, so no level is shown.
-    { id: 'g3c', area: 'The Molten Vault', kind: 'skill', text: 'Kill Mektul. Bring the Hammer of Kamasa to Oswald. You also get an Artificer’s Orb.', source: UTZAAL },
+    { id: 'g3c', area: 'The Molten Vault', kind: 'skill', text: 'Kill Mektul. Bring the Hammer of Kamasa to Oswald. You also get an Artificer’s Orb.', source: QUEST_DATA },
+  ],
+  act4: [
+    { id: 'g4a', area: 'Isle of Kin', kind: 'support', level: 4, text: 'Kill the rare Subdued Behemoth in the Beast Pen.', source: TIPS },
+    { id: 'g4b', area: 'Isle of Kin', kind: 'skill', level: 12, text: 'Kill the Blind Beast.', source: QUEST_DATA },
+    { id: 'g4c', area: 'Whakapanu Island', kind: 'support', level: 4, text: 'Kill the rare crab in the Crabshell Cavern.', source: TIPS },
+    { id: 'g4d', area: 'Whakapanu Island', kind: 'skill', level: 12, text: 'Finish the quest of this island.', source: QUEST_DATA },
+    { id: 'g4e', area: 'Shrike Island', kind: 'skill', level: 12, text: 'Kill the Scourge of the Skies.', source: QUEST_DATA },
+    { id: 'g4f', area: 'Solitary Confinement', kind: 'skill', level: 12, text: 'Kill The Prisoner. The way in is the Abandoned Prison.', source: QUEST_DATA },
+    { id: 'g4g', area: "Journey's End", kind: 'skill', level: 13, text: 'Kill Omniphobia, then talk to Tujen.', source: TIPS },
   ],
 };
 
@@ -142,6 +160,23 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'Aggorat', how: 'From Utzaal.' },
     { area: 'The Black Chambers', how: 'From Aggorat.' },
   ] },
+  act4: { source: ACT4, stops: [
+    { area: 'Isle of Kin', wp: true, how: 'Take the Boat Charter from Rog. Makoru sails you to every island.' },
+    { area: 'Volcanic Warrens', wp: true, how: 'After the Isle of Kin.' },
+    { area: 'Kedge Bay', wp: true, how: 'By boat.' },
+    { area: "Journey's End", wp: true, how: 'After Kedge Bay.' },
+    { area: 'Abandoned Prison', wp: true, how: 'By boat.' },
+    { area: 'Solitary Confinement', wp: true, how: 'After the Abandoned Prison.' },
+    { area: 'Whakapanu Island', wp: true, how: 'By boat.' },
+    { area: 'Singing Caverns', wp: true, how: 'After Whakapanu Island. Kill Diamora, free Matiki, then talk to Matiki on the ship: that opens the Eye of Hinekora.' },
+    { area: 'Shrike Island', wp: true, how: 'By boat.' },
+    { area: 'Eye of Hinekora', wp: true, how: 'By boat, once Matiki is on the ship.' },
+    { area: 'Halls of the Dead', wp: true, how: 'After the Eye of Hinekora.' },
+    { area: 'Arastas', wp: true, how: 'By boat.' },
+    { area: 'The Excavation', wp: true, how: 'After Arastas.' },
+    { area: 'Ngakanu', wp: true, how: 'By boat.' },
+    { area: 'Heart of the Tribe', wp: true, how: 'After Ngakanu.' },
+  ] },
 };
 
 /** Who does what in each town. */
@@ -170,6 +205,15 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Sebastian Carroway (hidden)', text: 'Weapons. In the Troubled Camp in the Infested Barrens. New stock at every level.', source: ACT3 },
     { what: 'Cauldron Keeper (hidden)', text: 'Jewellery and caster gear. In the Apex of Filth.', source: ACT3 },
   ],
+  act4: [
+    { what: 'Dannig', text: 'Weapons and armour. Swaps Blank Greater Runes for real ones.', source: ACT4 },
+    { what: 'Rog', text: 'Charms and general goods. Disenchants items into orb shards.', source: ACT4 },
+    { what: 'Tujen', text: 'Gambling for unidentified gear.', source: ACT4 },
+    { what: 'Ange', text: 'Currency Exchange. Finish her quest Hostile Takeover to open player trading and your hideout.', source: ['https://games.gg/path-of-exile-2/guides/path-of-exile-2-how-to-unlock-currency-exchange-and-trade/', 'Trade guide, 12 Dec'] },
+    { what: 'Kaimana', text: 'Jewellery, on the dock.', source: ACT4 },
+    { what: 'Servitor Marius', text: 'Caster gear, in Arastas. Buy back what you sold by mistake.', source: ACT4 },
+    { what: 'Ruhaki', text: 'Weapons and armour, in Ngakanu.', source: ACT4 },
+  ],
 };
 
 /** What each build cuts its uncut gems into, by build id. Follows the build's own gem list. */
@@ -187,7 +231,7 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'First two level 2 support gems: Volt, then Raging Cry.',
       'Next support gem: a second Rapid Attacks I, for Skewer.',
       'Spirit gem from The Lost City: War Banner. Switch it on at level 41.',
-      'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
+      'Leave every third socket empty until your first Lesser Jeweller’s Orb, from the Buried Shrines.',
     ],
     act3: [
       'Gem from Oswald (The Molten Vault): Eviscerate. Cut it at level 41. Does it read level 10? Use your first level 11 drop instead, from the Temple of Kopec onwards.',
@@ -196,6 +240,11 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Support gems, in this order: Heightened Charges, Momentum, Charge Profusion I, Vampirism, Close Combat I. Close Combat I needs level 3.',
       'First level 4 support gems, from The Black Chambers onwards: two Rapid Attacks II, then Rage II, then Echoing Cry.',
     ],
+    act4: [
+      'No Eviscerate yet? Cut it from your first level 12 gem.',
+      'Level 13 gem from Tujen: keep it uncut for Sandblast. Cut it at level 52.',
+      'Level 4 support gems, in this order: two Rapid Attacks II (Engage and Skewer), Rage II, Echoing Cry.',
+    ],
   },
   monk: {
     act1: [
@@ -203,24 +252,27 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'First Uncut Skill Gem of level 3 or higher: Vine Arrow.',
       'Level 5 gem from Leitis: Toxic Growth. Cut it at level 14.',
       'Spirit gem from the King in the Mists: Plague Bearer.',
-      'Uncut Support Gems, in this order: Escalating Poison, Prolonged Duration I, Swift Affliction I, Concentrated Area, a second Escalating Poison, Magnified Area I.',
+      'Uncut Support Gems, in this order: Escalating Poison, Prolonged Duration I, Swift Affliction I, Concentrated Area, a second Escalating Poison, Magnified Area I, then Rapid Attacks I and Conceal for Shroud.',
       'Bursting Plague needs a level 2 support gem. It waits for Act 2.',
     ],
     act2: [
       'Level 7 gem from Zarka (The Halani Gates): Gas Arrow. Cut it at level 22.',
       'No Vine Arrow yet? Cut it from the level 5 gem from Zarka (Vastiri Outskirts).',
       'Level 2 support gems, in this order: Bursting Plague, Deadly Poison I, Persistent Ground I, Encroaching Ground.',
-      'Level 1 support gems left over: Rapid Attacks I and Conceal, for Shroud.',
       'Spirit gem from The Lost City: Wind Dancer. Switch it on once you have 90 Spirit.',
       'First Uncut Spirit Gem of level 8 or higher, from Deshar onwards: Herald of Plague. Cut it at level 26.',
       'Leave the sockets of Into the Breach empty. Its supports need level 3 gems, from Act 3.',
-      'Leave every third socket empty until your first Lesser Jeweller’s Orb, in Act 3.',
+      'Leave every third socket empty until your first Lesser Jeweller’s Orb, from the Buried Shrines.',
     ],
     act3: [
       'Level 9 gem from Rootdredge: Despair. Cut it at level 31.',
       'Spirit gem from Ignagduk: Herald of Plague. Already have it? Cut Blasphemy.',
       'Level 3 support gems, in this order: Harmonic Remnants II, Deliberation, Remnant Potency.',
       'First level 4 support gems, from The Black Chambers onwards: Deadly Poison II, Abundant Remnants II, Long Fuse I.',
+    ],
+    act4: [
+      'Level 4 support gems, in this order: Deadly Poison II, Abundant Remnants II, Long Fuse I.',
+      'Chaos Mastery needs a level 5 support gem. It waits for areas of level 55.',
     ],
   },
 };

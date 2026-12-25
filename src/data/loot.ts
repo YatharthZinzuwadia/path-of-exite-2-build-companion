@@ -1,30 +1,86 @@
 // What to do with everything you pick up: spares, missing items, orbs, and what to sell, salvage or keep.
 // One order per situation, never a choice. Every row needs a source for game version 1.0 or later.
 import type { ActId, Advice, Source } from '../lib/types.ts';
-import { NPCS } from './where.ts';
+import { NPCS, SUPPLIES as SUPPLY_LIST } from './where.ts';
 
 const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
 const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
+const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
+const LEVELING: Source = ['https://maxroll.gg/poe2/getting-started/comprehensive-league-start-leveling-guide', 'Leveling guide, 11 Dec'];
+const CAMPAIGN: Source = ['https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide', 'Campaign guide, 12 Dec'];
+const SKILLS: Source = ['https://maxroll.gg/poe2/resources/skills-in-path-of-exile-2', 'Skill guide, 14 Dec'];
+const SALVAGE: Source = ['https://games.gg/path-of-exile-2/guides/path-of-exile-2-salvage-bench-how-to-salvage-and-disenchant-items/', 'Salvage guide, 23 Dec'];
+const FORGE: Source = ['https://allthings.how/path-of-exile-2-reforging-bench/', 'Reforging guide, 21 Dec'];
+const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
 /** The same three steps in every act; only the trader changes. */
 const missingGem = (trader: string): Advice => ({
   what: 'A gem', source: NPCS, text: [
     'Collect the free gems of this act first.',
-    'Take a cut gem you don’t use to The Hooded One in town. He turns it back into an uncut gem for gold. It must be the same type, and the same level or higher.',
+    'Take a cut gem you don’t use to The Hooded One in town. He turns it back into an uncut gem for gold. It must be the same type, and the same level or higher. Never give him a gem with added sockets: they are lost.',
     `Buy the uncut gem from ${trader}, at the Currency Exchange.`,
   ],
 });
 
-/** {main} becomes the build's main skill, {gems} its gems in the order to raise them. */
-export const SPARE: Partial<Record<ActId, Advice[]>> = {};
+/** What to do with leftovers. */
+export const SPARE: Partial<Record<ActId, Advice[]>> = {
+  act1: [
+    { build: 'duel', what: 'Uncut Skill Gem', text: 'Raise Bloodied Blade, then Charged Slash. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow, then Toxic Growth, then Vine Arrow. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
+    { build: 'duel', what: 'Uncut Spirit Gem', text: 'Raise Herald of Ash. Don’t cut a second spirit skill: Act 1 gives Spirit for one.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Plague Bearer. Don’t cut a second spirit skill: Act 1 gives Spirit for one.', source: SKILLS },
+    { what: 'Uncut Support Gem', text: 'Keep it. You use level 1 supports again later.', source: SKILLS },
+    { what: 'Orbs', text: 'Use Transmute and Augment on the next item that fits. Keep every other orb.', source: LEVELING },
+    { what: 'Gold', text: ['Buy a better weapon: check Renly at levels 5, 10 and 15.', 'Buy Greater flasks from Una at level 10.', 'Buy boots with movement speed.'], source: LEVELING },
+  ],
+};
+
+/** What to do with the guaranteed league supplies of each area. */
+export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
+  act1: [
+    { what: 'Mud Burrow · Orb of Augmentation', text: 'Use it on boots with movement speed. None? Use it on your magic weapon.', source: SUPPLY_LIST },
+    { what: 'The Grelwood · Orb of Transmutation', text: 'Use it on a better white weapon. None? Use it on white boots.', source: SUPPLY_LIST },
+    { what: 'The Red Vale · Uncut Skill Gem (level 2)', text: 'Raise your main attack.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'The Grim Tangle · Uncut Skill Gem (level 3)', text: 'Cut Infernal Cry at level 6.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'The Grim Tangle · Uncut Skill Gem (level 3)', text: 'Cut Vine Arrow at level 6.', source: SUPPLY_LIST },
+    { what: 'Cemetery of the Eternals · Regal Orb', text: 'Use it on a magic weapon with two good modifiers. None? Keep it.', source: SUPPLY_LIST },
+    { what: 'Tomb of the Consort · Amulet', text: 'Wear it if it is better. If not, sell it to Renly.', source: SUPPLY_LIST },
+    { what: 'Mausoleum of the Praetor · Lesser Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
+    { what: 'Hunting Grounds · Exalted Orb', text: 'Keep it.', source: SUPPLY_LIST },
+    { what: 'Freythorn · Uncut Support Gem (level 1)', text: 'Cut the next support on your list.', source: SUPPLY_LIST },
+    { what: 'Ogham Farmlands · Uncut Skill Gem (level 4)', text: 'Raise your main attack at level 10.', source: SUPPLY_LIST },
+    { what: 'Ogham Village · Artificer’s Orb', text: 'Use it on your weapon.', source: SUPPLY_LIST },
+    { what: 'The Manor Ramparts · Uncut Skill Gem (level 5)', text: 'Raise your main attack at level 14.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Ogham Manor · Orb of Alchemy', text: 'Keep it for a white Rippled Longsword at level 16.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Ogham Manor · Orb of Alchemy', text: 'Keep it for a white Recurve Bow at level 16. Have Splinterheart already? Keep the orb.', source: SUPPLY_LIST },
+  ],
+};
+
+/** The best item bases for the levels of an act. */
+export const BASES: Partial<Record<ActId, Advice[]>> = {
+  act1: [
+    { build: 'duel', what: 'Weapon', text: ['Level 1: Corroded Longsword.', 'Level 5: Bastard Sword (9 Str, 8 Dex).', 'Level 9: Vampiric Longsword (14 Str, 11 Dex).'], source: POB },
+    { build: 'monk', what: 'Weapon', text: ['Level 1: Crude Bow.', 'Level 5: Shortbow (12 Dex).', 'Level 11: Warden Bow (23 Dex).'], source: POB },
+    { build: 'monk', what: 'Quiver', text: 'Broadhead Quiver. It adds physical damage.', source: POB },
+    { build: 'monk', what: 'Daggers (set II, for Shroud)', text: 'Simple Dagger with attack speed, from level 10 (15 Dex).', source: POB },
+    { what: 'Rings', text: ['Level 1: Iron Ring. It adds physical damage.', 'Level 8: Ruby Ring (fire).', 'Level 12: Sapphire Ring (cold), for Count Geonor.'], source: POB },
+    { what: 'Belt', text: 'Rawhide Belt. It has charm slots.', source: POB },
+    { build: 'duel', what: 'Armour', text: 'Rusted Greathelm, Fur Plate, Stocky Mitts, Rough Greaves. Look for life and resistances.', source: POB },
+    { build: 'monk', what: 'Armour', text: 'Any evasion or energy shield piece with life and resistances.', source: POB },
+  ],
+};
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
   act1: [
     missingGem('Finn'),
-    { what: 'A better weapon', text: ['Check Renly at levels 5, 10 and 15.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Finn.'], source: TIPS },
-    { what: 'Flasks', text: 'Loot the cauldron in the Witch Hut (The Grelwood) for a free life and mana flask.', source: TIPS },
-    { what: 'A ring', text: 'Take the free ring at the Ancient Ruins grave site in the Cemetery of the Eternals.', source: TIPS },
-    { what: 'A rune', text: 'Open the chest next to Renly’s tools in Ogham Village. Swap the Blank Rune with Renly in town.', source: TIPS },
+    { what: 'A better weapon', text: ['Level 5: loot every weapon pile in The Red Vale.', 'Check Renly at levels 5, 10 and 15.', 'Renly has none of your type? Gamble for it at Finn.'], source: LEVELING },
+    { what: 'Flasks', text: ['Level 4: loot the cauldron in the Witch Hut (The Grelwood).', 'Level 10: buy Greater flasks from Una.'], source: LEVELING },
+    { what: 'A ring', text: 'Take the Iron Ring at the Ancient Ruins grave site in the Cemetery of the Eternals.', source: TIPS },
+    { what: 'Boots with movement speed', text: ['Use Transmute on every pair of white boots.', 'Got magic boots without movement speed? Use Augment on them.', 'Check Renly. “Runner’s” is 10% movement speed.'], source: LEVELING },
+    { what: 'Cold resistance for Count Geonor', text: ['Kill Beira: +10%.', 'Pick the Sapphire Charm from Finn.', 'Level 12: buy a Sapphire Ring from Una.', 'Put a Glacial Rune in your armour.'], source: LEVELING },
+    { what: 'Transmute or Regal', text: 'Disenchant items at Una. Magic items give Transmute shards, rare items give Regal shards. 10 shards make 1 orb.', source: SALVAGE },
+    { what: 'An Artificer’s Orb', text: ['Collect the league supplies in Ogham Village.', 'Salvage gear with sockets at Renly’s bench: 10 sockets make 1 orb.'], source: SALVAGE },
+    { what: 'A rune', text: 'Open the chest next to Renly’s tools in Ogham Village. Swap the Blank Rune with Renly for a Lesser Iron Rune and put it in your weapon.', source: CAMPAIGN },
   ],
   act2: [
     missingGem('Risu'),
@@ -48,10 +104,48 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'An amulet', text: 'Search the Toxic Bloom flower field in the Chimeral Wetlands.', source: ACT3 },
     { what: 'A charm', text: 'Bring Ignagduk’s Ghastly Spear from The Azak Bog to Servi.', source: ACT3 },
   ],
+  act4: [
+    missingGem('Ange'),
+    { what: 'A better weapon', text: ['Check Dannig after every level-up.', 'Pull the lever at the Armoury in the Abandoned Prison and loot the room of gear.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Tujen.'], source: ACT4 },
+    { what: 'A Lesser Jeweller’s Orb', text: 'Open the Fossilised Formation chest at the Abandoned Delving Site on the Isle of Kin.', source: ACT4 },
+    { what: 'Exalted and Regal Orbs', text: 'Ring the Morning Bell (town square) and the Evening Bell (cliffside) in Arastas. You get 3 of each.', source: ACT4 },
+    { what: 'Rings', text: 'Kill the two rare golems in the Volcanic Nest in the Volcanic Warrens. You get two.', source: ACT4 },
+    { what: 'An amulet', text: 'Take the Humming Pearl from the Beckoning Clam in the Singing Caverns to Rog. It is rare.', source: ACT4 },
+    { what: 'A greater rune', text: 'Kill the Blind Beast on the Isle of Kin. Swap the Blank Greater Rune with Dannig.', source: ACT4 },
+  ],
 };
 
-/** How to use each orb. */
-export const ORBS: Advice[] = [];
+/** How to use each orb in an act. An act without its own rows uses nothing yet. */
+export const ORBS: Partial<Record<ActId, Advice[]>> = {
+  act1: [
+    { what: 'Orb of Transmutation', act: 'Use', text: 'White weapon first, then white boots, gloves, rings and amulet.', source: LEVELING },
+    { what: 'Orb of Augmentation', act: 'Use', text: 'On a magic item with one good modifier: boots with movement speed first, then weapon, ring and amulet.', source: LEVELING },
+    { what: 'Regal Orb', act: 'Use', text: 'On a magic item with two good modifiers: weapon first, then boots with movement speed, then a ring.', source: LEVELING },
+    { what: 'Orb of Alchemy', act: 'Use', text: 'On a white weapon of the best base you can wear, when your own weapon is not rare.', source: LEVELING },
+    { what: 'Artificer’s Orb', act: 'Use', text: 'On your weapon until it has 2 sockets, then on body armour.', source: LEVELING },
+    { what: 'Exalt, Chaos, Divine, Annulment, Vaal, Fracturing, Chance', act: 'Keep', text: 'Don’t use them in Act 1.', source: LEVELING },
+    { build: 'duel', what: 'Gemcutter’s Prism', act: 'Keep', text: 'It is for Eviscerate at level 41.', source: LEVELING },
+    { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow.', source: LEVELING },
+    { what: 'Blacksmith’s Whetstone', act: 'Keep', text: 'Use it from level 30.', source: LEVELING },
+    { what: 'Armourer’s Scrap, Glassblower’s Bauble', act: 'Keep', text: 'Don’t use them in Act 1.', source: LEVELING },
+    { what: 'Iron Rune', act: 'Use', text: 'In your weapon.', source: LEVELING },
+    { what: 'Desert, Glacial and Storm Rune', act: 'Use', text: 'In armour, for fire, cold and lightning resistance.', source: LEVELING },
+    { what: 'Lesser Essence of Abrasion', act: 'Use', text: 'On a magic weapon, instead of a Regal.', source: POB },
+    { what: 'Lesser Essence of the Body', act: 'Use', text: 'On the magic belt, ring or amulet you wear. It adds life.', source: POB },
+    { what: 'Lesser Essence of Insulation, Thawing, Grounding', act: 'Use', text: 'On a magic ring or armour, for your lowest resistance: fire, cold, lightning.', source: POB },
+    { what: 'Lesser Essence of the Infinite', act: 'Use', text: 'On a magic ring or amulet, when you lack attributes for an item.', source: LEVELING },
+    { what: 'Sanguar Resin, Thread and Oil', act: 'Use', text: ['The same day. Resin: weapon or quiver. Thread: armour or belt. Oil: ring or amulet.', 'Take the item off. Right-click the metal, then left-click the item.', 'Pick physical damage on a weapon, life on everything else.', 'Reforge it at Varric’s bench.'], source: FORGE },
+  ],
+};
 
-/** What to do with each kind of loot. */
-export const SORT: Advice[] = [];
+/** What to do with an item you won't wear. The first row that fits counts. */
+export const SORT: Advice[] = [
+  { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+  { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
+  { what: 'Gear with a socket or quality', act: 'Salvage', text: 'At Renly’s Salvage Bench in Act 1. Each socket gives an Artificer’s Shard. No bench yet? Keep it in your stash until level 13.', source: SALVAGE },
+  { what: 'Any other unique', act: 'Disenchant', text: 'At the town’s disenchanter. It gives a Chance Shard.', source: SALVAGE },
+  { what: 'Magic and rare gear in Act 1', act: 'Sell', text: 'To Renly, for gold.', source: LEVELING },
+  { what: 'Runes and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
+  { what: 'Old flasks and double charms', act: 'Sell', text: 'For gold.', source: LEVELING },
+  { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
+];

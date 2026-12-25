@@ -2,11 +2,16 @@
 // "Loot" tab: spares and missing items for an act, then orbs, crafting and what to sell.
 import { useState } from 'react';
 import { ACTS } from '@/data/campaign';
-import { ORBS, SORT } from '@/data/loot';
+import { BASES, ORBS, SORT, SUPPLIES } from '@/data/loot';
 import { actIndex } from '@/lib/guide';
-import type { ActId } from '@/lib/types';
+import type { ActId, Advice } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { ActAdvice, AdviceList, Vendors } from '../where';
+
+/** One card of orders. Hidden while an act has none. */
+function Rows({ title, note, rows }: { title: string; note?: string; rows?: Advice[] }) {
+  return rows && <div className="card"><header><h2>{title}</h2></header>{note && <p className="muted">{note}</p>}<AdviceList rows={rows} /></div>;
+}
 
 export function LootTab() {
   const { level } = useBuild();
@@ -22,12 +27,13 @@ export function LootTab() {
       </div>
       <div className="stack">
         <ActAdvice act={act} />
+        <Rows title="Best gear for these levels" rows={BASES[act]} />
+        <Rows title="League supplies · one per area" rows={SUPPLIES[act]} />
+        <Rows title="How to use orbs" note="Right-click the orb, then left-click the item." rows={ORBS[act]} />
+        <Rows title="Items you won’t wear" note="Follow the first line that fits." rows={SORT} />
         <Vendors act={act} />
       </div>
-      <div className="grid">
-        {ORBS.length > 0 && <div className="card wide"><header><h2>Orbs: what each one is for</h2></header><AdviceList rows={ORBS} /></div>}
-        {SORT.length > 0 && <div className="card wide"><header><h2>Sell, salvage or keep</h2></header><AdviceList rows={SORT} /></div>}
-      </div>
+      <p className="muted">What an orb, gem or place does comes from the linked source. Which item goes first is worked out for this build.</p>
     </>
   );
 }
