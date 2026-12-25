@@ -25,7 +25,8 @@ const hideUntilRestored = `try{localStorage.getItem('${STORAGE_KEY}')&&document.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
-      <body>
+      {/* Browser extensions such as ColorZilla add attributes to body before React starts. That is harmless, so don't report it. */}
+      <body suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: hideUntilRestored }} />
         <nav className="site wrap" aria-label="Site">
           <Link className="site-name" href="/">{SITE_NAME}</Link>
