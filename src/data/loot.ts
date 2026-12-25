@@ -19,6 +19,8 @@ const RUNEFORGE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ru
 const DUEL_PLAN: Source = ['https://maxroll.gg/poe2/planner/jr1ndh02', 'Duelist planner, 21 Dec'];
 const MONK_PLAN: Source = ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'];
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
+const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
+const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
 /** The same three steps in every act; only the trader changes. */
@@ -65,6 +67,17 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Herald of Plague, then Plague Bearer.', source: SKILLS },
     { build: 'duel', what: 'Gold', text: ['Hold 3,892 for the refund at level 47.', 'Level 46: boots with 25% movement speed.', 'Level 50: Transcendent flasks.', 'A better weapon.'], source: LEVELING },
     { build: 'monk', what: 'Gold', text: ['Save up 15,500 for the refund at level 60.', 'Level 46: boots with 25% movement speed.', 'Level 50: Transcendent flasks.', 'A better weapon.'], source: LEVELING },
+  ],
+  act5: [
+    { build: 'duel', what: 'Uncut Skill Gem', text: 'Cut Sandblast from the first one of level 13 or higher. Then raise Eviscerate.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow, then Toxic Growth.', source: SKILLS },
+    { build: 'monk', what: 'Gold', text: 'Have 15,500 ready for the refund at level 60.', source: LEVELING },
+  ],
+  act6: [
+    { what: 'Uncut gems', text: 'Keep them for the new gems at level 65.', source: SKILLS },
+    { what: 'Gnawed bones', text: 'Use every one now. They stop working above item level 64.', source: BONES },
+    { what: 'Essence crystals in the Domain of the Beast', text: 'Use them on your gear before the last fight.', source: ACT6 },
+    { what: 'Strongboxes in the Nexus of Nightmare', text: 'Open them after the Beast is dead.', source: ACT6 },
   ],
 };
 
@@ -142,6 +155,20 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Heart of the Tribe · Uncut Spirit Gem (level 12)', text: 'Raise Herald of Ash.', source: SUPPLY_LIST },
     { build: 'monk', what: 'Heart of the Tribe · Uncut Spirit Gem (level 12)', text: 'Raise Herald of Plague.', source: SUPPLY_LIST },
   ],
+  act5: [
+    { what: 'Oriath Harbour · Uncut Support Gem (level 4)', text: 'Cut the next support on your list.', source: SUPPLY_LIST },
+    { what: 'Slums of Theopolis, Estate of the High Templar · Exalted Orb', text: 'Keep both.', source: SUPPLY_LIST },
+    { what: 'The Cisterns, The Undercroft · Greater Orb of Transmutation', text: 'Use them on a white weapon of the newest base you can wear.', source: SUPPLY_LIST },
+    { what: 'Plaza of Patrons, Fallen Estates, Noble Terraces · Greater Orb of Augmentation', text: 'Use them on a magic weapon with one good modifier.', source: SUPPLY_LIST },
+    { what: 'The Grand Arena · Artificer’s Orb', text: 'Use it on your weapon until it has 2 sockets, then on body armour.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Eternal Pantheon · Gemcutter’s Prism', text: 'Use it on Eviscerate.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Eternal Pantheon · Gemcutter’s Prism', text: 'Use it on Poisonburst Arrow. At 20% already? Use it on Toxic Growth.', source: SUPPLY_LIST },
+    { what: 'The Hallowed Tombs · Orb of Alchemy', text: 'Use it on a white weapon of the newest base you can wear.', source: SUPPLY_LIST },
+    { what: 'Gardens of Cecilia, The Procession Hall, Den of Pleasure · Greater Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
+    { what: 'Blighted Crypt · Orb of Chance', text: 'Keep it.', source: SUPPLY_LIST },
+    { what: 'Cradle of the Nine · Rare belt', text: 'Wear it if it is better. If not, disenchant it at Elwynian.', source: SUPPLY_LIST },
+    { what: 'Square of the Saviour · Chaos Orb', text: 'Keep it.', source: SUPPLY_LIST },
+  ],
 };
 
 /** The best item bases for the levels of an act. */
@@ -181,6 +208,15 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Quiver', text: 'Keep the Toxic Quiver.', source: MONK_PLAN },
     { build: 'monk', what: 'Daggers (set II, for Shroud)', text: 'Level 45: Mail Breaker.', source: MONK_PLAN },
     { build: 'monk', what: 'Armour', text: ['Body: Ascetic Garb with Spirit, from level 45 (41 Dex, 41 Int).', 'Helmet: Leatherbound Hood, from level 50.', 'Gloves: Buckled Wraps, from level 45.', 'Boots: Feathered Sandals, from level 33.'], source: MONK_PLAN },
+  ],
+  act5: [
+    { build: 'duel', what: 'Weapon', text: ['Level 51: Claymore (59 Str, 42 Dex).', 'Level 58: Regalia Longsword (68 Str, 48 Dex).'], source: POB },
+    { build: 'monk', what: 'Weapon', text: 'Rider Bow (91 Dex), until level 61.', source: POB },
+  ],
+  act6: [
+    { build: 'duel', what: 'Weapon', text: 'Keep the Regalia Longsword. It beats the Dread Longsword of level 61.', source: POB },
+    { build: 'monk', what: 'Weapon', text: 'Level 61: Heavy Bow (108 Dex).', source: POB },
+    { build: 'monk', what: 'Belt', text: 'Level 62: Fine Belt.', source: POB },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -234,6 +270,19 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { what: 'A level 4 support gem', text: ['Kill the Subdued Behemoth on the Isle of Kin.', 'Kill the rare crab on Whakapanu Island.', 'Buy the next one from Ange, at the Currency Exchange.'], source: TIPS },
     { what: 'Lightning resistance', text: 'Kill the Blind Beast on the Isle of Kin and drink the potion: +10%.', source: ACT4 },
   ],
+  act5: [
+    missingGem('Alva in the Ziggurat Encampment (Act 3)'),
+    { build: 'duel', what: 'A better weapon', text: ['Check Cedrus after every level-up.', 'Cedrus has nothing better? Buy a sword with Instant Buyout on the trade site.'], source: NPCS },
+    { build: 'monk', what: 'A better weapon', text: ['Buy a bow with Instant Buyout on the trade site.', 'Can’t pay? Gamble for a bow at Alva in the Ziggurat Encampment (Act 3).'], source: NPCS },
+    { what: 'Resistances for the bosses', text: ['Lumerius: 40% or more fire and lightning. Magnus: cold.', 'Wear the rings from your stash with that resistance.', 'Put a Greater Desert, Storm or Glacial Rune in your armour.', 'Wear the matching charm.'], source: ACT5 },
+    { what: 'More gear', text: ['Oriath Harbour: the locked chest on The Fair Marylene. The rare Admiral has the key.', 'The Cisterns: Rafe’s Confession.', 'Eternal Pantheon: the Ring of Statues puzzle.', 'The Hallowed Tombs: the coffin chest in the Cemetery Block. It is trapped.', 'Gardens of Cecilia: the Hedge Maze and the Unfinished Match.', 'Fallen Estates: the Wine Cellar.', 'Estate of the High Templar: the Gemling Apparatus, the wardrobe in Dominus’ Bedchamber and the Exhibit of Wealth.', 'Cradle of the Nine: Oriana’s Office.', 'Noble Terraces: ring the Tolling Bells.', 'Square of the Saviour: the supply chests before the last fight.'], source: ACT5 },
+  ],
+  act6: [
+    missingGem('Hilda'),
+    { what: 'A better weapon', text: ['Check Delwyn after every level-up.', 'Delwyn has none of your type? Gamble for it at Hilda.'], source: NPCS },
+    { what: 'Resistances for Oriana and the Beast', text: ['Get fire, cold and lightning to 75%.', 'Change rings first, then runes, then charms.'], source: ACT6 },
+    { what: 'Flasks', text: 'Level 60: buy Ultimate flasks from Zarka.', source: LEVELING },
+  ],
 };
 
 /** How to use each orb. An order stays valid in later acts until a row with the same name replaces it: see upTo in lib/where.ts. */
@@ -268,6 +317,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Lesser Essence of the Mind, Flames, Ice, Electricity, Battle, Seeking, Sorcery, Opulence', act: 'Sell', text: 'At the Currency Exchange. Your build does not use them.', source: CURRENCIES },
   ],
   act3: [
+    { what: 'Blacksmith’s Whetstone', act: 'Use', text: 'On your weapon.', source: LEVELING },
     { build: 'duel', what: 'Exalted Orb', act: 'Keep', text: 'They pay for your two Greentusks.', source: LEVELING },
     { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Keep', text: 'It is for Eviscerate at level 41.', source: SKILLS },
     { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'The first on Vine Arrow, once you cut Deliberation. Keep the second for Toxic Growth in Act 4.', source: SKILLS },
@@ -279,6 +329,7 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Corruption altar (Jiquani’s Sanctum)', act: 'Skip', text: 'It can ruin the item. Use it only on something you were going to sell.', source: ACT3 },
   ],
   act4: [
+    { build: 'duel', what: 'Exalted Orb', act: 'Keep', text: 'You have both Greentusks? Save the rest for endgame gear.', source: LEVELING },
     { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Eviscerate if it has 2 sockets, then on Engage, then on Infernal Cry.', source: SKILLS },
     { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Toxic Growth if it has 2 sockets, then on Gas Arrow.', source: SKILLS },
     { build: 'duel', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Eviscerate.', source: SKILLS },
@@ -286,6 +337,12 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Eviscerate, all you saved, up to 20% quality.', source: LEVELING },
     { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow up to 20% quality, then on Toxic Growth.', source: LEVELING },
     { what: 'Verisium Anvil (Runeforging)', act: 'Use', text: 'On your body armour and helmet, if their base level is 55 or lower. They keep every modifier and gain Runic Ward. Never use a Vaal Orb on them afterwards.', source: RUNEFORGE },
+  ],
+  act5: [
+    { what: 'Greater Orb of Transmutation', act: 'Use', text: 'On a white weapon of the newest base you can wear.', source: CURRENCIES },
+    { what: 'Greater Orb of Augmentation', act: 'Use', text: 'On a magic weapon with one good modifier.', source: CURRENCIES },
+    { what: 'Greater Iron Rune', act: 'Use', text: 'In your weapon.', source: LEVELING },
+    { what: 'Greater Desert, Glacial and Storm Rune', act: 'Use', text: 'In armour, for your lowest resistance: fire, cold, lightning.', source: LEVELING },
   ],
 };
 

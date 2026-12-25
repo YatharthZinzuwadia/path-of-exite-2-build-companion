@@ -8,6 +8,8 @@ const ACT1_DATA: Source = ['https://poe2db.tw/us/Act_1', 'Act 1 game data'];
 const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
 const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
 const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
+const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
+const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
 const QUEST_DATA: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
 export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-league-mechanic-rewards-cheat-sheet', 'League supplies, 19 Dec'];
@@ -57,6 +59,12 @@ export const TASKS: Record<string, Where> = {
   a4e: { area: 'Isle of Kin', text: 'Kill the Blind Beast, then drink the Sulphite Potion.', source: ACT4 },
   a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town.', source: ACT4 },
   a4g: { area: 'Abandoned Prison', text: 'Find the Chapel Key, open the Chapel and use the Goddess of Justice.', source: ACT4 },
+  a5a: { area: 'The Cisterns', text: 'Talk to Elwynian, then destroy the Roach Nests on the Waterwheel. Go back to town and drink the Mysterious Vial.', source: ACT5 },
+  a5b: { area: 'The Grand Arena', text: 'Summon Cedrus in the Plaza of Patrons, then kill Thrax in the arena. Take Veronica to The Hideaway, then read the Book of Specialisation from Cedrus or Elwynian.', source: ACT5 },
+  a5c: { area: 'Blighted Crypt', text: 'A side path in The Hallowed Tombs. Summon Elwynian, destroy the Heart of the Blight, then right-click the Gemcrust Skull.', source: ACT5 },
+  a5d: { area: 'Den of Pleasure', text: 'In the Theater of Flesh. Kill Armando and read the book he leaves.', source: ACT5 },
+  a6a: { area: "Oriana's Dream", text: 'In the Church of the Fractured. Kill Oriana and read the book.', source: ACT6 },
+  a6b: { area: 'Nexus of Nightmare', text: 'Kill the Beast and talk to Doryani. Travel by World Map to The Ziggurat Refuge and talk to Doryani again: that gives the points.', source: ACT6 },
 };
 
 /** What to take, and what it adds to the reward totals. */
@@ -124,6 +132,9 @@ export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
     { id: 'g4e', area: 'Shrike Island', kind: 'skill', level: 12, text: 'Kill the Scourge of the Skies.', source: QUEST_DATA },
     { id: 'g4f', area: 'Solitary Confinement', kind: 'skill', level: 12, text: 'Kill The Prisoner. The way in is the Abandoned Prison.', source: QUEST_DATA },
     { id: 'g4g', area: "Journey's End", kind: 'skill', level: 13, text: 'Kill Omniphobia, then talk to Tujen.', source: TIPS },
+  ],
+  act5: [
+    { id: 'g5a', area: 'Blighted Crypt', kind: 'skill', level: 14, text: 'After the Gemcrust Skull, talk to Elwynian.', source: ACT5 },
   ],
 };
 
@@ -201,6 +212,34 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'Ngakanu', wp: true, how: 'By boat.' },
     { area: 'Heart of the Tribe', wp: true, how: 'After Ngakanu.' },
   ] },
+  act5: { source: ACT5, stops: [
+    { area: 'Oriath Harbour', wp: true, how: 'Sail from Kingsmarch, after you kill Tavakai. The Hideaway (town) is next to it.' },
+    { area: 'Slums of Theopolis', how: 'From The Hideaway.' },
+    { area: 'The Cisterns', wp: true, how: 'From the Slums.' },
+    { area: 'Plaza of Patrons', wp: true, how: 'From The Cisterns.' },
+    { area: 'The Grand Arena', wp: true, side: true, how: 'From the Plaza, after you summon Cedrus there.' },
+    { area: 'Eternal Pantheon', wp: true, how: 'From the Plaza of Patrons.' },
+    { area: 'The Hallowed Tombs', wp: true, how: 'From the Eternal Pantheon.' },
+    { area: 'Blighted Crypt', wp: true, side: true, how: 'A side path in The Hallowed Tombs.' },
+    { area: 'Gardens of Cecilia', wp: true, how: 'From The Hallowed Tombs.' },
+    { area: 'Fallen Estates', wp: true, how: 'From the Gardens.' },
+    { area: 'Den of Pleasure', wp: true, side: true, how: 'A side entrance in the Fallen Estates.' },
+    { area: 'Estate of the High Templar', wp: true, how: 'From the Fallen Estates.' },
+    { area: 'The Undercroft', wp: true, how: 'From the Estate.' },
+    { area: 'Cradle of the Nine', wp: true, how: 'From The Undercroft.' },
+    { area: 'The Procession Hall', wp: true, how: 'From the Cradle.' },
+    { area: 'Noble Terraces', wp: true, how: 'From The Procession Hall.' },
+    { area: 'Square of the Saviour', wp: true, how: 'From the Noble Terraces.' },
+  ] },
+  act6: { source: ACT6, stops: [
+    { area: 'Corrupted Expanse', wp: true, how: 'From town.' },
+    { area: "Asala's Dream", wp: true, how: 'From the Corrupted Expanse. Do the three dreams in any order.' },
+    { area: "Doryani's Dream", wp: true, how: 'From the Corrupted Expanse.' },
+    { area: "Tavakai's Dream", wp: true, how: 'From the Corrupted Expanse.' },
+    { area: "Oriana's Dream", wp: true, how: 'From the Corrupted Expanse, after the three dreams.' },
+    { area: 'Domain of the Beast', wp: true, how: 'From Oriana’s Dream.' },
+    { area: 'Nexus of Nightmare', wp: true, how: 'From the Domain of the Beast.' },
+  ] },
 };
 
 /** Who does what in each town. */
@@ -238,6 +277,18 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Servitor Marius', text: 'Caster gear, in Arastas. Buy back what you sold by mistake.', source: ACT4 },
     { what: 'Ruhaki', text: 'Weapons and armour, in Ngakanu.', source: ACT4 },
   ],
+  act5: [
+    { what: 'Cedrus', text: 'One-hand swords, two-hand swords and armour.', source: NPCS },
+    { what: 'Elwynian', text: 'General goods. Disenchants items into orb shards.', source: NPCS },
+    { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
+    { what: 'Gambling and the Currency Exchange', text: 'Not in this town. Take the waypoint to Alva in the Ziggurat Encampment (Act 3).', source: NPCS },
+  ],
+  act6: [
+    { what: 'Delwyn', text: 'Weapons and armour.', source: NPCS },
+    { what: 'Zarka', text: 'Flasks and general goods. Disenchants items into orb shards.', source: NPCS },
+    { what: 'Hilda', text: 'Gambling and the Currency Exchange. Buy back what you sold by mistake.', source: NPCS },
+    { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
+  ],
 };
 
 /** What each build cuts its uncut gems into, by build id. Follows the build's own gem list. */
@@ -268,6 +319,16 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Level 13 gem from Tujen: keep it uncut for Sandblast. Cut it at level 52.',
       'Level 4 support gems, in this order: two Rapid Attacks II (Engage and Skewer), Rage II, Echoing Cry.',
     ],
+    act5: [
+      'Level 13 gem from Tujen: Sandblast. Cut it at level 52.',
+      'Level 14 gem from Elwynian: raise Eviscerate.',
+      'First spare spirit gem: Scavenged Plating. Switch it on at level 65.',
+      'Level 5 support gems, in this order: Rageforged II, two Charge Profusion II (Engage and Rending Dash), Rage III, two Life Leech III (Slicing Winds and Rending Dash). They are for the level 65 setup.',
+    ],
+    act6: [
+      'Every better skill gem: raise Eviscerate.',
+      'Level 5 support gems: finish the list of Act 5.',
+    ],
   },
   monk: {
     act1: [
@@ -296,6 +357,16 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
     act4: [
       'Level 4 support gems, in this order: Deadly Poison II, Abundant Remnants II, Long Fuse I.',
       'Chaos Mastery needs a level 5 support gem. It waits for areas of level 55.',
+    ],
+    act5: [
+      'Level 14 gem from Elwynian: raise Poisonburst Arrow.',
+      'Spirit from the Gemcrust Skull: switch on Wind Dancer. Not cut yet? Cut it now.',
+      'First level 5 support gem: Chaos Mastery, for Plague Bearer.',
+      'Next level 5 support gems, in this order: Long Fuse II, Stoicism II, a second Chaos Mastery, Heightened Curse, Blinding Potency, Life Leech III, Persistent Ground II, Rage III. They are for the level 65 setup.',
+    ],
+    act6: [
+      'Every better skill gem: raise Poisonburst Arrow.',
+      'Level 5 support gems: finish the list of Act 5.',
     ],
   },
 };

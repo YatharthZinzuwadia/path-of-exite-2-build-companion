@@ -34,12 +34,12 @@ export const ACTS: Act[] = [
    ['a4g','Goddess of Justice (Abandoned Prison)','Flask recovery',{}]]},
  {id:'act5',name:'Act 5',lv:[52,59],hub:'The Hideaway, Oriath',boss:'Lumerius',items:[
    ['a5a','Mysterious Vial (Cisterns → Elwynian)','+5% max life',{}],
-   ['a5b','Thrax’s book (Grand Arena)','2 weapon set points',{wp:2}],
+   ['a5b','Dear Veronica (Grand Arena → Hideaway)','2 weapon set points',{wp:2}],
    ['a5c','Gemcrust Skull (Blighted Crypt)','+40 Spirit',{sp:40}],
    ['a5d','Armando (Den of Pleasure)','2 weapon set points',{wp:2}]]},
  {id:'act6',name:'Act 6',lv:[60,64],hub:'All That Remains',boss:'The Beast',items:[
    ['a6a','Oriana’s book (wait ~30s for the drop)','2 weapon set points',{wp:2}],
-   ['a6b','The Beast (Nexus of Nightmare)','2 weapon set points',{wp:2}]]},
+   ['a6b','The Beast, then Doryani (Ziggurat Refuge)','2 weapon set points',{wp:2}]]},
  {id:'maps',name:'Maps',lv:[65,100],hub:'Ziggurat Refuge',boss:'Arbiters',items:[
    ['e1','Talk to Doryani: first Waystone','Atlas unlocks',{}],
    ['e2','Clear a Precursor Tower','Opens the Ancient Gateway',{}],
