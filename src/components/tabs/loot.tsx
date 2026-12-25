@@ -28,7 +28,7 @@ export function LootTab() {
       <div className="stack">
         <ActAdvice act={act} />
         <Rows title="Best gear for these levels" rows={BASES[act]} />
-        <Rows title="League supplies · one per area" rows={SUPPLIES[act]} />
+        <Rows title="League supplies · one per area" note="Only for characters in the Conquerors of Wraeclast league. Free Varric from the prison caravan in Clearfell first. Then kill the guards around the supplies in each area, take them, and return to Varric." rows={SUPPLIES[act]} />
         <Rows title="How to use orbs" note="Right-click the orb, then left-click the item." rows={ORBS[act]} />
         <Rows title="Items you won’t wear" note="Follow the first line that fits." rows={SORT} />
         <Vendors act={act} />
