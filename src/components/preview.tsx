@@ -6,6 +6,7 @@ import { nodeCard } from '@/lib/passives';
 import { at, finder, gemLevel, splitNames } from '@/lib/previews';
 import type { PreviewCard } from '@/lib/types';
 import { useBuild, type Passives } from './build-context';
+import { WhereLine, whereOf } from './where';
 
 /** Where the card belongs: the box of the name, or a point on the tree. */
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -139,6 +140,8 @@ function CardText({ card }: { card: PreviewCard }) {
   const tooLow = level < Math.max(needLevel, Number(needs.find(([label]) => label === 'Level')?.[1] ?? 0));
   const kind = card.kind === 'support' ? `${card.lineage ? 'Lineage support' : 'Support'} gem` : card.kind === 'gem' ? `${card.type} skill gem` : card.type;
 
+  const where = whereOf(card);
+
   return (
     <>
       <header><b>{card.name}</b>{card.base && <b>{card.base}</b>}</header>
@@ -160,6 +163,7 @@ function CardText({ card }: { card: PreviewCard }) {
         </div>
       ))}
       {card.choose && <div className="mods"><p className="part">{card.choose.pick} {card.choose.lines.length ? 'of these' : 'modifiers that differ on each copy'}</p>{card.choose.lines.map((line) => <p key={line}>{line}</p>)}</div>}
+      {where && <p><WhereLine where={where} /></p>}
       {card.options && <div className="mods"><p className="muted">Choose one:</p>{card.options.map(({ name, stats }) => <div key={name}><p className="part">{name}</p>{stats.filter((line) => !card.mods?.includes(line)).map((line) => <p key={line}>{line}</p>)}</div>)}</div>}
     </>
   );

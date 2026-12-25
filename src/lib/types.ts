@@ -20,6 +20,11 @@ export type Source = [url: string, label: string];
 /** A short side note next to the guide's own text, with the page it rests on. */
 export type Note = { text: string; source: Source };
 
+/** How to find something, with an optional map or screenshot to open. */
+export type Where = { text: string; source: Source; map?: Source };
+/** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... */
+export type Advice = { what: string; act?: string; text: string; source: Source };
+
 export type Build = {
   id: string;
   slug: string;

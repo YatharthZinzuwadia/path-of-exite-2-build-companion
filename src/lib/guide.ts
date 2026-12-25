@@ -58,3 +58,10 @@ export function nextUnlock(build: Build, level: number): { level: number; skills
   const next = Math.min(...found.values());
   return { level: next, skills: [...found].filter(([, at]) => at === next).map(([name]) => name) };
 }
+
+/** Puts the build's own gems into general advice: {main} is its main skill, {gems} the gems to raise, in order. */
+export function fillAdvice(text: string, build: Build, level: number, checks: Record<string, 1>): string {
+  // The loadout lists the most important gem first. Ascendancy skills have no uncut gem.
+  const gems = loadoutNow(build, level, checks).map(({ s }) => s).filter((name) => build.skills[name].t > 0);
+  return text.replace('{main}', gems[0]).replace('{gems}', gems.join(' → '));
+}

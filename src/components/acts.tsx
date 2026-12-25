@@ -6,6 +6,8 @@ import { setCheck, useCharacter } from '@/lib/progress-store';
 import type { ActId } from '@/lib/types';
 import { Milestones } from './tabs/now';
 import { Check, RewardMeters } from './ui';
+import { ActAreas, WhereLine } from './where';
+import { TASKS } from '@/data/where';
 
 type ActsProps = {
   checks: Record<string, 1>;
@@ -26,8 +28,9 @@ export function Acts({ checks, toggle, current, milestones }: ActsProps) {
             <header><h2>{act.name}</h2><span className="muted">lv {act.lv[0]}–{act.lv[1]}</span></header>
             <p className="muted before">{act.hub} · Boss: {act.boss}</p>
             <ul className="todo">
-              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small></Check>)}
+              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><WhereLine where={TASKS[id]} /></Check>)}
             </ul>
+            <ActAreas act={i + 1} />
             {milestones && <Milestones lines={milestones[act.id]} />}
           </div>
         ))}

@@ -210,6 +210,19 @@ th{font:600 14px var(--display);color:var(--muted)}
 .preview .part{color:var(--text);font:600 14.5px var(--display)}
 .preview .mods>div+div{margin-top:6px}
 
+/* Where to find things, and orders for loot */
+.where{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.where b{color:var(--accent);font-weight:600}
+.advice{margin:0;display:grid;gap:8px}
+.advice>div{border-top:1px solid var(--line);padding-top:8px}
+.advice>div:first-child{border-top:0;padding-top:0}
+.advice dt{font:600 16px var(--display)}
+.advice dd{margin:2px 0 0;font-size:14px}
+.advice .act{color:var(--accent)}
+.advice a,.where a{font-size:12px;color:var(--muted)}
+.areas{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;display:grid;gap:3px}
+.areas b{display:inline-block;width:24px;color:var(--accent);font-family:var(--display)}
+
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}
 .intro p{margin:6px 0 10px}

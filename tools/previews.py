@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes src/data/previews/<build>.json: the text of the in-game style preview cards.
+"""Writes src/data/previews/<build>.json, the text of the in-game style preview cards, and src/data/areas.json.
 
 Covers every gem, support, unique, base, rune and ascendancy passive that a build guide names.
 The wording comes from Path of Building's own data files and stat describer, never typed by hand.
@@ -270,6 +270,19 @@ def essence_card(essence, mods):
             'sections': [{'title': ', '.join(sorted(on)), 'lines': [text]} for text, on in slots.items()]}
 
 
+def campaign_areas():
+    """[act, area level, name, bosses] of every campaign area, in the order of their levels."""
+    lua, table = LUA.globals(), LUA.table()
+    lua.LoadModule('Data/WorldAreas')(table)
+    areas = {}
+    for key, area in table.items():
+        # Campaign areas have ids like G1_2 and G2_town; two halves of one area share its name.
+        if re.match(r'G\d_(?!WorldMap)', key):
+            town = key.endswith('_town')
+            areas.setdefault((area.act, area.baseName), [area.act, 0 if town else area.level, area.baseName, items(area.bossVarieties)])
+    return sorted(areas.values(), key=lambda a: (a[0], a[1], a[2]))
+
+
 def load_uniques():
     """Unique name -> its text block. """
     lua, found = LUA.globals(), {}
@@ -311,6 +324,7 @@ def main():
     uniques = load_uniques()
 
     OUT.mkdir(exist_ok=True)
+    (OUT.parent / 'areas.json').write_text(json.dumps(campaign_areas(), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     mods = LUA.globals().LoadModule('Data/ModItem')
     essences = {e.name: essence_card(e, mods) for _, e in sorted(LUA.globals().LoadModule('Data/Essence').items()) if e.name in ESSENCES}
     write('essences', essences)

@@ -38,7 +38,7 @@ export function Sequence({ steps }: { steps: Step[] }) {
   );
 }
 
-const SourceLink = ({ source: [url, label] }: { source: Source }) => <a href={url} target="_blank" rel="noopener">{label}</a>;
+export const SourceLink = ({ source: [url, label] }: { source: Source }) => <a href={url} target="_blank" rel="noopener">{label}</a>;
 
 /** A side note with the page it rests on. Renders nothing without a note. */
 export function SideNote({ note }: { note?: Note }) {
