@@ -39,10 +39,10 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 1. Add its trees to `tools/trees.txt` and an entry to `BUILDS` in `tools/generate.py`, then run the generator (see `updating.md`).
 2. Copy an existing file in `src/data/builds/`, fill it in with sourced facts, and list it in `index.ts`.
 3. Run `python3 tools/previews.py ../pob` (see `updating.md`), then `npm run check`. Pages, sitemap and class links follow by themselves.
+4. Add its `CUTS` and `PICKS` in `where.ts` and its rows (`build: '<id>'`) in `loot.ts`.
 
 Two things aren't automatic: the Verdict tab still compares only the Duelist and the Monk, and `level_needed()` in the
 generator only knows Master at Arms' extra points.
-4. Add its `CUTS` and `PICKS` in `where.ts` and its rows (`build: '<id>'`) in `loot.ts`.
 
 ## Saved progress
 `src/lib/progress.ts` holds the shape, `progress-store.ts` reads and writes it. Accounts and a database plug in at the store.
