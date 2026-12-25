@@ -1,6 +1,6 @@
 // Where to find what the guides ask for. Every entry needs a source for game version 1.0 or later.
 // A name or id without an entry is not verified yet, so the pages show nothing for it.
-import type { ActId, Advice, FreeGem, Source, Stop, Where } from '../lib/types.ts';
+import type { ActId, Advice, FreeGem, Reward, Source, Stop, Where } from '../lib/types.ts';
 
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
 const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/', 'Act 1 guide, 12 Dec'];
@@ -14,6 +14,8 @@ export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-lea
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
 const TRADE_SITE: Source = ['https://www.pathofexile.com/trade2', 'Trade site'];
 const TRADING: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poe-2-currency-trading/', 'Trading guide, 13 Dec'];
+const DUEL_GUIDE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'];
+const MONK_GUIDE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
 export const NPCS: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-npc-guide', 'NPC guide, 18 Dec'];
 export const GEM_DROPS: Source = ['https://goffmeta.com/poe-2/guides/poe-2-gem-tiers-and-uncut-gems', 'Gem drop levels, 25 Dec'];
 
@@ -53,12 +55,29 @@ export const TASKS: Record<string, Where> = {
   a4c: { area: 'Eye of Hinekora', text: 'First kill Diamora in the Singing Caverns and free Matiki from the cage. Then pass the three tests here and enter the Silent Hall, behind a checkpoint near the end.', source: ACT4 },
   a4d: { area: 'Halls of the Dead', text: 'The tests of Tawhoa, Tasalio and Ngamahu. You can change the reward later on the Passive Skill screen.', source: ACT4 },
   a4e: { area: 'Isle of Kin', text: 'Kill the Blind Beast, then drink the Sulphite Potion.', source: ACT4 },
-  a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town. Pick Kaom’s Lesson: more armour, evasion and energy shield.', source: ACT4 },
+  a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town.', source: ACT4 },
   a4g: { area: 'Abandoned Prison', text: 'Find the Chapel Key, open the Chapel and use the Goddess of Justice.', source: ACT4 },
 };
 
+/** What to take, and what it adds to the reward totals. */
+type Pick = [text: string, gain?: Reward];
 /** Which reward each build takes where a quest offers a choice, by build id and checklist id. */
-export const PICKS: Record<string, { source: Source; of: Record<string, string> }> = {};
+export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }> = {
+  duel: { source: DUEL_GUIDE, of: {
+    a2b: ['30% increased Charm Charges gained'],
+    a3b: ['25% increased Stun Threshold'],
+    a4d: ['Tawhoa: +5 Dexterity. Tasalio: +5% cold resistance. Ngamahu: +5 Strength', { cold: 5 }],
+    a4f: ['Rakiata’s Lesson: 15% of Armour also applies to elemental damage'],
+    a4g: ['30% increased Life recovery from flasks'],
+  } },
+  monk: { source: MONK_GUIDE, of: {
+    a2b: ['30% increased Charm Charges gained'],
+    a3b: ['25% increased Stun Threshold'],
+    a4d: ['Tawhoa: +5% lightning resistance. Tasalio: +5% cold resistance. Ngamahu: +5% fire resistance', { light: 5, cold: 5, fire: 5 }],
+    a4f: ['Kaom’s Lesson: 30% increased Armour, Evasion and Energy Shield'],
+    a4g: ['30% increased Life recovery from flasks'],
+  } },
+};
 
 /** Uncut gems every character gets for free. Ids are saved when ticked: never change them. */
 export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {

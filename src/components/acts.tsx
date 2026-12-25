@@ -21,7 +21,7 @@ type ActsProps = {
 export function Acts({ checks, toggle, current, milestones, buildId }: ActsProps) {
   return (
     <>
-      <RewardMeters checks={checks} />
+      <RewardMeters checks={checks} buildId={buildId} />
       <p className="muted">Level ranges are approximate. Skipped one? You can normally go back by waypoint, but it’s quicker to grab it on the way. To spend a weapon set point on a node both sets use, allocate it in Set I and again in Set II.</p>
       <div className="grid">
         {ACTS.map((act, i) => (

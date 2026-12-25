@@ -15,6 +15,9 @@ const CURRENCIES: Source = ['https://maxroll.gg/poe2/resources/currency-guide', 
 const FORGE: Source = ['https://allthings.how/path-of-exile-2-reforging-bench/', 'Reforging guide, 21 Dec'];
 const FORGEMARKS: Source = ['https://outputlag.com/guides/path-of-exile-2-forgemarks-crimson-copper-iron-reforging/', 'Forge metals guide, 16 Dec'];
 const BENCH: Source = ['https://maxroll.gg/poe2/resources/reforging-bench-guide', 'Bench guide, 11 Dec'];
+const RUNEFORGE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/runeforging/', 'Runeforging guide, 23 Dec'];
+const DUEL_PLAN: Source = ['https://maxroll.gg/poe2/planner/jr1ndh02', 'Duelist planner, 21 Dec'];
+const MONK_PLAN: Source = ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'];
 const POB: Source = ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/cce19dd/src/Data', 'Path of Building data'];
 const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'];
 
@@ -54,6 +57,14 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Herald of Plague, then Plague Bearer.', source: SKILLS },
     { build: 'duel', what: 'Gold', text: ['Hold 8,437 for the refund at level 41, and 3,892 for the one at level 47.', 'Level 33: boots with 20% movement speed.', 'Level 40: Gargantuan flasks.', 'A better weapon.'], source: LEVELING },
     { build: 'monk', what: 'Gold', text: ['Level 33: boots with 20% movement speed.', 'Level 40: Gargantuan flasks.', 'A better weapon.'], source: LEVELING },
+  ],
+  act4: [
+    { build: 'duel', what: 'Uncut Skill Gem', text: 'Raise Eviscerate. Keep the level 13 gem from Tujen for Sandblast at level 52.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow.', source: SKILLS },
+    { build: 'duel', what: 'Uncut Spirit Gem', text: 'Raise Herald of Ash, then War Banner.', source: SKILLS },
+    { build: 'monk', what: 'Uncut Spirit Gem', text: 'Raise Herald of Plague, then Plague Bearer.', source: SKILLS },
+    { build: 'duel', what: 'Gold', text: ['Hold 3,892 for the refund at level 47.', 'Level 46: boots with 25% movement speed.', 'Level 50: Transcendent flasks.', 'A better weapon.'], source: LEVELING },
+    { build: 'monk', what: 'Gold', text: ['Save up 15,500 for the refund at level 60.', 'Level 46: boots with 25% movement speed.', 'Level 50: Transcendent flasks.', 'A better weapon.'], source: LEVELING },
   ],
 };
 
@@ -113,6 +124,24 @@ export const SUPPLIES: Partial<Record<ActId, Advice[]>> = {
     { build: 'duel', what: 'Aggorat · Uncut Skill Gem (level 11)', text: 'Cut Eviscerate. Have it already? Raise Infernal Cry.', source: SUPPLY_LIST },
     { build: 'monk', what: 'Aggorat · Uncut Skill Gem (level 11)', text: 'Raise Poisonburst Arrow.', source: SUPPLY_LIST },
   ],
+  act4: [
+    { build: 'duel', what: 'Isle of Kin · Gemcutter’s Prism', text: 'Use it on Eviscerate.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Isle of Kin · Gemcutter’s Prism', text: 'Use it on Poisonburst Arrow. At 20% already? Use it on Toxic Growth.', source: SUPPLY_LIST },
+    { what: 'Volcanic Warrens, Shrike Island · Uncut Support Gem (level 4)', text: 'Cut the next two on your list.', source: SUPPLY_LIST },
+    { what: 'Abandoned Prison, Kedge Bay · Exalted Orb', text: 'Keep both.', source: SUPPLY_LIST },
+    { what: 'Solitary Confinement, Halls of the Dead · Rune', text: 'Iron goes in your weapon. Any other goes in armour.', source: SUPPLY_LIST },
+    { what: 'Journey’s End · Orb of Alchemy', text: 'Use it on a white weapon of the newest base you can wear.', source: SUPPLY_LIST },
+    { what: 'Whakapanu Island · Artificer’s Orb', text: 'Use it on your weapon until it has 2 sockets, then on body armour.', source: SUPPLY_LIST },
+    { what: 'Singing Caverns · Magic charm', text: 'Keep it if it is a new type. If not, sell it.', source: SUPPLY_LIST },
+    { what: 'Eye of Hinekora · Chaos Orb', text: 'Keep it.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Arastas · Uncut Skill Gem (level 12)', text: 'Raise Eviscerate.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Arastas · Uncut Skill Gem (level 12)', text: 'Raise Poisonburst Arrow.', source: SUPPLY_LIST },
+    { what: 'The Excavation · Rare amulet', text: 'Wear it if it is better. If not, disenchant it at Rog.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Ngakanu · Greater Jeweller’s Orb', text: 'Use it on Eviscerate.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Ngakanu · Greater Jeweller’s Orb', text: 'Use it on Toxic Growth.', source: SUPPLY_LIST },
+    { build: 'duel', what: 'Heart of the Tribe · Uncut Spirit Gem (level 12)', text: 'Raise Herald of Ash.', source: SUPPLY_LIST },
+    { build: 'monk', what: 'Heart of the Tribe · Uncut Spirit Gem (level 12)', text: 'Raise Herald of Plague.', source: SUPPLY_LIST },
+  ],
 };
 
 /** The best item bases for the levels of an act. */
@@ -133,7 +162,7 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Daggers (set II, for Shroud)', text: ['Level 16: Skinning Knife.', 'Level 20: Moon Dagger.', 'Level 27: Engraved Knife. Attack speed comes first.'], source: POB },
     { what: 'Rings', text: 'Topaz Ring from level 16, until lightning resistance is no longer your lowest.', source: POB },
     { build: 'duel', what: 'Belt', text: ['Rawhide Belt.', 'Level 24: Plate Belt.'], source: POB },
-    { build: 'monk', what: 'Belt', text: 'Wide Belt.', source: ['https://maxroll.gg/poe2/planner/w675g80h', 'Monk planner, 24 Dec'] },
+    { build: 'monk', what: 'Belt', text: 'Wide Belt.', source: MONK_PLAN },
     { build: 'duel', what: 'Amulet', text: 'Amber Amulet (Strength), with life and resistance.', source: POB },
     { build: 'monk', what: 'Amulet', text: ['Jade Amulet (Dexterity).', 'Level 30: Solar Amulet (Spirit).'], source: POB },
   ],
@@ -143,6 +172,15 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'monk', what: 'Quiver', text: 'Level 39: Toxic Quiver. It makes poison stronger.', source: POB },
     { build: 'monk', what: 'Daggers (set II, for Shroud)', text: ['Level 33: Obsidian Dagger.', 'Level 39: Bloodletting Dagger. Attack speed comes first.'], source: POB },
     { what: 'Rings', text: 'Level 35: Prismatic Ring, when two resistances are low.', source: POB },
+  ],
+  act4: [
+    { build: 'duel', what: 'Weapon', text: ['Level 45: Arming Longsword (52 Str, 37 Dex).', 'Level 51: Claymore (59 Str, 42 Dex).'], source: DUEL_PLAN },
+    { build: 'duel', what: 'Set II', text: 'Two Greentusks.', source: DUEL_PLAN },
+    { build: 'duel', what: 'Armour', text: ['Body: Vaal Cuirass, from level 37.', 'Helmet: Commander Greathelm, from level 45.', 'Gloves: Runemastered Riveted Mitts, from level 38.', 'Boots: Plated Greaves, from level 45.'], source: DUEL_PLAN },
+    { build: 'monk', what: 'Weapon', text: ['Level 45: Snakewood Shortbow (80 Dex).', 'Level 51: Rider Bow (91 Dex).'], source: MONK_PLAN },
+    { build: 'monk', what: 'Quiver', text: 'Keep the Toxic Quiver.', source: MONK_PLAN },
+    { build: 'monk', what: 'Daggers (set II, for Shroud)', text: 'Level 45: Mail Breaker.', source: MONK_PLAN },
+    { build: 'monk', what: 'Armour', text: ['Body: Ascetic Garb with Spirit, from level 45 (41 Dex, 41 Int).', 'Helmet: Leatherbound Hood, from level 50.', 'Gloves: Buckled Wraps, from level 45.', 'Boots: Feathered Sandals, from level 33.'], source: MONK_PLAN },
   ],
 };
 export const MISSING: Partial<Record<ActId, Advice[]>> = {
@@ -187,12 +225,14 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
   ],
   act4: [
     missingGem('Ange'),
-    { what: 'A better weapon', text: ['Check Dannig after every level-up.', 'Pull the lever at the Armoury in the Abandoned Prison and loot the room of gear.', 'Nothing better? Sell your spare rares and gamble for your weapon type at Tujen.'], source: ACT4 },
+    { what: 'A better weapon', text: ['Check Dannig after every level-up.', 'Pull the lever at the Armoury in the Abandoned Prison and loot the room of gear.', 'Neither has your type? Gamble for it at Tujen.'], source: ACT4 },
     { what: 'A Lesser Jeweller’s Orb', text: 'Open the Fossilised Formation chest at the Abandoned Delving Site on the Isle of Kin.', source: ACT4 },
     { what: 'Exalted and Regal Orbs', text: 'Ring the Morning Bell (town square) and the Evening Bell (cliffside) in Arastas. You get 3 of each.', source: ACT4 },
     { what: 'Rings', text: 'Kill the two rare golems in the Volcanic Nest in the Volcanic Warrens. You get two.', source: ACT4 },
     { what: 'An amulet', text: 'Take the Humming Pearl from the Beckoning Clam in the Singing Caverns to Rog. It is rare.', source: ACT4 },
-    { what: 'A greater rune', text: 'Kill the Blind Beast on the Isle of Kin. Swap the Blank Greater Rune with Dannig.', source: ACT4 },
+    { what: 'A greater rune', text: 'Kill the Blind Beast on the Isle of Kin. Swap the Blank Greater Rune with Dannig for a Greater Iron Rune and put it in your weapon.', source: CAMPAIGN },
+    { what: 'A level 4 support gem', text: ['Kill the Subdued Behemoth on the Isle of Kin.', 'Kill the rare crab on Whakapanu Island.', 'Buy the next one from Ange, at the Currency Exchange.'], source: TIPS },
+    { what: 'Lightning resistance', text: 'Kill the Blind Beast on the Isle of Kin and drink the potion: +10%.', source: ACT4 },
   ],
 };
 
@@ -238,6 +278,15 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Inscribed Ultimatum', act: 'Use', text: 'The Chimeral one, for your 2nd Ascendancy. Keep any other.', source: ACT3 },
     { what: 'Corruption altar (Jiquani’s Sanctum)', act: 'Skip', text: 'It can ruin the item. Use it only on something you were going to sell.', source: ACT3 },
   ],
+  act4: [
+    { build: 'duel', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Eviscerate if it has 2 sockets, then on Engage, then on Infernal Cry.', source: SKILLS },
+    { build: 'monk', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Toxic Growth if it has 2 sockets, then on Gas Arrow.', source: SKILLS },
+    { build: 'duel', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Eviscerate.', source: SKILLS },
+    { build: 'monk', what: 'Greater Jeweller’s Orb', act: 'Use', text: 'On Toxic Growth.', source: SKILLS },
+    { build: 'duel', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Eviscerate, all you saved, up to 20% quality.', source: LEVELING },
+    { build: 'monk', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Poisonburst Arrow up to 20% quality, then on Toxic Growth.', source: LEVELING },
+    { what: 'Verisium Anvil (Runeforging)', act: 'Use', text: 'On your body armour and helmet, if their base level is 55 or lower. They keep every modifier and gain Runic Ward. Never use a Vaal Orb on them afterwards.', source: RUNEFORGE },
+  ],
 };
 
 /** What to do with an item you won't wear. The first row that fits counts. */
@@ -249,7 +298,8 @@ export const SORT: Advice[] = [
   { what: 'Magic and rare gear in Act 1', act: 'Sell', text: 'To Renly, for gold.', source: LEVELING },
   { what: 'Rare gear from Act 2', act: 'Disenchant', text: 'At the town’s disenchanter. It gives Regal shards.', source: LEVELING },
   { what: 'Magic gear from Act 2', act: 'Disenchant', text: 'It gives Transmute shards. More Transmutes than you use? Sell magic gear for gold instead.', source: LEVELING },
-  { what: 'Runes and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
+  { what: 'Essences, runes, orbs and uncut gems you don’t need', act: 'Sell', text: 'From Act 4, at the Currency Exchange.', source: LEVELING },
+  { what: 'Iron and resistance runes, and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
   { what: 'Old flasks and double charms', act: 'Sell', text: 'For gold.', source: LEVELING },
   { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
 ];

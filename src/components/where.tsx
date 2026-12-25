@@ -29,7 +29,7 @@ export function TaskLine({ id, buildId }: { id: string; buildId?: string }) {
   return (
     <>
       <WhereLine where={TASKS[id]} />
-      {picks?.of[id] && <span className="where"><b>Pick:</b> {picks.of[id]}. <SourceLink source={picks.source} /></span>}
+      {picks?.of[id] && <span className="where"><b>Pick:</b> {picks.of[id][0]}. <SourceLink source={picks.source} /></span>}
     </>
   );
 }

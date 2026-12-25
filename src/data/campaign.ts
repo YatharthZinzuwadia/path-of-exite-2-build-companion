@@ -30,7 +30,7 @@ export const ACTS: Act[] = [
    ['a4c','Navali’s Rest (free Matiki first)','+5% max mana',{}],
    ['a4d','Three tattoo tests','+res or +attributes',{}],
    ['a4e','Blind Beast (Isle of Kin) potion','+10% lightning res',{light:10}],
-   ['a4f','Great White One (Whakapanu)','Pick the armour/evasion/ES lesson',{}],
+   ['a4f','Great White One (Whakapanu)','A lesson of your choice',{}],
    ['a4g','Goddess of Justice (Abandoned Prison)','Flask recovery',{}]]},
  {id:'act5',name:'Act 5',lv:[52,59],hub:'The Hideaway, Oriath',boss:'Lumerius',items:[
    ['a5a','Mysterious Vial (Cisterns → Elwynian)','+5% max life',{}],

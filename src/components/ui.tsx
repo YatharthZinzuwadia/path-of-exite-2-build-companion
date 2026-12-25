@@ -2,8 +2,9 @@
 // Small pieces used by several tabs.
 import { Fragment, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
+import { PICKS } from '@/data/where';
 import { buttonLock } from '@/lib/guide';
-import type { Note, Source, Step, WeaponSet } from '@/lib/types';
+import type { Note, Reward, Source, Step, WeaponSet } from '@/lib/types';
 import { useBuild } from './build-context';
 import { Named } from './preview';
 
@@ -72,17 +73,18 @@ export function StagePicker({ tab }: { tab: 'skills' | 'gear' | 'fight' }) {
   );
 }
 
-const sum = (checks: Record<string, 1>, kind: 'wp' | 'sp' | 'fire' | 'cold' | 'light', all = false) =>
-  ACTS.flatMap((a) => a.items).reduce((total, [id, , , reward]) => total + (all || id in checks ? reward[kind] ?? 0 : 0), 0);
+/** Rewards of the checklist items, plus what the build picks where a quest offers a choice. */
+const sum = (checks: Record<string, 1>, kind: keyof Reward, buildId = '', all = false) =>
+  ACTS.flatMap((a) => a.items).reduce((total, [id, , , reward]) => total + (all || id in checks ? (reward[kind] ?? 0) + (PICKS[buildId]?.of[id]?.[1]?.[kind] ?? 0) : 0), 0);
 
 /** Permanent rewards collected so far, out of everything on the checklist. */
-export function RewardMeters({ checks }: { checks: Record<string, 1> }) {
+export function RewardMeters({ checks, buildId }: { checks: Record<string, 1>; buildId?: string }) {
   const meters = [['Weapon set points', 'wp', ''], ['Spirit', 'sp', ''], ['Cold res', 'cold', '%'], ['Lightning res', 'light', '%'], ['Fire res', 'fire', '%']] as const;
   return (
     <div className="meters">
       {meters.map(([label, kind, unit]) => {
-        const value = sum(checks, kind);
-        const max = sum(checks, kind, true);
+        const value = sum(checks, kind, buildId);
+        const max = sum(checks, kind, buildId, true);
         return (
           <div className="card meter" key={kind}>
             <span className="muted">{label}</span>
