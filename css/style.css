@@ -1,0 +1,180 @@
+/* One committed dark theme: a game HUD you keep open while playing. */
+/* Theme colours and fonts; --accent follows the chosen build. */
+:root{
+  color-scheme:dark;
+  --bg:#0c0e12; --panel:#14171e; --raise:#1c2029; --line:#2b313d; --text:#ece8df; --muted:#939baa;
+  --duel:#e6a552; --monk:#ab95ff; --accent:var(--duel);
+  --set1:#46c3cc; --set2:#ee7299; --set3:#b7da66; --bad:#f0625a; --good:#6fca8e;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
+}
+body[data-build="monk"]{--accent:var(--monk)}
+/* Base elements and form controls */
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--body)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--raise);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0}
+h2,h3,h4{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:26px} h3{font-size:19px} h4{font-size:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+[hidden]{display:none!important}
+
+/* Sticky header: build switch, level control, tabs */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.builds{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+.build{position:relative;text-align:left;padding:8px 12px;display:flex;flex-direction:column}
+.b-name{font:700 19px/1.1 var(--display)}
+.b-sub{color:var(--muted);font-size:13px}
+.build[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.build[aria-pressed="true"] .b-name{color:var(--accent)}
+.pick{position:absolute;right:8px;top:8px;background:var(--duel);color:#1a1206;font:700 12px var(--display);padding:1px 7px;border-radius:3px}
+.lvl{display:flex;gap:14px;align-items:center;padding:8px 0 4px}
+.lvl-num{display:flex;flex-direction:column;align-items:center}
+.lvl-num label{color:var(--muted);font-size:12px}
+#lvl-input{width:78px;text-align:center;font:700 34px/1 var(--display);color:var(--accent);padding:2px}
+.lvl-bar{flex:1;min-width:0}
+.lvl-btns{display:flex;gap:6px;align-items:center}
+.lvl-btns button{padding:2px 10px;font-family:var(--display);font-size:15px}
+#lvl-where{flex:1;text-align:center;font:600 17px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bands{display:flex;gap:2px}
+.bands i{font:500 11px var(--display);font-style:normal;color:var(--muted);text-align:center;border-top:2px solid var(--line)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font:600 17px var(--display);color:var(--muted);padding:8px 13px}
+.tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+
+/* Page layout and cards */
+main,main.wrap{padding-top:14px;padding-bottom:30px;min-height:60vh}
+footer{padding-bottom:24px;font-size:13px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.card.alert{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.card.hot{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.wide{grid-column:1/-1}
+.link{background:none;border:0;padding:0;color:var(--accent);font-size:14px}
+a{color:var(--accent)}
+
+/* Build fact strip */
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fact{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:13px}
+.fact b{display:block;font:600 16px var(--display)}
+.fact span{color:var(--muted)}
+
+/* Checklists */
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.todo li label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 8px;border-radius:6px;background:var(--raise)}
+.todo input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.todo small{display:block;color:var(--muted)}
+.todo input:checked+span{opacity:.45;text-decoration:line-through}
+
+/* Chips and weapon set badges */
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{background:var(--raise);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
+.chip b{color:var(--accent);font-family:var(--display);font-size:15px;margin-right:3px}
+.chip.I{border-color:var(--set1)} .chip.II{border-color:var(--set2)} .chip.III{border-color:var(--set3)}
+.badge{font:600 12px var(--display);border:1px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
+.badge.I{color:var(--set1)} .badge.II{color:var(--set2)} .badge.III{color:var(--set3)} .badge.new{color:var(--good)} .badge.lock{color:var(--muted)}
+canvas.mini{width:100%;height:220px;display:block;background:#090b0f;border-radius:8px;margin-top:10px;cursor:pointer}
+
+/* Skill gems and support sockets */
+.skill{display:flex;flex-direction:column;gap:8px}
+.skill.locked{opacity:.5}
+.skill .what{color:var(--muted);margin:0;font-size:14px}
+.sockets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sockets li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;font-size:14px}
+.pip{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font:700 12px var(--display)}
+.pip.paid{border-style:dashed;border-color:var(--muted)}
+.tier{font-size:12px;color:var(--muted);white-space:nowrap}
+.skillrow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
+.skillrow:first-of-type{border-top:0}
+.skillrow .chip{font-size:12px;padding:2px 8px}
+
+/* Stage switcher */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px}
+.seg button{padding:5px 11px;font:600 15px var(--display)}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#100d08}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+
+/* Gear slots, tables and calculators */
+.slot ul{margin:6px 0 0;padding:0;list-style:none;counter-reset:p}
+.slot li{counter-increment:p;font-size:14px;padding:2px 0}
+.slot li::before{content:counter(p);display:inline-block;width:18px;color:var(--accent);font:700 14px var(--display)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px var(--display);color:var(--muted)}
+.tool{display:flex;flex-direction:column;gap:8px}
+.tool .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.tool label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px;min-width:0}
+.tool input,.tool select{color:var(--text);font-size:15px;width:100%}
+.out{font:600 20px var(--display);min-height:26px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.flow .node{border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--raise);font:600 15px var(--display)}
+.flow .node small{display:block;font:400 12px var(--body);color:var(--muted)}
+.flow em{font-style:normal;color:var(--accent)}
+
+/* Campaign meters */
+.meter{display:flex;flex-direction:column;gap:3px}
+.meter b{font:700 22px var(--display)}
+.track{height:8px;background:var(--raise);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent)}
+.meters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}
+.miles{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--accent);border-radius:6px;font-size:14px}
+
+/* Combat rotations */
+.scen{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.scen:first-of-type{border-top:0}
+.seq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.key{border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--raise);padding:5px 11px;font:600 16px var(--display);text-align:center}
+.key small{display:block;font:400 11px var(--body);color:var(--muted)}
+.arrow{color:var(--accent)}
+
+/* Verdict tab */
+.winner{border:1px solid var(--duel);border-radius:12px;padding:18px;background:linear-gradient(100deg,color-mix(in srgb,var(--duel) 18%,var(--panel)),var(--panel) 70%);margin-bottom:12px}
+.winner h2{color:var(--duel);font-size:32px}
+.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.qa div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.qa b{display:block;font:700 20px var(--display)}
+.d{color:var(--duel)} .m{color:var(--monk)}
+.vs{display:grid;grid-template-columns:1fr minmax(120px,170px) 1fr;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.vs .l,.vs .r{display:flex;align-items:center;gap:6px}
+.vs .l{flex-direction:row-reverse}
+.vs i{height:10px;border-radius:3px;display:block}
+.vs .l i{background:var(--duel)} .vs .r i{background:var(--monk)}
+.vs span{font:600 14px var(--display);width:18px;text-align:center;flex:none}
+.vs .name{text-align:center;color:var(--muted)}
+.lad{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.lad i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+
+/* Passive tree canvas and overlays */
+.treebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+.go{background:var(--accent);border-color:var(--accent);color:#100d08;font-weight:600}
+.treewrap{position:relative;background:#090b0f;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#tree{display:block;width:100%;height:min(62vh,600px);min-height:360px;touch-action:none;cursor:grab}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:38px;height:38px;font-size:20px;padding:0}
+.stepinfo{position:absolute;left:8px;top:8px;max-width:min(330px,calc(100% - 62px));background:rgba(20,23,30,.94);border:1px solid var(--accent);border-radius:8px;padding:8px 11px;font-size:13px;pointer-events:none}
+.stepinfo b{display:block;font:700 19px var(--display);color:var(--accent)}
+.stepinfo .warn{color:var(--bad);display:block;margin-top:4px}
+#pulse{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;pointer-events:none;animation:pulse 1.3s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.nodeinfo{min-height:44px;padding:8px 2px;font-size:14px}
+.legend{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:-7px;background:var(--accent)}
+.legend i.k1{background:var(--set1)} .legend i.k2{background:var(--set2)} .legend i.k3{background:var(--set3)}
+.legend i.kn{background:none;border:2px solid #fff} .legend i.kr{background:var(--bad)}
+
+/* Phones: tighter spacing, header scrolls away. */
+@media (max-width:620px){
+  .b-name{font-size:16px} .pick{position:static;align-self:flex-start;margin-top:3px}
+  .lvl-btns button{padding:2px 7px}
+  .scen{grid-template-columns:1fr;gap:6px}
+  .vs{grid-template-columns:1fr 104px 1fr}
+  .skillrow{grid-template-columns:1fr}
+  .top{position:static}
+}

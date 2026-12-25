@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 build companion</title>
+<meta name="description" content="Path of Exile 2 build companion: passive tree order, gems, gear and campaign checklists for a Duelist and a Monk build.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-build="duel">
+<header class="top">
+  <div class="wrap">
+    <div class="builds" role="group" aria-label="Choose build">
+      <button class="build" id="b-duel" data-act="build" data-v="duel">
+        <span class="b-name">Duelist · Eviscerate</span><span class="b-sub">Master at Arms</span><span class="pick">My pick</span>
+      </button>
+      <button class="build" id="b-monk" data-act="build" data-v="monk">
+        <span class="b-name">Monk · Poisonburst</span><span class="b-sub">Acolyte of Chayula</span>
+      </button>
+    </div>
+    <div class="lvl">
+      <div class="lvl-num"><label for="lvl-input">Level</label><input id="lvl-input" type="number" min="1" max="100" value="1" inputmode="numeric"></div>
+      <div class="lvl-bar">
+        <div class="lvl-btns">
+          <button data-act="lv" data-v="-5">−5</button><button data-act="lv" data-v="-1">−1</button>
+          <span id="lvl-where">Act 1</span>
+          <button data-act="lv" data-v="1">+1</button><button data-act="lv" data-v="5">+5</button>
+        </div>
+        <input id="lvl-range" type="range" min="1" max="100" value="1" aria-label="Character level">
+        <div class="bands" aria-hidden="true">
+          <i style="flex:15">A1</i><i style="flex:16">A2</i><i style="flex:13">A3</i><i style="flex:7">A4</i><i style="flex:8">A5</i><i style="flex:5">A6</i><i style="flex:36">Maps</i>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-act="tab" data-v="now">Now</button>
+      <button role="tab" data-act="tab" data-v="tree">Tree</button>
+      <button role="tab" data-act="tab" data-v="skills">Skills</button>
+      <button role="tab" data-act="tab" data-v="gear">Gear</button>
+      <button role="tab" data-act="tab" data-v="campaign">Campaign</button>
+      <button role="tab" data-act="tab" data-v="fight">Fight</button>
+      <button role="tab" data-act="tab" data-v="verdict">Verdict</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="p-now"><p class="muted">Loading your build…</p></section>
+  <section id="p-tree" hidden>
+    <div class="treebar">
+      <button data-act="step" data-v="-1">◀ Back</button>
+      <button class="go" data-act="step" data-v="1">Next point ▶</button>
+      <button data-act="sync">My level</button>
+      <button data-act="fit">Whole build</button>
+      <span class="seg" id="setseg">
+        <button data-act="set" data-v="0">All</button><button data-act="set" data-v="1">Set I</button><button data-act="set" data-v="2">Set II</button><button data-act="set" data-v="3">Set III</button>
+      </span>
+    </div>
+    <div class="treewrap">
+      <canvas id="tree" aria-label="Passive skill tree"></canvas>
+      <div id="pulse" hidden></div>
+      <div class="zoom"><button data-act="zoom" data-v="1.4" aria-label="Zoom in">+</button><button data-act="zoom" data-v="0.7" aria-label="Zoom out">−</button></div>
+      <div id="stepinfo" class="stepinfo"></div>
+    </div>
+    <div id="nodeinfo" class="nodeinfo muted">Tap any node to read it.</div>
+    <input id="step-range" type="range" min="0" max="1" value="0" aria-label="Passive step">
+    <p class="legend"><i class="k0"></i>Allocate (both sets) <i class="k1"></i>Weapon set I <i class="k2"></i>Set II <i class="k3"></i>Set III <i class="kn"></i>Coming next <i class="kr"></i>Refund</p>
+  </section>
+  <section id="p-skills" hidden></section>
+  <section id="p-gear" hidden></section>
+  <section id="p-campaign" hidden></section>
+  <section id="p-fight" hidden></section>
+  <section id="p-verdict" hidden></section>
+</main>
+<footer class="wrap muted">Patch 1.0.1 · Conquerors of Wraeclast · checked 25 Dec 2026 · <span id="savestate">saved in this browser</span> · Fan-made, not affiliated with Grinding Gear Games</footer>
+<!-- Data first, then content, then the app that reads both. -->
+<script src="data/tree.js"></script>
+<script src="data/paths.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
