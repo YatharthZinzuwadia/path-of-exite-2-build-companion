@@ -78,6 +78,12 @@ const steps = BUILDS.map((build) => {
     }
   }
   need(next === 101, `${id}: stages should end at level 100`);
+  // Side notes must point at a real stage or ascendancy row, and every source must be a link.
+  const stageIds = build.stages.map((s) => s.id);
+  for (const stageId of [...Object.keys(build.stageNotes ?? {}), ...Object.keys(build.rotNotes ?? {})]) need(stageIds.includes(stageId), `${id}: note for unknown stage ${stageId}`);
+  for (const row of Object.keys(build.ascNotes ?? {})) need(Boolean(build.asc[row]), `${id}: note for unknown ascendancy row ${row}`);
+  const notes = [build.stageNotes, build.rotNotes, build.ascNotes].flatMap((set) => Object.values(set ?? {}));
+  for (const [url] of [...build.sources, ...notes.map((n) => n.source)]) need(url.startsWith('https://'), `${id}: source "${url}" is not a link`);
   for (const name of Object.keys(build.shortNames ?? {})) need(Boolean(build.skills[name]), `${id}: shortNames has unknown skill "${name}"`);
   for (const act of ACTS) need(Boolean(build.milestones[act.id]), `${id}: milestones is missing ${act.id}`);
   need(build.asc.length === ASCEND_BY.length, `${id}: asc needs ${ASCEND_BY.length} rows`);

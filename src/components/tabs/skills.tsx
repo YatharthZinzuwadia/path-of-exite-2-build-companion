@@ -4,7 +4,7 @@ import { SUP } from '@/data/supports';
 import { lockOf } from '@/lib/guide';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
-import { SetBadge, StagePicker } from '../ui';
+import { SetBadge, SideNote, SourceLine, StagePicker } from '../ui';
 
 // Orb needed for each socket; the first two are free.
 const ORBS = ['', '', 'Lesser', 'Greater', 'Perfect'];
@@ -30,6 +30,7 @@ export function SkillsTab() {
     <>
       <div className="bar"><StagePicker tab="skills" /></div>
       <p className="muted">Sockets 1–2 are free. 3, 4, 5 need a Lesser, Greater, Perfect Jeweller’s Orb. Fill them in number order. <b>Spirit:</b> <Named>{build.spirit[id]}</Named> <PreviewHint /></p>
+      <SideNote note={build.stageNotes?.[id]} />
       <div className="grid">
         {build.loadout[id].map(({ s, set, sup, isNew, tip }) => {
           const skill = build.skills[s];
@@ -56,9 +57,11 @@ export function SkillsTab() {
               <tbody>{build.asc.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}><Named>{cell}</Named></td>)}</tr>)}</tbody>
             </table>
           </div>
+          {Object.entries(build.ascNotes ?? {}).map(([row, note]) => <SideNote key={row} note={note} />)}
           <p className="muted">{build.mastery} <Named>{build.anoint}</Named></p>
         </div>
       </div>
+      <SourceLine sources={build.sources} />
     </>
   );
 }

@@ -9,7 +9,7 @@ import { cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
-import { Check, Sequence, SetBadge } from '../ui';
+import { Check, Sequence, SetBadge, SideNote } from '../ui';
 
 export function NowTab() {
   const { build, level, checks, toggle, passives } = useBuild();
@@ -18,7 +18,7 @@ export function NowTab() {
   const gear = build.gear[stage.id];
   const unlock = nextUnlock(build, level);
   const todo = act.items.filter(([id]) => !(id in checks));
-  const trials = build.asc.map((row, i) => ({ row, id: ascendancyCheck(build, i), by: ASCEND_BY[i] }))
+  const trials = build.asc.map((row, i) => ({ row, i, id: ascendancyCheck(build, i), by: ASCEND_BY[i] }))
     .filter(({ id, by }) => level >= by && !(id in checks));
   const all = (tab: string, label: string) => <Link className="link" href={tabHref(build.slug, tab)}>{label}</Link>;
 
@@ -39,6 +39,7 @@ export function NowTab() {
                 <Check key={id} id={id} checks={checks} toggle={toggle}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
               ))}
             </ul>
+            {trials.map(({ i }) => <SideNote key={i} note={build.ascNotes?.[i]} />)}
           </div>
         )}
 
@@ -68,6 +69,7 @@ export function NowTab() {
             );
           })}
           {unlock && <p className="muted after">Next to add, at level {unlock.level}: <Named>{unlock.skills.join(', ')}</Named></p>}
+          <SideNote note={build.stageNotes?.[stage.id]} />
         </div>
 
         <div className="card">
@@ -75,6 +77,7 @@ export function NowTab() {
           {['Packs', 'Bosses'].map((name) => (
             <div className="scen" key={name}><b>{name}</b><Sequence steps={build.rot[stage.id][name]} /></div>
           ))}
+          <SideNote note={build.rotNotes?.[stage.id]} />
         </div>
 
         <div className="card">

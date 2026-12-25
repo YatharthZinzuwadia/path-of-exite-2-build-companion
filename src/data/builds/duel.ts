@@ -72,6 +72,15 @@ export const duel: Build = {
     ['3rd','Level 60+ trial','Armour and Evasion → Defensive Styles: Abundance','Leech can overflow max life.'],
     ['4th','Level 75+ trial','Attack Damage → Traditions of Combat','Planner takes Karui. Take Vaal if attributes are short.']
   ],
+  // Side notes and their sources. They add to the text above without changing it.
+  stageNotes:{
+    swap:{text:'You can cut Sandblast from level 52 (Uncut gem 13). This setup adds it at 65.',
+      source:['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Skills/act_str.lua#L27424','Gem data']}
+  },
+  rotNotes:{
+    swap:{text:'No Greentusks? Parry a hit with your buckler before Engage, or it gives no Frenzy Charge. Greentusks do this for you.',
+      source:['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Uniques/sword.lua#L43-L54','Greentusk stats']}
+  },
   mastery:'Manifold Master free masteries: set I Ruin, set II Determination, set III Pinpoint.',
   anoint:'Amulet anoints: Frenetic, Fervour, Bestial Rage, Viridi’s Will.',
   // Button order per situation; the second value is a hint.
@@ -129,6 +138,11 @@ export const duel: Build = {
     ["Atalui's Bloodletting",'Lineage support','—','When affordable','Strong','Heavy Swing']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res at 0+ early, higher later','Top ladder players run about 2,500–4,000 life','Keep an instant life flask'],
+  sources:[
+    ['https://maxroll.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide','Maxroll guide'],
+    ['https://maxroll.gg/poe2/planner/jr1ndh02','Maxroll planner'],
+    ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Gems.lua','Gem data: Path of Building, patch 1.0.1']
+  ],
   // Shorter names the rotations use for some skills.
   shortNames:{'Infernal Cry':'Cry'},
   // Build steps shown under each act of the campaign checklist.

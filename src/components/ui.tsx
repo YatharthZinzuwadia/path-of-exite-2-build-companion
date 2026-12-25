@@ -3,7 +3,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
 import { buttonLock } from '@/lib/guide';
-import type { Step, WeaponSet } from '@/lib/types';
+import type { Note, Source, Step, WeaponSet } from '@/lib/types';
 import { useBuild } from './build-context';
 import { Named } from './preview';
 
@@ -35,6 +35,22 @@ export function Sequence({ steps }: { steps: Step[] }) {
         );
       })}
     </div>
+  );
+}
+
+const SourceLink = ({ source: [url, label] }: { source: Source }) => <a href={url} target="_blank" rel="noopener">{label}</a>;
+
+/** A side note with the page it rests on. Renders nothing without a note. */
+export function SideNote({ note }: { note?: Note }) {
+  return note ? <p className="note"><Named>{note.text}</Named> <SourceLink source={note.source} /></p> : null;
+}
+
+/** One line of source links under a tab. */
+export function SourceLine({ sources }: { sources: Source[] }) {
+  return (
+    <p className="muted small">
+      Sources: {sources.map((source, i) => <Fragment key={source[0]}>{i > 0 && ' · '}<SourceLink source={source} /></Fragment>)}
+    </p>
   );
 }
 

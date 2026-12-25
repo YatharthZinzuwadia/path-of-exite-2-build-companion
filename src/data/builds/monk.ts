@@ -80,6 +80,15 @@ export const monk: Build = {
     ['3rd','Level 60+ trial','Chaos Resistance → Chayula’s Gift','Chaos res doubled, +10% max.'],
     ['4th','Level 75+ trial','Chaos Damage → Archon of Chayula','Kill Tul and Esh in the Breach questline first.']
   ],
+  // Side notes and their sources. They add to the text above without changing it.
+  stageNotes:{
+    map:{text:'Blasphemy comes out here (it needs 60 Spirit). Cast Despair yourself on bosses; higher gem levels need a lot of Intelligence.',
+      source:['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/','Conquest Capped guide']}
+  },
+  ascNotes:{
+    3:{text:'To unlock Archon, also offer the Breachlord Sac in The Dreamer’s chamber (Monastery of the Keepers), then talk to The Dreamer.',
+      source:['https://conquestcapped.com/guides/path-of-exile-2/archon-of-chayula/','Archon unlock steps']}
+  },
   mastery:'Use weapon set I for everything except Shroud and Despair (set II dagger).',
   anoint:'',
   // Button order per situation; the second value is a hint.
@@ -133,6 +142,12 @@ export const monk: Build = {
     ['Mageblood','Utility Belt',55,'Far endgame','Luxury','Rare life + res belt']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res is easy with Chayula’s Gift','Defence is evasion + energy shield + deflection','Upgrade energy shield before damage if you die'],
+  sources:[
+    ['https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide','Maxroll guide'],
+    ['https://maxroll.gg/poe2/planner/w675g80h','Maxroll planner'],
+    ['https://www.poebuilds.cc/poe2/build/rN4c5sxbO0g','Mapping setup with hand-cast Despair, 14 Dec'],
+    ['https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/cce19dd/src/Data/Gems.lua','Gem data: Path of Building, patch 1.0.1']
+  ],
   // Shorter names the rotations use for some skills.
   shortNames:{'Poisonburst Arrow':'Poisonburst','Archon of Chayula':'Archon'},
   // Build steps shown under each act of the campaign checklist.

@@ -140,6 +140,8 @@ th{font:600 14px var(--display);color:var(--muted)}
 .track i{display:block;height:100%;background:var(--accent)}
 .meters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}
 .miles{margin:10px 0 0;padding:8px 10px;border:1px dashed var(--accent);border-radius:6px;font-size:14px}
+/* A side note with its source, set apart from the guide's own text. */
+.note{margin:10px 0;padding-left:8px;border-left:2px solid var(--accent);font-size:13px;color:var(--muted)}
 
 /* Combat rotations */
 .scen{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}

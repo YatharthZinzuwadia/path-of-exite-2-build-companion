@@ -15,6 +15,11 @@ export type Slot = { s: string; set?: WeaponSet; sup: string[]; isNew?: string; 
 /** Button and optional hint. */
 export type Step = [button: string, hint?: string];
 
+/** A link backing what the guide says. */
+export type Source = [url: string, label: string];
+/** A short side note next to the guide's own text, with the page it rests on. */
+export type Note = { text: string; source: Source };
+
 export type Build = {
   id: string;
   slug: string;
@@ -45,6 +50,13 @@ export type Build = {
   milestones: Record<ActId, string[]>;
   respecNote?: { level: number; text: string };
   nodeWarnings?: Record<string, string>;
+  /** Side notes keyed by stage id: shown with that stage's gems, and under its rotations. */
+  stageNotes?: Record<string, Note>;
+  rotNotes?: Record<string, Note>;
+  /** Side notes keyed by ascendancy row, 0 to 3. */
+  ascNotes?: Record<number, Note>;
+  /** Where the build and its gem data come from. */
+  sources: Source[];
   fightNote: string;
   weaponNote: string;
   attributes: {

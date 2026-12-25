@@ -11,6 +11,8 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `asc`: four rows of `[order, where, what to take, why]`
 - `uniques`: rows of `[item, base, required level, when, importance, cheaper option]`
 - `milestones`: lines shown under each act of the campaign checklist
+- `stageNotes`, `rotNotes` (by stage id), `ascNotes` (by ascendancy row, 0 to 3): short side notes, each `{text, source: [url, label]}`
+- `sources`: links shown under the Skills tab
 - `attributes`: bases and reductions for the "can I equip this?" calculator
 
 ## Other files in src/data/
