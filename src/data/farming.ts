@@ -1,6 +1,6 @@
 // Where to farm in each act and in maps: one order per act, then the best place for each thing you may need.
 // Shown on /farming, the Now and Loot tabs, and on the page of each area.
-import type { Advice, FarmPhase, Source } from '../lib/types.ts';
+import type { Advice, Farm, FarmPhase, Source } from '../lib/types.ts';
 
 const cc = (page: string, label: string): Source => [`https://conquestcapped.com/guides/path-of-exile-2/${page}/`, label];
 const at = (page: string, label: string): Source => [`https://allthings.how/path-of-exile-2-${page}/`, label];
@@ -14,6 +14,70 @@ const CAMPAIGN: Source = ['https://maxroll.gg/poe2/getting-started/path-of-exile
 const SUPPLIES: Source = ['https://outputlag.com/guides/path-of-exile-2-how-to-get-supplies-varric-battles/', 'Supplies'];
 const ONE_SITE = 'The place comes from one site. The levels are worked out from the experience rule.';
 const GEMS = 'Don’t farm. Take the free ones listed on the Loot tab. Still short: turn a gem you don’t use back into an uncut gem at the Hooded One.';
+
+const ONLY: Source = ['https://onlyfarms.gg/guides/path-of-exile-2-leveling-guide/', 'Leveling guide, 16 Dec'];
+const EPIC: Source = ['https://epiccarry.com/blogs/poe-2-leveling-guide/', 'Leveling guide, 13 Dec'];
+const GOLD: Source = ['https://expcarry.com/poe-2-gold-farming-guide', 'Gold guide, 15 Dec'];
+const EARLY = cc('early-currency-farm', 'Early currency');
+const EXPEDITION = cc('expedition-farming-atlas', 'Expedition farming, 13 Dec');
+const TIERS = cc('farming-tier-list', 'Farming tier list, 13 Dec');
+const TRADE = cc('poe-2-currency-trading', 'Trading guide, 13 Dec');
+const ISLAND_SOURCES: Source[] = [cc('unique-maps', 'Unique maps, 13 Dec'), ['https://dving.net/guides/poe-2-unique-maps-guide', 'Unique maps, 16 Dec']];
+const MAP = 'How to clear a map';
+
+// Farms that several map phases share.
+const WAYSTONES: Farm = {
+  goal: 'Waystones', area: MAP, levels: [65, 100],
+  steps: [
+    'Spend your best Waystone on a map with a boss: bosses are the main source of higher ones.',
+    'Short? Buy from Doryani in the Ziggurat Refuge. He sells one tier below your best finished map and restocks when you level.',
+    'Turn three of one tier into one of the next at the Forgemaster’s Bench.',
+    'Before you use one: Transmutation, then Alchemy on tier 1 to 5. Alchemy on tier 6 to 13. On tier 14 and 15 Alchemy, then Exalted Orbs up to 5 modifiers. Never 6: you get no revive.',
+  ],
+  get: 'higher Waystones.',
+  sources: [['https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/', 'Atlas guide, 16 Dec'], cc('endgame', 'Endgame guide, 12 Dec'), cc('waystone-crafting', 'Waystone guide, 12 Dec')],
+};
+const CHEST_RUNS: Farm = {
+  goal: 'Orbs, with Expedition chest runs', area: 'Ocean and islands', levels: [70, 100],
+  when: 'When you hold a Logbook and a tier 6 or higher Waystone.',
+  steps: [
+    'First time: unlock the ocean with the steps on the Ocean and islands page.',
+    'Use a Logbook on a boat icon next to a map you finished. Leave the Tablet slots empty.',
+    'Place your explosives over the red flags and the yellow currency chests. Keep the remnants (blue stars) outside the blasts.',
+    'Detonate, kill everything and open every yellow currency chest.',
+    'Set off a remnant only for a Divine, an Annulment, a Perfect Jeweller’s Orb or a Boon you don’t have.',
+    'Nothing good in a region? Set off one explosive near the start and leave.',
+    'Sell spare expedition currency on the Currency Exchange. Keep the Logbooks.',
+  ],
+  get: 'orbs from the chests, and Logbooks from the monsters at the red flags. One player estimate: about 1 Divine per 10 yellow chests.',
+  danger: 'use Waystones with 4 modifiers at most. Duelist: don’t attack enemies off screen on hard maps. One guide says it can crash the game. Monk: keep your distance.',
+  sources: [EXPEDITION, ['https://raidrelay.com/poe-2-grand-expedition-farming', 'Grand Expedition farming, 25 Dec'], TIERS],
+};
+const ISLANDS: Farm[] = [
+  {
+    goal: 'Gold', area: 'Unique maps', levels: [70, 100],
+    when: 'When an island’s rumour says “All that glitters”.',
+    steps: [
+      'Get fire resistance to 75% first.',
+      'Clear the outer ring and free the four treasure-bound souls.',
+      'Kill Torrek of the Drowned Fleet by a wreck and pick up the Rotten Satchel Charge.',
+      'Place it in the raised centre where the souls circle, then collect the treasure.',
+    ],
+    get: 'a lot of gold.', danger: 'Torrek deals fire damage and hits hard.', sources: [...ISLAND_SOURCES, GOLD],
+  },
+  {
+    goal: 'A free unique', area: 'Unique maps', levels: [70, 100],
+    when: 'When an island’s rumour says “A good fellow”.',
+    steps: ['Enter. The map completes at once.', 'Talk to the Nameless Seer and take the unique your build can use. None fits? Take one to sell.'],
+    get: 'one unique.', sources: ISLAND_SOURCES,
+  },
+  {
+    goal: 'Bonus experience', area: 'Unique maps', levels: [70, 100],
+    when: 'When an island’s rumour says “Almost paradise”.',
+    steps: ['Enter and kill every rare on the minimap.'],
+    get: '200 to 400% more experience. The monsters drop no items.', danger: 'a death costs experience.', sources: ISLAND_SOURCES,
+  },
+];
 
 /** True in every act. */
 export const FARM_RULES: Advice[] = [
@@ -204,6 +268,102 @@ export const FARMING: FarmPhase[] = [
       { what: 'Weapon and armour', text: 'Check Delwyn at every new level. Take the free unique from Kaladi in Asala’s Dream before you kill Asala.', source: ['https://pathofexile2guide.com/map/act-6/', 'Act 6 map guide'] },
       { what: 'Uncut gems', text: 'Don’t farm. Keep spare ones for level 65, when your build changes.', source: TIPS },
       { what: 'Abyss bones', text: 'Use every Gnawed bone before your first map. They stop working on items above item level 64.', source: cc('abyssal-bones', 'Abyss bones guide, 12 Dec') },
+    ],
+  },
+  {
+    act: 'maps', name: 'Maps, tier 1 to 5', from: 65, to: 72, source: ONLY,
+    order: 'Don’t farm yet.', why: 'Go up a tier as soon as a map goes without a death, and be on tier 6 by level 72. Tier 6 opens the Expedition chest runs.',
+    farms: [
+      {
+        goal: 'Levels', area: MAP, levels: [65, 72],
+        steps: [
+          'Open the highest Waystone you can clear without dying, with 4 modifiers at most.',
+          'Kill every pack and take every shrine.',
+          'Finish the league event and the map boss.',
+          'Open the next Waystone. Go up a tier when a map goes without a death.',
+        ],
+        get: 'experience, orbs, Waystones and items to sell.',
+        danger: 'a death takes 10% of your level’s experience.',
+        sources: [ONLY, EPIC],
+      },
+      {
+        goal: 'Orbs', area: MAP, levels: [65, 72],
+        when: 'Do every Expedition you meet, until you own a tier 6 Waystone.',
+        steps: [
+          'Own an Expedition Tablet? Put it in with your Waystone.',
+          'Place your explosives so that they reach as many chests as possible.',
+          'Detonate, kill what comes out and open every chest.',
+          'Skip a remnant that makes the monsters too strong. Always take a Boon you don’t have.',
+          'Keep every Logbook: it is your next money farm.',
+        ],
+        get: 'orbs and Logbooks.',
+        danger: 'remnants make the monsters stronger.',
+        sources: [EARLY, EXPEDITION],
+      },
+      WAYSTONES,
+    ],
+    rest: [
+      { what: 'Before your first Waystone', text: 'Get fire, cold and lightning resistance to 75%.', source: STRONGER },
+      { what: 'Uncut gems', text: 'Don’t farm. Buy the one you miss on the Currency Exchange.', source: TRADE },
+      { what: 'Gold', text: 'Don’t farm. Sell your magic items after each map. Still short: sell the rares too.', source: GOLD },
+      { what: 'Weapon and armour', text: 'Don’t farm. Buy a rare on the trade site for each weak slot, resistances first.', source: TRADE },
+      { what: 'Runes', text: 'Don’t farm. Buy the ones your Gear tab names.', source: TRADE },
+      { what: 'Uniques', text: 'Don’t farm. Buy the ones your Gear tab names, and don’t spend Orbs of Chance on them.', source: TRADE },
+      { what: 'Delirium', text: 'Don’t farm. It is hard on a fresh character. Do only what your amulet anoint needs.', source: TIERS },
+      { what: 'Breach', build: 'monk', text: 'Do the Breaches your Archon of Chayula quest asks for, and no more.', source: cc('breach-farming', 'Breach farming, 12 Dec') },
+      { what: 'Varric’s war', text: 'Don’t farm. It is separate from the Atlas, so leave it for later.', source: at('atlas-endgame-guide', 'Atlas guide, 24 Dec') },
+    ],
+  },
+  {
+    act: 'maps', name: 'Maps, tier 6 to 13', from: 73, to: 79, source: EXPEDITION,
+    order: 'Farm Expedition chest runs whenever you hold a Logbook.', why: 'Without one, push up the Atlas. Be on tier 14 by level 80.',
+    farms: [
+      CHEST_RUNS,
+      {
+        goal: 'Levels', area: MAP, levels: [73, 79],
+        steps: [
+          'Open the highest Waystone you can clear without dying, with 4 modifiers at most.',
+          'Kill every pack and take every shrine.',
+          'Finish the league event and the map boss, then open the next one.',
+        ],
+        get: 'experience, orbs, Waystones and items to sell.',
+        danger: 'a death takes 10% of your level’s experience.',
+        sources: [ONLY, EPIC],
+      },
+      WAYSTONES,
+      ...ISLANDS,
+    ],
+    rest: [
+      { what: 'Gems, runes, weapon and armour', text: 'Don’t farm. Buy what you miss.', source: TRADE },
+      { what: 'Abyss bones', text: 'Close every Abyss you meet. Ancient bones start at tier 11.', source: ['https://poexile.com/farming', 'Farming, 23 Dec'] },
+      { what: 'Trials', text: 'Don’t farm. Run the Trial of the Sekhemas once at level 75 or higher, for your 4th Ascendancy.', source: cc('ascendancy-points-guide', 'Ascendancy guide, 10 Dec') },
+    ],
+  },
+  {
+    act: 'maps', name: 'Maps, tier 14 to 16', from: 80, to: 100, source: EXPEDITION,
+    order: 'Farm here.', why: 'Run tier 15 Expedition chest runs for money, and your highest maps for levels.',
+    farms: [
+      CHEST_RUNS,
+      {
+        goal: 'Levels', area: MAP, levels: [80, 100],
+        when: 'Tier 15, and tier 16 once you have one. From level 96, the highest tier you never die in.',
+        steps: [
+          'Open the highest Waystone you never die in.',
+          'Add Breach and Abyss Tablets that raise experience. Your clearing is slow? Use Abyss only: Breach can overwhelm you.',
+          'Take every shrine. The Enlightening Shrine gives much more experience.',
+          'Kill every pack and finish the map.',
+        ],
+        get: 'experience. Above level 90 you always lose a part of it.',
+        danger: 'a death takes 10% of your level’s experience.',
+        sources: [ONLY, EPIC],
+      },
+      WAYSTONES,
+      ...ISLANDS,
+    ],
+    rest: [
+      { what: 'A tier 16 Waystone', text: 'Use a Vaal Orb on a spare tier 15. Never on your last one.', source: cc('waystone-crafting', 'Waystone guide, 12 Dec') },
+      { what: 'Gems, runes, weapon and armour', text: 'Don’t farm. Buy them.', source: TRADE },
+      { what: 'Uniques', text: 'Don’t farm. Buy the ones your Gear tab names.', source: TRADE },
     ],
   },
 ];

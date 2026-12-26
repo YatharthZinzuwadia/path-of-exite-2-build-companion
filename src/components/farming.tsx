@@ -8,7 +8,8 @@ import { useMaybeBuild } from './build-context';
 import { Named } from './preview';
 import { HowTo, SourceLine, SourceLink } from './ui';
 
-export const farmsAt = (area: string) => FARMING.flatMap(({ farms }) => farms).filter((farm) => farm.area === area);
+// Map phases share some farms, so each is listed once.
+export const farmsAt = (area: string) => [...new Set(FARMING.flatMap(({ farms }) => farms))].filter((farm) => farm.area === area);
 
 const CLASS_OF: Record<string, string> = { duel: 'Duelist', monk: 'Monk', druid: 'Druid' };
 
@@ -72,7 +73,7 @@ export function FarmHere({ area }: { area: string }) {
   return farms.length > 0 && (
     <section className="zone">
       <h2>Farm here</h2>
-      <div className="card"><dl className="advice">{farms.map((farm) => <FarmRow key={farm.goal} farm={farm} here />)}</dl></div>
+      <div className="card"><dl className="advice">{farms.map((farm) => <FarmRow key={farm.goal + farm.levels[0]} farm={farm} here />)}</dl></div>
     </section>
   );
 }
