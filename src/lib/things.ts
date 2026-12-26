@@ -19,11 +19,11 @@ for (const { name, act, level, side } of AREA_LIST) {
   });
 }
 // A person can stand in several towns, one line each.
-for (const { id, hub } of ACTS) for (const { what, text, build } of VENDORS[id] ?? []) {
+for (const { id, hub } of ACTS) for (const { what, at, text, build } of VENDORS[id] ?? []) {
   const name = straight(what.replace(/ \(.*\)$/, ''));
   if (build || name.includes(' and ') || cards.has(name) && cards.get(name)!.kind !== 'person') continue;
   const card = cards.get(name) ?? { kind: 'person', name: what, type: 'Person', facts: [] };
-  card.facts!.push([hub, typeof text === 'string' ? text : text.join(' ')]);
+  card.facts!.push([hub, [at?.[0], text].flat().filter(Boolean).join(' ')]);
   cards.set(name, card);
 }
 for (const [name, { what, get, use, area }] of Object.entries(THINGS)) {

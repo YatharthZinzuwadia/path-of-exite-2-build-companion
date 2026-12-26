@@ -18,7 +18,11 @@ const BREACH: Source = ['https://conquestcapped.com/guides/path-of-exile-2/breac
 const PRICES: Source = ['https://poe.ninja/poe2/economy/conquerorsofwraeclast', 'Prices on 25 Dec'];
 const QUEST_DATA: Source = ['https://poe2db.tw/us/Treasures_of_Utzaal', 'Quest game data'];
 const TRIAL: Source = ['https://ninthskygames.com/en/poe2/guides/poe2-trial-of-the-sekhemas', 'Sekhemas guide, 17 Dec'];
-export const SUPPLIES: Source = ['https://maxroll.gg/poe2/resources/campaign-league-mechanic-rewards-cheat-sheet', 'League supplies, 19 Dec'];
+/** The full list, which matches the area pages of the game data site. */
+export const REMNANT_LIST: Source = ['https://wikily.gg/path-of-exile-2/expedition/campaign-remnant-bonus-rewards', 'Remnant bonuses'];
+const area = (id: string): Source => [`https://pathofexile2.th.gl/db/areas/area_${id}`, 'Game data'];
+/** One checked area page per act. */
+export const REMNANT_DATA: Partial<Record<ActId, Source>> = { act1: area('act1_the_grelwood'), act2: area('act2_vastiri_outskirts'), act3: area('act3_the_matlan_waterways'), act4: area('act4_isle_of_kin') };
 const LEAGUE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/league-quests/', 'League quests, 14 Dec'];
 const TRADE_SITE: Source = ['https://www.pathofexile.com/trade2', 'Trade site'];
 const TRADING: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poe-2-currency-trading/', 'Trading guide, 13 Dec'];
@@ -67,7 +71,7 @@ export const ITEMS: Record<string, Where> = {
   "Uul-Netol's Embrace": lineage('165 Divine Orbs', 'Xesht, We That Are One'),
   "Craiceann's Rune of Warding": { text: 'Buy it at the Currency Exchange. It costs about 19 Exalted Orbs. You can’t take it out again, so put it in armour you will keep.', source: PRICES },
   "Perfect Jeweller's Orb": { text: 'Buy it at the Currency Exchange. It costs about 131 Exalted Orbs. It also drops in maps.', source: PRICES },
-  "Lesser Jeweller's Orb": { text: 'The first is in the league supplies of the Buried Shrines (Act 2). The second is in the basket at the Orok Campfire in the Sandswept Marsh (Act 3).', source: SUPPLIES },
+  "Lesser Jeweller's Orb": { text: 'The first is the bonus of the Verisium Remnant in the Mastodon Badlands (Act 2). The second is in the basket at the Orok Campfire in the Sandswept Marsh (Act 3).', source: REMNANT_LIST },
 };
 
 /** Campaign checklist items, by their saved id. area is a name in areas.json. */
@@ -82,8 +86,8 @@ export const TASKS: Record<string, Where> = {
   a2a: { area: 'Keth', text: 'In an underground pit with a checkpoint. Kill her, then right-click the Book of Specialisation.', source: ACT2 },
   a2b: { area: 'Valley of the Titans', text: 'Kill monsters in The Bone Pits until the Sun Clan Relic drops, and in Keth until the Kabala Clan Relic drops. Put both on the Relic Altar near the waypoint.', source: ACT2 },
   a2c: { area: 'Deshar', text: 'Loot the Final Letter from the corpse of Fallen Dekhara. Bring it to Shambrin in the caravan.', source: ACT2 },
-  a2d: { area: 'The Spires of Deshar', text: 'Pray at the shrine of the Sisters of Garukhan. The statues around you attack.', source: ACT2 },
-  a2e: { area: 'Trial of the Sekhemas', text: 'Kill Balbala behind the Ancient Passage door in the Traitor’s Passage and take her Barya. Use it at the trial, next to the caravan. Clear floor 1 and kill Rattlecage.', source: TRIAL },
+  a2d: { area: 'The Spires of Deshar', text: 'On top of the large round tower. Click the shrine of the Sisters of Garukhan. Guides disagree on whether the statues attack.', source: ACT2 },
+  a2e: { area: 'Trial of the Sekhemas', text: 'Kill Balbala behind the door called Ancient Seal in the Traitor’s Passage and take the Barya. Use it at the trial, next to the caravan. Clear floor 1 and kill Rattlecage.', source: TRIAL },
   a3a: { area: 'Jungle Ruins', text: 'Kill it.', source: ACT3 },
   a3b: { area: 'The Venom Crypts', text: 'The entrance is next to the Jungle Ruins waypoint. Bring the Corpse-snake Venom to Servi in town. You also get an Artificer’s Orb.', source: ACT3 },
   a3c: { area: "Jiquani's Machinarium", text: 'Put a Small Soul Core in the Stone Altar to open the hidden room. Kill Blackjaw, then right-click the Flame Core.', source: ACT3 },
@@ -149,20 +153,20 @@ export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }>
 export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
   act1: [
     { id: 'g1a', area: 'The Riverbank', kind: 'skill', level: 1, text: 'Open the large chest in the middle.', source: ACT1 },
-    { id: 'g1b', area: 'The Riverbank', kind: 'skill', level: 1, text: 'Kill the Bloated Miller and talk to Renly.', source: TIPS },
+    { id: 'g1b', story: true, area: 'The Riverbank', kind: 'skill', level: 1, text: 'Kill the Bloated Miller and talk to Renly.', source: TIPS },
     { id: 'g1c', area: 'Clearfell', kind: 'skill', level: 1, text: 'Open the Abandoned Stash at the campsite, on the far side from Mud Burrow.', source: TIPS },
     { id: 'g1d', area: 'Mud Burrow', kind: 'support', level: 1, text: 'Kill the Devourer.', source: TIPS },
     { id: 'g1e', area: 'The Grelwood', kind: 'support', level: 1, text: 'Kill Areagne at the Witch Hut. Loot the cauldron there for a free life and mana flask.', source: TIPS },
     { id: 'g1f', area: 'The Grelwood', kind: 'skill', level: 1, text: 'Kill the Brambleghast.', source: TIPS },
     { id: 'g1g', area: 'The Grim Tangle', kind: 'support', level: 1, text: 'Kill the Rotten Druid.', source: TIPS },
     { id: 'g1h', area: 'Tomb of the Consort', kind: 'support', level: 1, text: 'Open the Embattled Trove in a narrow corridor and survive the ambush.', source: TIPS },
-    { id: 'g1i', area: 'Cemetery of the Eternals', kind: 'support', text: 'Finish the quest Sorrow Among Stones.', source: ACT1_DATA },
+    { id: 'g1i', story: true, area: 'Cemetery of the Eternals', kind: 'support', text: 'Finish the quest Sorrow Among Stones.', source: ACT1_DATA },
     { id: 'g1j', area: 'Hunting Grounds', kind: 'support', level: 1, text: 'Find the Dryadic Ritual at the edge and kill the rare treant.', source: TIPS },
     { id: 'g1k', area: 'Freythorn', kind: 'spirit', level: 4, text: 'Kill the King in the Mists.', source: TIPS },
     { id: 'g1l', area: 'Ogham Farmlands', kind: 'skill', text: 'Go to the Crop Circle and kill the rare Feral Mutt.', source: TIPS },
-    { id: 'g1m', area: 'Ogham Village', kind: 'skill', level: 5, text: 'Kill The Executioner, free the prisoner, then talk to Leitis in town.', source: TIPS },
+    { id: 'g1m', story: true, area: 'Ogham Village', kind: 'skill', level: 5, text: 'Kill The Executioner, free the prisoner, then talk to Leitis in town.', source: TIPS },
     { id: 'g1n', area: 'The Manor Ramparts', kind: 'support', level: 1, text: 'Cut down the Hanged Man at the Gallows.', source: TIPS },
-    { id: 'g1o', area: 'Ogham Manor', kind: 'support', text: 'Kill Count Geonor.', source: ACT1_DATA },
+    { id: 'g1o', story: true, area: 'Ogham Manor', kind: 'support', text: 'Kill Count Geonor.', source: ACT1_DATA },
   ],
   act2: [
     { id: 'g2a', area: 'Vastiri Outskirts', kind: 'skill', level: 5, text: 'Kill Rathbreaker, then talk to Zarka.', source: TIPS },
@@ -203,7 +207,7 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'Clearfell', wp: true, how: 'Leave town.' },
     { area: 'Mud Burrow', side: true, how: 'Entrance on the right side of Clearfell.' },
     { area: 'The Grelwood', wp: true, how: 'Exit near the top right of Clearfell.' },
-    { area: 'The Red Vale', wp: true, side: true, how: 'From The Grelwood. Activate the three Obelisks of Rust and kill The Rust King. Give the girdles to Renly in The Grelwood, then break the three Runic Seals at the Tree of Souls.' },
+    { area: 'The Red Vale', wp: true, side: true, how: 'From The Grelwood. Activate the three Obelisks of Rust and kill The Rust King. Take the runes to Renly in town, then break the three Runic Seals at the Tree of Souls.' },
     { area: 'The Grim Tangle', wp: true, how: 'From The Grelwood, once The Hooded One is free.' },
     { area: 'Cemetery of the Eternals', wp: true, how: 'After The Grim Tangle.' },
     { area: 'Tomb of the Consort', wp: true, side: true, how: 'From the Cemetery. Kill Asinia for half of the Memorial Key.' },
@@ -317,7 +321,7 @@ export const LOOK: Record<string, string> = {
   'Vastiri Outskirts': 'Spears in the ground point to Rathbreaker.',
   'Mawdun Quarry': 'Cross only bridges with a checkpoint before them.',
   'Mawdun Mine': 'Starts with an elevator ride down.',
-  "Traitor's Passage": 'A trail of papers leads to Balbala.',
+  "Traitor's Passage": 'Balbala is past the Decree of Imprisonment, a pillar with a checkpoint.',
   'The Halani Gates': 'Three gates; the third is broken.',
   'Mastodon Badlands': 'The exit is along the outer wall.',
   'The Bone Pits': 'Follow the checkpoint wall; at the second checkpoint switch to the side opposite your entrance.',
@@ -349,14 +353,15 @@ export const LOOK: Record<string, string> = {
   'Domain of the Beast': 'Essence crystals line the way to the Beast.',
 };
 
+const TOWN1: Source = ['https://allthings.how/path-of-exile-2-act-1-vendors/', 'Act 1 town, 22 Dec'];
 /** Who does what in each town. */
 export const VENDORS: Partial<Record<ActId, Advice[]>> = {
   act1: [
-    { what: 'Renly', text: 'Weapons, armour, quivers and belts. Swaps Blank Runes for real ones. Check his stock at levels 5, 10 and 15.', source: NPCS },
-    { what: 'Una', text: 'Flasks, rings, amulets, charms and caster weapons. Disenchants items into orb shards.', source: NPCS },
-    { what: 'Finn', text: 'Gambling for unidentified gear, and the Currency Exchange.', source: NPCS },
-    { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
-    { what: 'Varric', text: 'Reforging Bench, after Forged in Blood.', source: LEAGUE },
+    { what: 'Renly', at: ['At the forge, on the north-west edge.', TOWN1], text: 'Weapons, armour, quivers and belts. Swaps Blank Runes for real ones. Check his stock at levels 5, 10 and 15.', source: NPCS },
+    { what: 'Una', at: ['At her hut, a few steps east of the Stash.', TOWN1], text: 'Flasks, rings, amulets, charms and caster weapons. Disenchants items into orb shards.', source: NPCS },
+    { what: 'Finn', at: ['Left of the Stash.', TOWN1], text: 'Gambling for unidentified gear, and the Currency Exchange.', source: NPCS },
+    { what: 'The Hooded One', at: ['Next to Una’s hut, once healed.', TOWN1], text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: NPCS },
+    { what: 'Varric', at: ['North-east of the big fire, once you free him.', TOWN1], text: 'Reforging Bench, after Forged in Blood.', source: LEAGUE },
   ],
   act2: [
     { what: 'Shambrin', text: 'Weapons and armour.', source: ACT2 },
@@ -524,4 +529,13 @@ export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
       'Level 14 spirit gem: Berserk. Switch it on at level 90 with Vitality I.',
     ],
   },
+};
+
+/** The bonus of an area's Verisium Remnant, the first time you do it. */
+export const REMNANTS: Record<string, string> = {
+  'The Grelwood': 'Lesser Ward Rune', 'The Grim Tangle': 'Uncut Skill Gem (level 3)', 'Mausoleum of the Praetor': 'Regal Orb', 'Tomb of the Consort': 'Artificer’s Orb', 'Hunting Grounds': 'Exalted Orb',
+  Freythorn: 'Uncut Support Gem (level 1)', 'Ogham Village': 'Runic Alloy', 'The Manor Ramparts': 'Uncut Skill Gem (level 5)', 'Ogham Manor': 'Orb of Alchemy',
+  'Vastiri Outskirts': 'Uncut Spirit Gem (level 5)', 'The Halani Gates': 'Gemcutter’s Prism', 'Mastodon Badlands': 'Lesser Jeweller’s Orb', 'The Titan Grotto': 'Uncut Support Gem (level 2)', 'Mawdun Mine': 'Exalted Orb',
+  'The Matlan Waterways': 'Uncut Spirit Gem (level 10)', 'Jungle Ruins': 'Uncut Support Gem (level 3)', 'The Venom Crypts': 'Uncut Skill Gem (level 9)', "Jiquani's Machinarium": 'Artificer’s Orb', 'The Drowned City': 'Medved’s Crest of the Circle', 'Temple of Kopec': 'Uncut Spirit Gem (level 11)', Aggorat: 'Uncut Skill Gem (level 11)',
+  'Isle of Kin': 'Gemcutter’s Prism', 'Kedge Bay': 'Uncut Support Gem (level 4)', 'Eye of Hinekora': 'Chaos Orb', Ngakanu: 'Greater Jeweller’s Orb',
 };

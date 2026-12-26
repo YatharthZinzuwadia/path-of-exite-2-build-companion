@@ -3,7 +3,7 @@ import AREAS from '../data/areas.json' with { type: 'json' };
 import { ACTIVITIES, LINKS } from '../data/activities.ts';
 import { ACTS } from '../data/campaign.ts';
 import { HOW, HOW_SOURCES } from '../data/how.ts';
-import { FREE_GEMS, ROUTE, TASKS } from '../data/where.ts';
+import { FREE_GEMS, REMNANT_DATA, REMNANT_LIST, REMNANTS, ROUTE, TASKS } from '../data/where.ts';
 import type { ActId, Activity, Source } from './types.ts';
 import { gemName } from './where.ts';
 
@@ -17,7 +17,8 @@ export const bossId = (name: string) => `b-${slug(name)}`;
 
 /** Areas in the order you reach them. One without a stop on the route follows its act's town or level. */
 export const AREA_LIST: Area[] = (() => {
-  const campaign = (AREAS as [number, number, string, string[]][]).map(([act, level, name, bosses]) => {
+  // Root Hollow is in the game files, but nothing leads there in 1.0 (poexile.com/campaign, 24 Dec).
+  const campaign = (AREAS as [number, number, string, string[]][]).filter(([, , name]) => name !== 'Root Hollow').map(([act, level, name, bosses]) => {
     const id = `act${act}` as ActId;
     const stops = ROUTE[id]?.stops ?? [];
     const at = stops.findIndex(({ area }) => area === name);
@@ -40,27 +41,30 @@ export function builtIn(name: string): Activity[] {
   const tasks: Activity[] = ACTS.flatMap(({ items }) => items).filter(([id]) => TASKS[id]?.area === name).map(([id, task, reward]) => (
     { id, area: name, name: shortName(task, name), kind: 'quest', steps: HOW[id] ?? [TASKS[id].text], get: reward, sources: withExtra(id, TASKS[id].source) }));
   const gems: Activity[] = (FREE_GEMS[area.act] ?? []).filter((gem) => gem.area === name).map((gem) => (
-    { id: gem.id, area: name, name: gem.text.split(/[.,]/)[0], kind: 'gem', steps: HOW[gem.id] ?? [gem.text], get: gemName(gem), sources: withExtra(gem.id, gem.source) }));
+    { id: gem.id, area: name, name: gem.text.split(/[.,]/)[0], kind: 'gem', ...(gem.story && { story: true }), steps: HOW[gem.id] ?? [gem.text], get: gemName(gem), sources: withExtra(gem.id, gem.source) }));
   // "The Devourer" is already covered by the free gem "Kill the Devourer".
   const told = [...tasks, ...gems].map((item) => `${item.name} ${item.steps.join(' ')}`.toLowerCase()).join(' ');
   const bosses: Activity[] = area.bosses.filter((boss) => !told.includes(boss.toLowerCase().replace(/^the /, '').replace(/,.*/, ''))).map((boss) => (
     { id: bossId(boss), area: name, name: boss, kind: 'boss', steps: ['Kill it.'], sources: [AREA_DATA] }));
-  return [...tasks, ...gems, ...bosses];
+  const remnant: Activity[] = name in REMNANTS ? [{
+    id: `x-remnant-${slug(name)}`, area: name, name: 'Verisium Remnant', kind: 'event', spot: 'An old stone with runes.',
+    steps: ['Click the stone and pick runes. Each choice changes the fight and its reward.', 'Kill the monsters that appear.', 'Take your reward.'],
+    get: `${REMNANTS[name]}, on top of the reward you picked`, reward: 'fixed', repeat: 'once', worth: { yes: true, why: 'a guaranteed extra the first time.' }, sources: [REMNANT_LIST, REMNANT_DATA[area.act]!],
+  }] : [];
+  return [...tasks, ...gems, ...bosses, ...remnant];
 }
 
-/** Everything to do in an area. An entry in activities.ts takes the place of a built-in one with the same id. */
+/** Everything to do in an area. An entry in activities.ts replaces a built-in one with the same id and keeps its place in the file. */
 export function activitiesOf(name: string): Activity[] {
   const own = (Object.values(ACTIVITIES).flat() as Activity[]).filter((item) => item.area === name);
-  const byId = new Map(own.map((item) => [item.id, item]));
-  const before = builtIn(name);
-  const replaced = new Set(before.map(({ id }) => id));
-  return [...before.map((item) => byId.get(item.id) ?? item), ...own.filter(({ id }) => !replaced.has(id))];
+  const replaced = new Set(own.map(({ id }) => id));
+  return [...builtIn(name).filter(({ id }) => !replaced.has(id)), ...own];
 }
 
 /** Permanent rewards first, then what is worth the time, then the rest. */
 export function grouped(items: Activity[]): [title: string, items: Activity[]][] {
-  const must = items.filter(({ kind }) => kind === 'quest');
-  const worth = items.filter(({ kind, worth }) => kind !== 'quest' && (worth?.yes || (kind === 'gem' && !worth)));
+  const must = items.filter(({ kind, story }) => kind === 'quest' || story);
+  const worth = items.filter(({ kind, story, worth }) => kind !== 'quest' && !story && (worth?.yes || (kind === 'gem' && !worth)));
   const rest = items.filter((item) => !must.includes(item) && !worth.includes(item));
   return ([['Must do', must], ['Worth it', worth], ['Also here, to finish it 100%', rest]] as [string, Activity[]][]).filter(([, list]) => list.length > 0);
 }

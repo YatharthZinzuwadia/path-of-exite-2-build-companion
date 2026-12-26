@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
 import { ANSWERS, FACTS } from '../src/data/compare.ts';
-import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES, UNLOCKS } from '../src/data/loot.ts';
-import { FREE_GEMS, ITEMS, LOOK, PICKS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
+import { BASES, MISSING, ORBS, SORT, REMNANT_ORDERS, SPARE, UNLOCKS } from '../src/data/loot.ts';
+import { FREE_GEMS, ITEMS, LOOK, PICKS, REMNANTS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { ACTIVITIES, LINKS } from '../src/data/activities.ts';
+import { AREA_NOTES } from '../src/data/area-notes.ts';
 import { HOW, THINGS } from '../src/data/how.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
@@ -115,7 +116,7 @@ need(unique([...ids, ...freeGems.map((gem) => gem.id)]), 'FREE_GEMS: duplicate i
 for (const { area } of [...Object.values(TASKS), ...freeGems, ...Object.values(ROUTE).flatMap((route) => route.stops)]) need(!area || areas.has(area), `where.ts: unknown area "${area}"`);
 for (const { of } of Object.values(PICKS)) for (const id of Object.keys(of)) need(id in TASKS, `where.ts: unknown pick "${id}"`);
 for (const area of Object.keys(LOOK)) need(areas.has(area), `where.ts: unknown area "${area}"`);
-const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, SUPPLIES, UNLOCKS, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT.campaign, ...SORT.maps];
+const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, REMNANT_ORDERS, UNLOCKS, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT.campaign, ...SORT.maps];
 for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
 // Activities: real areas, sources, and ids no other tick uses. An entry may replace a checklist item, gem or boss of its own area.
@@ -129,6 +130,7 @@ for (const { id, act, area, name, steps, sources } of activities) {
   need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `ACTIVITIES: ${id} has no linked source`);
   need(id === bossId(name) || !known.has(bossId(name)), `ACTIVITIES: ${id} should have the id ${bossId(name)}, the boss it describes`);
 }
+for (const name of [...Object.keys(REMNANTS), ...Object.keys(AREA_NOTES)]) need(areas.has(name), `where.ts or area-notes.ts: unknown area "${name}"`);
 for (const name of LINKS.flat()) need(areas.has(name), `LINKS: unknown area "${name}"`);
 
 // Steps belong to a checklist item or free gem, and every checklist item has them unless it is a choice (e9).

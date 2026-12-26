@@ -23,11 +23,12 @@ export type Note = { text: string; source: Source };
 /** How to find something, with an optional map or screenshot to open. */
 export type Where = { text: string; area?: string; source: Source; map?: Source };
 /** A guaranteed uncut gem. Its level is left out when no source states it. */
-export type FreeGem = Where & { id: string; area: string; kind: 'skill' | 'spirit' | 'support'; level?: number };
+export type FreeGem = Where & { id: string; area: string; kind: 'skill' | 'spirit' | 'support'; level?: number; /** The story does not go on without it. */ story?: true };
 /** One area on the way through an act. */
 export type Stop = { area: string; how: string; side?: boolean; wp?: boolean };
 /** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... A list is done step by step. build limits it to one guide, where it replaces the general row of the same name. */
-export type Advice = { what: string; act?: string; text: string | string[]; source: Source; build?: string };
+/** `at` says where in town a person stands, with its own source. */
+export type Advice = { what: string; at?: [text: string, source: Source]; act?: string; text: string | string[]; source: Source; build?: string };
 
 /** One thing to do in an area. spot = what you see first, since layouts are random; steps = one action each, in order. */
 export type Activity = {
@@ -45,6 +46,8 @@ export type Activity = {
   /** What exactly repeats, when only a part does. */
   repeatNote?: string;
   /** Our call: yes = go for it, no = only for finishing the area. why is one short reason. */
+  /** The story does not go on without it. */
+  story?: true;
   /** A small helper shown under the steps. */
   tool?: 'statues';
   worth?: { yes: boolean; why: string };

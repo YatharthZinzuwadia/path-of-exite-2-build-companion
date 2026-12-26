@@ -2,7 +2,7 @@
 // "Loot" tab: spares and missing items for an act, then orbs, crafting and what to sell.
 import { useState } from 'react';
 import { ACTS } from '@/data/campaign';
-import { BASES, ORBS, SORT, SUPPLIES, UNLOCKS } from '@/data/loot';
+import { BASES, ORBS, REMNANT_ORDERS, SORT, UNLOCKS } from '@/data/loot';
 import { actIndex, isReady } from '@/lib/guide';
 import { upTo } from '@/lib/where';
 import type { ActId, Advice } from '@/lib/types';
@@ -32,7 +32,7 @@ export function LootTab() {
         {ready ? <>
           <Rows title="Unlock these" rows={UNLOCKS[act]} />
           <Rows title="Best gear for these levels" rows={BASES[act]} />
-          <Rows title="League supplies · one per area" note="Only for characters in the Conquerors of Wraeclast league. Free Varric from the prison caravan in Clearfell first. Then kill the guards around the supplies in each area, take them, and return to Varric." rows={SUPPLIES[act]} />
+          <Rows title="Runic stones · one bonus per area" note="Look for a Verisium Remnant, an old stone with runes. Pick runes on it, kill the monsters, and you get this bonus the first time." rows={REMNANT_ORDERS[act]} />
           <Rows title="How to use orbs" note="Right-click the orb, then left-click the item." rows={upTo(ACTS.map(({ id }) => id), act, ORBS)} />
           <Rows title="Items you won’t wear" note="Follow the first line that fits." rows={act === 'maps' ? SORT.maps : SORT.campaign} />
         </> : <div className="card"><p>The orders for this act are being added to this guide.</p></div>}
