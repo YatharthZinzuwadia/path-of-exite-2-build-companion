@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { ACTS, ASCEND_BY } from '@/data/campaign';
+import { TRIAL_STEPS } from '@/data/how';
 import { drawTree, fitNodes } from '@/lib/draw-tree';
 import { actIndex, ascendancyCheck, loadoutNow, lockOf, nextUnlock, stageAt } from '@/lib/guide';
 import { changeText, cursorForLevel, focusNode, nextAdds, pointsIn, SET_NAME, stateAt } from '@/lib/passives';
 import { tabHref } from '@/lib/tabs';
 import { useBuild, type Passives } from '../build-context';
 import { Named, PassivePreview, Preview, PreviewHint } from '../preview';
-import { Check, Sequence, SetBadge, SideNote } from '../ui';
+import { Check, HowTo, Sequence, SetBadge, SideNote } from '../ui';
 import { ActAdvice, TaskLine } from '../where';
 
 export function NowTab() {
@@ -36,8 +37,8 @@ export function NowTab() {
           <div className="card hot wide">
             <header><h2>Ascendancy waiting</h2></header>
             <ul className="todo">
-              {trials.map(({ id, row: [order, where, take] }) => (
-                <Check key={id} id={id} checks={checks} toggle={toggle}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
+              {trials.map(({ id, i, row: [order, where, take] }) => (
+                <Check key={id} id={id} checks={checks} toggle={toggle} more={<HowTo steps={TRIAL_STEPS[i]} />}>{order}: <b><Named>{take}</Named></b><small>{where}</small></Check>
               ))}
             </ul>
             {trials.map(({ i }) => <SideNote key={i} note={build.ascNotes?.[i]} />)}
@@ -96,7 +97,7 @@ export function NowTab() {
           <header><h2>{act.name} to-do</h2>{all('campaign', 'All acts')}</header>
           <Milestones lines={build.milestones[act.id]} />
           <ul className="todo after">
-            {todo.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><TaskLine id={id} buildId={build.id} /></Check>)}
+            {todo.map(([id, task, reward], i) => <Check key={id} id={id} checks={checks} toggle={toggle} more={<TaskLine id={id} buildId={build.id} open={i === 0} />}>{task}<small>{reward}</small></Check>)}
             {!todo.length && <li className="muted">All done in this act.</li>}
           </ul>
         </div>

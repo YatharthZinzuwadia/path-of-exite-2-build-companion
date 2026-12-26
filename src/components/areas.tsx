@@ -9,7 +9,8 @@ import { actIndex } from '@/lib/guide';
 import { ANY_CHARACTER } from '@/lib/progress';
 import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
 import type { ActId, Activity } from '@/lib/types';
-import { SourceLink } from './ui';
+import { Named } from './preview';
+import { SourceLink, Steps } from './ui';
 
 const KIND: Record<Activity['kind'], string> = {
   quest: 'Reward', gem: 'Free gem', side: 'Side area', boss: 'Boss', rare: 'Yellow name', magic: 'Blue name', person: 'Person',
@@ -124,7 +125,7 @@ export function AreaTicks({ area }: { area: string }) {
   );
 }
 
-/** One thing to do. A single step is shown right away; more steps open with a tap. */
+/** One thing to do. Everything is shown right away: you read this while standing in the area. */
 function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void }) {
   const { id, name, kind, secret, spot, steps, get, repeat, repeatNote, reward, worth, missable, danger, unsure, sources } = item;
   const links = <p className="muted small">{sources.map((source, i) => <span key={source[0]}>{i > 0 && ' · '}<SourceLink source={source} /></span>)}</p>;
@@ -136,9 +137,9 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         <span className={`badge is-${secret ? 'secret' : kind}`}>{secret && kind !== 'room' ? `Secret · ${KIND[kind]}` : KIND[kind]}</span>
       </label>
       <div className="body">
-        {spot && <p><span className="label">Look for:</span> {spot}</p>}
-        {steps.length === 1 && steps[0] !== `${name}.` && <p>{steps[0]}</p>}
-        {get && <p className="get">Get: {get}</p>}
+        {spot && <p><span className="label">Look for:</span> <Named>{spot}</Named></p>}
+        {steps.length > 1 ? <Steps steps={steps} /> : steps[0] !== `${name}.` && <p><Named>{steps[0]}</Named></p>}
+        {get && <p className="get">Get: <Named>{get}</Named></p>}
         {worth && <p><b className={worth.yes ? 'good' : 'muted'}>{worth.yes ? 'Worth it' : 'Only for 100%'}:</b> {worth.why}</p>}
         {(repeat || reward || secret) && (
           <span className="chips">
@@ -150,7 +151,6 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         {missable && <p className="warn"><b>Can be missed:</b> {missable}</p>}
         {danger && <p className="warn"><b>Danger:</b> {danger}</p>}
         {unsure && <p className="note">Not confirmed: {unsure}</p>}
-        {steps.length > 1 && <details><summary>Show the {steps.length} steps</summary><ol className="steps">{steps.map((step) => <li key={step}>{step}</li>)}</ol></details>}
         {links}
       </div>
     </div>

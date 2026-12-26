@@ -1,13 +1,15 @@
 'use client';
 // In-game style preview cards: hover on a computer, tap on a phone, or focus with the keyboard.
+import Link from 'next/link';
 import { createContext, use, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { CURRENCY_SHORT } from '@/data/currency';
 import { nodeCard } from '@/lib/passives';
 import { SUP } from '@/data/supports';
-import { at, finder, gemLevel, splitNames } from '@/lib/previews';
+import { at, finder, gemLevel, splitNames, type TextPart } from '@/lib/previews';
 import { whereOf } from '@/lib/where';
+import { THING_CARDS, thingFinder } from '@/lib/things';
 import type { PreviewCard } from '@/lib/types';
-import { useBuild, type Passives } from './build-context';
+import { useMaybeBuild, type Passives } from './build-context';
 import { WhereLine } from './where';
 
 /** Where the card belongs: the box of the name, or a point on the tree. */
@@ -73,19 +75,21 @@ function Trigger({ card, children }: { card: PreviewCard; children: ReactNode })
 
 /** A gem, item or currency by its exact name. Plain text when there is no card for it. */
 export function Preview({ name, children = name }: { name: string; children?: string }) {
-  const card = useBuild().previews?.cards[name];
+  const card = useMaybeBuild()?.previews?.cards[name];
   return card ? <Trigger card={card}>{children}</Trigger> : children;
 }
 
 const currencyFinder = finder(CURRENCY_SHORT);
 
-/** Text in which every known name opens its card. `currency` also accepts short names such as "Regal". */
+/** Text in which every known name opens its card: the build's gems and items, then people, areas and quest items.
+ * `currency` also accepts short names such as "Regal". */
 export function Named({ children, currency }: { children: string; currency?: boolean }) {
-  const { previews } = useBuild();
-  if (!previews) return children;
-  const parts = splitNames(children, previews.find)
-    .flatMap((part) => (currency && !part.card ? splitNames(part.text, currencyFinder) : part));
-  return parts.map(({ text, card }, i) => (card ? <Trigger key={i} card={previews.cards[card]}>{text}</Trigger> : text));
+  const previews = useMaybeBuild()?.previews;
+  const own = previews ? splitNames(children, previews.find).flatMap((part) => (currency && !part.card ? splitNames(part.text, currencyFinder) : part)) : [{ text: children }];
+  return own.flatMap((part: TextPart) => (part.card
+    ? [{ text: part.text, card: previews!.cards[part.card] }]
+    : splitNames(part.text, thingFinder).map(({ text, card }) => ({ text, card: card ? THING_CARDS[card] : undefined }))))
+    .map(({ text, card }, i) => (card ? <Trigger key={i} card={card}>{text}</Trigger> : text));
 }
 
 /** A passive by its place on the tree, as it is after step `at`. */
@@ -133,7 +137,7 @@ const Lines = ({ lines, className }: { lines: string[]; className?: string }) =>
 );
 
 function CardText({ card }: { card: PreviewCard }) {
-  const { level } = useBuild();
+  const level = useMaybeBuild()?.level ?? 1;
   const gem = card.levels ? gemLevel(card, level) : 1;
   const needLevel = card.levels?.[gem - 1] ?? 0;
   // Attribute needs of 0 are not shown.
@@ -165,6 +169,7 @@ function CardText({ card }: { card: PreviewCard }) {
         </div>
       ))}
       {card.choose && <div className="mods"><p className="part">{card.choose.pick} {card.choose.lines.length ? 'of these' : 'modifiers that differ on each copy'}</p>{card.choose.lines.map((line) => <p key={line}>{line}</p>)}</div>}
+      {card.href && <p><Link href={card.href}>{card.kind === 'area' ? 'Open this area' : 'Open its area'}</Link></p>}
       {where && <p><WhereLine where={where} /></p>}
       {card.options && <div className="mods"><p className="muted">Choose one:</p>{card.options.map(({ name, stats }) => <div key={name}><p className="part">{name}</p>{stats.filter((line) => !card.mods?.includes(line)).map((line) => <p key={line}>{line}</p>)}</div>)}</div>}
     </>

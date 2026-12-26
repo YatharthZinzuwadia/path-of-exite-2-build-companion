@@ -6,6 +6,7 @@ import { ANSWERS, FACTS } from '../src/data/compare.ts';
 import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES, UNLOCKS } from '../src/data/loot.ts';
 import { FREE_GEMS, ITEMS, LOOK, PICKS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { ACTIVITIES, LINKS } from '../src/data/activities.ts';
+import { HOW, THINGS } from '../src/data/how.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
 
@@ -129,6 +130,11 @@ for (const { id, act, area, name, steps, sources } of activities) {
   need(id === bossId(name) || !known.has(bossId(name)), `ACTIVITIES: ${id} should have the id ${bossId(name)}, the boss it describes`);
 }
 for (const name of LINKS.flat()) need(areas.has(name), `LINKS: unknown area "${name}"`);
+
+// Steps belong to a checklist item or free gem, and every checklist item has them unless it is a choice (e9).
+for (const id of Object.keys(HOW)) need(ids.includes(id) || freeGems.some((gem) => gem.id === id), `HOW: unknown id "${id}"`);
+for (const id of ids) need(HOW[id] || id === 'e9', `HOW: checklist item ${id} has no steps`);
+for (const [name, { area }] of Object.entries(THINGS)) need(!area || areas.has(area), `THINGS: "${name}" has unknown area "${area}"`);
 
 if (problems.length) {
   console.error(problems.join('\n'));

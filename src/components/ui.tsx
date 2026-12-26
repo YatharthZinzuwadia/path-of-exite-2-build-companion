@@ -9,13 +9,14 @@ import { useBuild } from './build-context';
 import { Named } from './preview';
 
 /** One checklist row. `id` is the saved id. */
-export function Check({ id, checks, toggle, children }: { id: string; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
+export function Check({ id, checks, toggle, more, children }: { id: string; /** Shown under the row, outside the part that ticks it. */ more?: ReactNode; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void; children: ReactNode }) {
   return (
     <li>
       <label>
         <input type="checkbox" checked={id in checks} onChange={(e) => toggle(id, e.target.checked)} />
         <span>{children}</span>
       </label>
+      {more && <div className="more">{more}</div>}
     </li>
   );
 }
@@ -38,6 +39,18 @@ export function Sequence({ steps }: { steps: Step[] }) {
     </div>
   );
 }
+
+/** Steps to follow, closed until tapped so that lists stay easy to scan. */
+export function HowTo({ steps, open }: { steps: string[]; open?: boolean }) {
+  return (
+    <details className="how" open={open}>
+      <summary>How, in {steps.length} steps</summary>
+      <Steps steps={steps} />
+    </details>
+  );
+}
+
+export const Steps = ({ steps }: { steps: string[] }) => <ol className="steps">{steps.map((step) => <li key={step}><Named>{step}</Named></li>)}</ol>;
 
 export const SourceLink = ({ source: [url, label] }: { source: Source }) => <a href={url} target="_blank" rel="noopener">{label}</a>;
 

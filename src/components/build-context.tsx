@@ -42,6 +42,9 @@ export function useBuild() {
   return value;
 }
 
+/** For parts that also appear outside a build guide. */
+export const useMaybeBuild = () => use(BuildContext);
+
 export function BuildProvider({ build, children }: { build: Build; children: ReactNode }) {
   const { level, checks } = useCharacter(build.id);
   const [passives, setPassives] = useState<BuildContextValue['passives']>(null);

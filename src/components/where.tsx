@@ -4,6 +4,7 @@ import AREAS from '@/data/areas.json';
 import Link from 'next/link';
 import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
+import { HOW } from '@/data/how';
 import { CUTS, FREE_GEMS, LOOK, LOOK_SOURCE, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
 import { isReady } from '@/lib/guide';
@@ -12,7 +13,7 @@ import { areaHref } from '@/lib/areas';
 import { gemName, rowsFor, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
 import { Named } from './preview';
-import { Check, SourceLink } from './ui';
+import { Check, HowTo, SourceLink } from './ui';
 
 /** Level and bosses of each campaign area. */
 const LEVELS = new Map((AREAS as [number, number, string, string[]][]).map(([, level, name, bosses]) => [name, { level, bosses }]));
@@ -21,17 +22,29 @@ const LEVELS = new Map((AREAS as [number, number, string, string[]][]).map(([, l
 export function WhereLine({ where }: { where?: Where }) {
   return where ? (
     <span className="where">
-      <b>{where.area ?? 'Where'}:</b> {where.text} {where.map && <><SourceLink source={where.map} /> · </>}<SourceLink source={where.source} />
+      <b>{where.area ?? 'Where'}:</b> <Named>{where.text}</Named> {where.map && <><SourceLink source={where.map} /> · </>}<SourceLink source={where.source} />
     </span>
   ) : null;
 }
 
+/** The area of a task, a landmark, and the steps. Without steps it falls back to the one-line text. */
+function Directions({ id, where, open }: { id: string; where?: Where; open?: boolean }) {
+  if (!where || !HOW[id]) return <WhereLine where={where} />;
+  const { area, source } = where;
+  return (
+    <>
+      <span className="where">{area && <><b>Where:</b> <Link href={areaHref(area)}>{area}</Link> · </>}<SourceLink source={source} /></span>
+      <HowTo steps={HOW[id]} open={open} />
+    </>
+  );
+}
+
 /** Where a checklist item is, and which reward the build takes there. */
-export function TaskLine({ id, buildId }: { id: string; buildId?: string }) {
+export function TaskLine({ id, buildId, open }: { id: string; buildId?: string; open?: boolean }) {
   const picks = buildId ? PICKS[buildId] : undefined;
   return (
     <>
-      <WhereLine where={TASKS[id]} />
+      <Directions id={id} where={TASKS[id]} open={open} />
       {picks?.of[id] && <span className="where"><b>Pick:</b> {picks.of[id][0]}. <SourceLink source={picks.of[id][2] ?? picks.source} /></span>}
     </>
   );
@@ -66,7 +79,7 @@ type Ticks = { checks: Record<string, 1>; toggle: (id: string, on: boolean) => v
 
 /** Free uncut gems as a checklist. */
 function FreeGemList({ gems, checks, toggle }: Ticks & { gems: FreeGem[] }) {
-  return <ul className="todo">{gems.map((gem) => <Check key={gem.id} id={gem.id} checks={checks} toggle={toggle}>{gemName(gem)}<WhereLine where={gem} /></Check>)}</ul>;
+  return <ul className="todo">{gems.map((gem) => <Check key={gem.id} id={gem.id} checks={checks} toggle={toggle} more={<Directions id={gem.id} where={gem} />}>{gemName(gem)}</Check>)}</ul>;
 }
 
 /** What to cut, free gems, spares and missing items for one act. The Now tab passes `now`: only open gems you are strong enough for. */
@@ -111,8 +124,8 @@ export function RouteMap({ act, open }: { act: ActId; open?: boolean }) {
           return (
             <li key={area} className={side ? 'side' : undefined}>
               <b><Link href={areaHref(area)}>{area}</Link></b> <span className="muted">level {level}{wp && ' · waypoint'}</span>
-              <div>{how}</div>
-              {LOOK[area] && <div><b>Look for:</b> {LOOK[area]}</div>}
+              <div><Named>{how}</Named></div>
+              {LOOK[area] && <div><b>Look for:</b> <Named>{LOOK[area]}</Named></div>}
               {bosses.length > 0 && <div className="muted">Boss: {bosses.join(', ')}</div>}
               {get.length > 0 && <div className="get">Get: {get.join(' · ')}</div>}
             </li>

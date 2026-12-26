@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AreaTicks } from '@/components/areas';
 import { Crumbs } from '@/components/crumbs';
+import { Named, PreviewHint } from '@/components/preview';
 import { SourceLink } from '@/components/ui';
 import { RESEARCHED } from '@/data/activities';
 import { ACTS } from '@/data/campaign';
@@ -42,8 +43,8 @@ export default async function AreaPage({ params }: Props) {
       <header className="intro">
         <h1>{name}</h1>
         <p className="muted">{level === 0 ? 'Town' : level ? `Level ${level}` : 'Endgame'}{stop?.wp && ' · waypoint'}{stop?.side && ' · side area'}</p>
-        {stop && <p><b>How to get there:</b> {stop.how} <span className="small"><SourceLink source={route!.source} /></span></p>}
-        {LOOK[name] && <p><b>Look for:</b> {LOOK[name]} <span className="small"><SourceLink source={LOOK_SOURCE} /></span></p>}
+        {stop && <p><b>How to get there:</b> <Named>{stop.how}</Named> <span className="small"><SourceLink source={route!.source} /></span></p>}
+        {LOOK[name] && <p><b>Look for:</b> <Named>{LOOK[name]}</Named> <span className="small"><SourceLink source={LOOK_SOURCE} /></span></p>}
       </header>
       {near.length > 0 && (
         <>
@@ -51,6 +52,7 @@ export default async function AreaPage({ params }: Props) {
           <div className="nearby">{near.map((a) => <Link key={a.name} href={areaHref(a.name)}>{a.name} <span className="muted small">{a.level === 0 ? 'town' : a.side ? `side area · ${a.level}` : a.level}</span></Link>)}</div>
         </>
       )}
+      <p className="muted small after"><PreviewHint /></p>
       <div className="progress-dependent"><AreaTicks area={name} /></div>
       {people.length > 0 && (
         <section className="zone">
@@ -61,7 +63,7 @@ export default async function AreaPage({ params }: Props) {
         </section>
       )}
       {!items.length && !people.length && <p className="section">Nothing listed here yet.</p>}
-      {act !== 'maps' && level !== 0 && !RESEARCHED.everything.includes(act) && <p className="note">Still being filled in: hidden places, named enemies and chests of {actName} come next.</p>}
+      {act !== 'maps' && level !== 0 && !RESEARCHED.everything.includes(act) && <p className="note">Still being filled in: {RESEARCHED.secrets.includes(act) ? 'more named enemies' : 'more hidden places, named enemies'} and chests of {actName} come next.</p>}
       {RESEARCHED.secrets.includes(act) && level !== 0 && !items.some(({ secret }) => secret) && <p className="note">No hidden place found here in a current source.</p>}
       {next && <p className="section">All done? Go on to <Link href={areaHref(next.area)}>{next.area}</Link>.</p>}
     </main>

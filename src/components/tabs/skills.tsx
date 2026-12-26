@@ -1,11 +1,12 @@
 'use client';
 // "Skills" tab: gems, supports, spirit order and ascendancy table.
+import { TRIAL_STEPS } from '@/data/how';
 import { SUP } from '@/data/supports';
 import { lockOf } from '@/lib/guide';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
 import { WhereFor } from '../where';
-import { SetBadge, SideNote, SourceLine, StagePicker } from '../ui';
+import { HowTo, SetBadge, SideNote, SourceLine, StagePicker } from '../ui';
 
 // Orb needed for each socket; the first two are free.
 const ORBS = ['', '', 'Lesser', 'Greater', 'Perfect'];
@@ -56,7 +57,7 @@ export function SkillsTab() {
           <div className="scroll">
             <table>
               <thead><tr><th>#</th><th>Where</th><th>Take</th><th>Why</th></tr></thead>
-              <tbody>{build.asc.map((row) => <tr key={row[0]}>{row.map((cell) => <td key={cell}><Named>{cell}</Named></td>)}</tr>)}</tbody>
+              <tbody>{build.asc.map((row, i) => <tr key={row[0]}>{row.map((cell, column) => <td key={cell}><Named>{cell}</Named>{column === 1 && <HowTo steps={TRIAL_STEPS[i]} />}</td>)}</tr>)}</tbody>
             </table>
           </div>
           {Object.entries(build.ascNotes ?? {}).map(([row, note]) => <SideNote key={row} note={note} />)}

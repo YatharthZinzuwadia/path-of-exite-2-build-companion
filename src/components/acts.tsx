@@ -29,7 +29,7 @@ export function Acts({ checks, toggle, current, milestones, buildId }: ActsProps
             <header><h2>{act.name}</h2><span className="muted">lv {act.lv[0]}–{act.lv[1]}</span></header>
             <p className="muted before">{act.hub} · Boss: {act.boss}</p>
             <ul className="todo">
-              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle}>{task}<small>{reward}</small><TaskLine id={id} buildId={buildId} /></Check>)}
+              {act.items.map(([id, task, reward]) => <Check key={id} id={id} checks={checks} toggle={toggle} more={<TaskLine id={id} buildId={buildId} />}>{task}<small>{reward}</small></Check>)}
             </ul>
             <RouteMap act={act.id} open={i === current} />
             {milestones && <Milestones lines={milestones[act.id]} />}

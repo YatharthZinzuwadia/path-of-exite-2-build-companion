@@ -2,6 +2,7 @@
 import AREAS from '../data/areas.json' with { type: 'json' };
 import { ACTIVITIES, LINKS } from '../data/activities.ts';
 import { ACTS } from '../data/campaign.ts';
+import { HOW } from '../data/how.ts';
 import { FREE_GEMS, ROUTE, TASKS } from '../data/where.ts';
 import type { ActId, Activity, Source } from './types.ts';
 import { gemName } from './where.ts';
@@ -35,11 +36,11 @@ const shortName = (task: string, area: string) => task.replace(/ \(([^)]+)\)$/, 
 export function builtIn(name: string): Activity[] {
   const area = AREA_LIST.find((a) => a.name === name)!;
   const tasks: Activity[] = ACTS.flatMap(({ items }) => items).filter(([id]) => TASKS[id]?.area === name).map(([id, task, reward]) => (
-    { id, area: name, name: shortName(task, name), kind: 'quest', steps: [TASKS[id].text], get: reward, sources: [TASKS[id].source] }));
+    { id, area: name, name: shortName(task, name), kind: 'quest', steps: HOW[id] ?? [TASKS[id].text], get: reward, sources: [TASKS[id].source] }));
   const gems: Activity[] = (FREE_GEMS[area.act] ?? []).filter((gem) => gem.area === name).map((gem) => (
-    { id: gem.id, area: name, name: gem.text.split(/[.,]/)[0], kind: 'gem', steps: [gem.text], get: gemName(gem), sources: [gem.source] }));
+    { id: gem.id, area: name, name: gem.text.split(/[.,]/)[0], kind: 'gem', steps: HOW[gem.id] ?? [gem.text], get: gemName(gem), sources: [gem.source] }));
   // "The Devourer" is already covered by the free gem "Kill the Devourer".
-  const told = [...tasks, ...gems].map((item) => `${item.name} ${item.steps[0]}`.toLowerCase()).join(' ');
+  const told = [...tasks, ...gems].map((item) => `${item.name} ${item.steps.join(' ')}`.toLowerCase()).join(' ');
   const bosses: Activity[] = area.bosses.filter((boss) => !told.includes(boss.toLowerCase().replace(/^the /, '').replace(/,.*/, ''))).map((boss) => (
     { id: bossId(boss), area: name, name: boss, kind: 'boss', steps: ['Kill it.'], sources: [AREA_DATA] }));
   return [...tasks, ...gems, ...bosses];

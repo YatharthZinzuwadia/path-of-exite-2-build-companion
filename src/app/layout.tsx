@@ -3,6 +3,7 @@ import { Barlow, Barlow_Condensed } from 'next/font/google';
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { PreviewProvider } from '@/components/preview';
 import { Restored, SaveState } from '@/components/save-state';
 import { STORAGE_KEY } from '@/lib/progress';
 import { CHECKED, LEAGUE, PATCH, SITE_NAME, SITE_URL } from '@/lib/site';
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/areas">Areas</Link>
           <Link href="/progress">Progress</Link>
         </nav>
-        {children}
+        <PreviewProvider>{children}</PreviewProvider>
         <footer className="wrap muted">
           Patch {PATCH} · {LEAGUE} · checked {CHECKED} · <SaveState /> · This product isn’t affiliated with or endorsed by Grinding Gear Games in any way.
         </footer>

@@ -2,14 +2,14 @@
 // A name or id without an entry is not verified yet, so the pages show nothing for it.
 import type { ActId, Advice, FreeGem, Reward, Source, Stop, Where } from '../lib/types.ts';
 
-const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
-const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/', 'Act 1 guide, 12 Dec'];
+export const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
+export const ACT1: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-1/', 'Act 1 guide, 12 Dec'];
 const ACT1_DATA: Source = ['https://poe2db.tw/us/Act_1', 'Act 1 game data'];
-const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
-const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
-const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
-const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
-const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
+export const ACT2: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-2/', 'Act 2 guide, 12 Dec'];
+export const ACT3: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-3/', 'Act 3 guide, Dec 2026'];
+export const ACT4: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-4/', 'Act 4 guide, Dec 2026'];
+export const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
+export const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
 const ENDGAME: Source = ['https://conquestcapped.com/guides/path-of-exile-2/endgame/', 'Endgame guide, 12 Dec'];
 const ARBITER: Source = ['https://conquestcapped.com/guides/path-of-exile-2/arbiter-of-ash/', 'Arbiter guide, 12 Dec'];
 const ASCENDANCY: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ascendancy-points-guide/', 'Ascendancy guide, 10 Dec'];
@@ -92,7 +92,7 @@ export const TASKS: Record<string, Where> = {
   a3f: { area: 'The Temple of Chaos', text: 'Kill Xyclucian in the Chimeral Wetlands and take the Chimeral Inscribed Ultimatum. Use it in the Temple of Chaos, next to the Wetlands.', source: ACT3 },
   a4a: { area: "Journey's End", text: 'Kill Captain Hartlin and bring the Verisium to Dannig for spikes. Free Freya at the Karui totems, kill Omniphobia, then talk to Tujen in town.', source: ACT4 },
   a4b: { area: 'Halls of the Dead', text: 'Kill Yama the White. Take the Silver Coin into the Trial of the Ancestors and give it to Navali.', source: ACT4 },
-  a4c: { area: 'Eye of Hinekora', text: 'First kill Diamora in the Singing Caverns and free Matiki from the cage. The cage can be on another island in some runs. Then pass the three tests here and enter the Silent Hall, behind a checkpoint near the end.', source: ACT4 },
+  a4c: { area: 'Eye of Hinekora', text: 'First free Matiki from a cage near one of the island bosses. Then pass the three tests here and enter the Silent Hall, behind a checkpoint near the end.', source: ACT4 },
   a4d: { area: 'Halls of the Dead', text: 'The tests of Tawhoa, Tasalio and Ngamahu. You can change the reward later on the Passive Skill screen.', source: ACT4 },
   a4e: { area: 'Isle of Kin', text: 'Kill the Blind Beast, then drink the Sulphite Potion.', source: ACT4 },
   a4f: { area: 'Whakapanu Island', text: 'Bring the Shark Fin to Kaimana on the dock in town.', source: ACT4 },
@@ -261,7 +261,7 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'Abandoned Prison', wp: true, how: 'By boat.' },
     { area: 'Solitary Confinement', wp: true, how: 'After the Abandoned Prison.' },
     { area: 'Whakapanu Island', wp: true, how: 'By boat.' },
-    { area: 'Singing Caverns', wp: true, how: 'After Whakapanu Island. Kill Diamora, free Matiki, then talk to Matiki on the ship: that opens the Eye of Hinekora.' },
+    { area: 'Singing Caverns', wp: true, how: 'After Whakapanu Island. Look for Matiki’s cage near the island bosses. Matiki on the ship opens the Eye of Hinekora.' },
     { area: 'Shrike Island', wp: true, how: 'By boat.' },
     { area: 'Eye of Hinekora', wp: true, how: 'By boat, once Matiki is on the ship.' },
     { area: 'Halls of the Dead', wp: true, how: 'After the Eye of Hinekora.' },
