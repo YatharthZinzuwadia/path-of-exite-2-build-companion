@@ -291,6 +291,17 @@ th{font:600 14px var(--display);color:var(--muted)}
 .nearby a{padding:7px 12px;background:var(--raise);border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none;font:600 15px var(--display)}
 .nearby a:hover{border-color:var(--accent)}
 
+/* Found it tab: search box with its matches, then every kind with its verdict */
+.found-find{display:grid;gap:6px;margin-bottom:12px}
+.found-find label{font:600 19px var(--display)}
+.found-find input{width:100%;font-size:17px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.found-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.found-list button,.found-kinds button{width:100%;min-height:44px;text-align:left;background:var(--panel)}
+.found-kinds button{display:flex;gap:10px;align-items:center;height:100%}
+.found-kinds .count{color:var(--muted);font-size:14px}
+.found-kinds .own .count,.found-kinds .use .count{color:var(--good)}
+.found-kinds .until .count{color:var(--accent)}
+
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}
 .intro p{margin:6px 0 10px}

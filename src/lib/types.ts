@@ -62,6 +62,69 @@ export type Activity = {
   sources: Source[];
 };
 
+/** The best place to farm one thing. */
+export type Farm = {
+  /** What you are after: levels, gold, uncut gems... */
+  goal: string;
+  /** Leave out when it works everywhere. */
+  area?: string;
+  /** Character levels where it is worth the time. */
+  levels: [from: number, to: number];
+  steps: string[];
+  get: string;
+  /** Pays one time per character. */
+  once?: true;
+  danger?: string;
+  /** What is not confirmed, when only one page says it or we worked it out. */
+  unsure?: string;
+  sources: Source[];
+};
+/** Farming in one act, or in one stretch of map levels. */
+export type FarmPhase = {
+  act: ActId;
+  name: string;
+  from: number;
+  to: number;
+  /** The one order for this phase: farm here, or move on. */
+  order: string;
+  why: string;
+  leaveAt?: number;
+  source: Source;
+  farms: Farm[];
+};
+
+/** Skills for one kind of weapon, for a stretch of levels. Gem levels and needs come from the preview cards. */
+export type WeaponTier = {
+  from: number;
+  to: number;
+  /** In the order to buy them: a spare uncut gem goes to the first one you lack. on = held in the other weapon set. */
+  slots: { s: string; sup: string[]; why: string; set?: WeaponSet; on?: string }[];
+  packs: Step[];
+  bosses: Step[];
+};
+/** What one build does with one kind of weapon, off-hand or armour it finds. */
+export type ItemPlan = {
+  /** The game's name of the kind, as in items.json. */
+  type: string;
+  /** own = the build's normal weapon, use = as good, until = only up to that level, no = don't spend gems on it. */
+  verdict: 'own' | 'use' | 'until' | 'no';
+  until?: number;
+  /** The order, in one sentence. */
+  call: string;
+  why: string;
+  /** Empty for things that change no skills, such as most armour. */
+  tiers: WeaponTier[];
+  /** Stats to look for on it, best first. */
+  stats?: string[];
+  keeps?: string;
+  stops?: string;
+  /** Items with a name that need their own order. */
+  named?: { name: string; text: string; source: Source }[];
+  /** What we worked out from the game data, because no guide says it. */
+  derived?: string;
+  sources: Source[];
+};
+
 export type Build = {
   id: string;
   slug: string;

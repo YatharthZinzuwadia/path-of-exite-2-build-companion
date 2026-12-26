@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import { PassiveList } from '@/components/passive-list';
 import { CampaignTab } from '@/components/tabs/campaign';
 import { FightTab } from '@/components/tabs/fight';
+import { FoundTab } from '@/components/tabs/found';
 import { GearTab } from '@/components/tabs/gear';
 import { LootTab } from '@/components/tabs/loot';
 import { SkillsTab } from '@/components/tabs/skills';
@@ -18,7 +19,7 @@ type Props = PageProps<'/builds/[build]/[tab]'>;
 type OwnPageTab = Exclude<TabId, 'now' | 'verdict'>;
 
 const CONTENT: Record<OwnPageTab, ComponentType> = {
-  tree: TreeTab, skills: SkillsTab, gear: GearTab, loot: LootTab, campaign: CampaignTab, fight: FightTab,
+  tree: TreeTab, skills: SkillsTab, gear: GearTab, found: FoundTab, loot: LootTab, campaign: CampaignTab, fight: FightTab,
 };
 
 export const dynamicParams = false;

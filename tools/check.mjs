@@ -7,6 +7,9 @@ import { BASES, MISSING, ORBS, SORT, REMNANT_ORDERS, SPARE, UNLOCKS } from '../s
 import { FREE_GEMS, ITEMS, LOOK, PICKS, REMNANTS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { ACTIVITIES, LINKS } from '../src/data/activities.ts';
 import { AREA_NOTES } from '../src/data/area-notes.ts';
+import { FARMING } from '../src/data/farming.ts';
+import { ITEM_PLANS } from '../src/data/item-plans.ts';
+import { gemWorksWith } from '../src/lib/items.ts';
 import { HOW, THINGS } from '../src/data/how.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
@@ -132,6 +135,43 @@ for (const { id, area, name, steps, sources } of activities) {
 }
 for (const name of [...Object.keys(REMNANTS), ...Object.keys(AREA_NOTES)]) need(areas.has(name), `where.ts or area-notes.ts: unknown area "${name}"`);
 for (const name of LINKS.flat()) need(areas.has(name), `LINKS: unknown area "${name}"`);
+
+// Farming: real areas and sources.
+for (const { name, source, farms } of FARMING) {
+  need(source[0].startsWith('https://'), `FARMING ${name}: no linked source`);
+  need(unique(farms.map(({ goal }) => goal)), `FARMING ${name}: a goal is listed twice`);
+  for (const { goal, area, steps, sources } of farms) {
+    need(!area || areas.has(area), `FARMING ${name}: unknown area "${area}"`);
+    need(steps.length > 0 && sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `FARMING ${name}: "${goal}" lacks steps or a source`);
+  }
+}
+
+// Plans for found items: real kinds, gems that work with them, and levels without overlaps.
+const kinds = new Set(json('items.json').map(([kind]) => kind));
+const itemNames = new Set(json('items.json').map(([, name]) => name));
+for (const [id, plans] of Object.entries(ITEM_PLANS)) {
+  const cards = json(`previews/${id}.json`);
+  need(unique(plans.map(({ type }) => type)), `ITEM_PLANS ${id}: a kind is listed twice`);
+  // Every kind needs an answer, so that a search never ends in nothing.
+  for (const kind of kinds) need(plans.some(({ type }) => type === kind), `ITEM_PLANS ${id}: no plan for "${kind}"`);
+  for (const { type, verdict, until, tiers, named = [], sources } of plans) {
+    const where = `ITEM_PLANS ${id} ${type}`;
+    need(kinds.has(type), `${where}: unknown kind`);
+    need((verdict === 'until') === Boolean(until), `${where}: "until" needs a level, and only there`);
+    need([...sources, ...named.map((n) => n.source)].every(([url]) => url.startsWith('https://')) && sources.length > 0, `${where}: no linked source`);
+    for (const { name } of named) need(itemNames.has(name), `${where}: unknown item "${name}"`);
+    tiers.forEach(({ from, to, slots }, i) => {
+      need(from <= to && (i === 0 || from > tiers[i - 1].to), `${where}: levels ${from} to ${to} overlap`);
+      for (const { s, sup, on } of slots) {
+        need(cards[s]?.kind === 'gem', `${where}: no gem card for "${s}". Run tools/previews.py`);
+        need(gemWorksWith(cards[s]?.weapon, on ?? type), `${where}: ${s} needs ${cards[s]?.weapon}`);
+        // A gem you can't use yet at the end of the range is a mistake.
+        need((cards[s]?.levels?.[(cards[s].tier ?? 1) - 1] ?? 1) <= to, `${where}: ${s} unlocks after level ${to}`);
+        for (const support of sup) need(support in SUP && support in cards, `${where}: support "${support}" is unknown or has no card`);
+      }
+    });
+  }
+}
 
 // Steps belong to a checklist item or free gem, and every checklist item has them unless it is a choice (e9).
 for (const id of Object.keys(HOW)) need(ids.includes(id) || freeGems.some((gem) => gem.id === id), `HOW: unknown id "${id}"`);

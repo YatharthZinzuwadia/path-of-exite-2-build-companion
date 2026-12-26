@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Writes src/data/previews/<build>.json, the text of the in-game style preview cards, and src/data/areas.json.
+"""Writes src/data/previews/<build>.json, the text of the in-game style preview cards, src/data/areas.json and
+src/data/items.json (every weapon, off-hand and armour piece by name).
 
 Covers every gem, support, unique, base, rune and ascendancy passive that a build guide names.
 The wording comes from Path of Building's own data files and stat describer, never typed by hand.
@@ -227,7 +228,7 @@ def unique_card(text, bases):
 
 def rune_card(name, slots):
     return {'kind': 'rune', 'name': name, 'type': 'Rune',
-            'sections': [{'title': slot.capitalize(), 'lines': [clean(x) for x in items(mod)]} for slot, mod in slots.items()]}
+            'sections': [{'title': slot.capitalize(), 'lines': [clean(x) for x in items(mod)]} for slot, mod in sorted(slots.items())]}
 
 
 def write(name, cards):
@@ -285,6 +286,29 @@ def campaign_areas():
     return sorted(areas.values(), key=lambda a: (a[0], a[1], a[2]))
 
 
+# Found in a hand, or worn. The armour slots are grouped by what they protect with.
+HELD = {'Bow', 'Buckler', 'Claw', 'Crest Shield', 'Crossbow', 'Dagger', 'Flail', 'Focus', 'One Hand Axe', 'One Hand Mace', 'One Hand Sword', 'Quarterstaff',
+        'Quiver', 'Sceptre', 'Spear', 'Staff', 'Talisman', 'Targe', 'Tower Shield', 'Two Hand Axe', 'Two Hand Mace', 'Two Hand Sword', 'Wand'}
+WORN = {'Helmet', 'Body Armour', 'Gloves', 'Boots'}
+
+
+def item_names(bases, uniques):
+    """[kind, name, base of a unique or '', level, [str, dex, int], armour slot or ''] of everything to hold or wear."""
+    def row(name, base, base_name='', level=None):
+        worn = base.type in WORN
+        return [base.subType.replace('/', ' + ') if worn else base.type, name, base_name, level or int(base.req.level or 1),
+                [int(base.req[key] or 0) for key in ('str', 'dex', 'int')], base.type if worn else '']
+
+    kept = {name: base for name, base in bases.items() if base.type in HELD or (base.type in WORN and base.subType)}
+    rows = [row(name, base) for name, base in kept.items()]
+    for name, block in uniques.items():
+        base_name = block.strip().split('\n')[1].strip()
+        if base_name in kept:
+            level = re.search(r'^(?:LevelReq|Requires Level):? (\d+)$', block, re.M)
+            rows.append(row(name, kept[base_name], base_name, level and int(level[1])))
+    return sorted(rows, key=lambda r: (r[5] != '', r[0], r[5], not r[2], r[3], r[1]))
+
+
 # The basic attack has one entry per kind of mace. The guides use the two-handed one.
 SKIP_VARIANTS = {'PlayerDefault1HMace', 'PlayerDefaultMaceMace'}
 
@@ -307,7 +331,7 @@ LUA = LuaRuntime(unpack_returned_tuples=True)
 
 def main():
     guides = json.loads(subprocess.run(
-        ['node', '--input-type=module', '-e', f"import {{ BUILDS }} from '{(ROOT / 'src/data/builds/index.ts').as_uri()}'; console.log(JSON.stringify(BUILDS))"],
+        ['node', '--input-type=module', '-e', f"import {{ BUILDS }} from '{(ROOT / 'src/data/builds/index.ts').as_uri()}'; import {{ ITEM_PLANS }} from '{(ROOT / 'src/data/item-plans.ts').as_uri()}'; console.log(JSON.stringify(BUILDS.map((b) => ({{ ...b, items: ITEM_PLANS[b.id] ?? [] }}))))"],
         capture_output=True, text=True, check=True, encoding='utf-8').stdout)
     tree = json.loads((ROOT / 'src/data/tree.json').read_text(encoding='utf-8'))['n']
     classes = json.loads((ROOT / 'src/data/classes.json').read_text(encoding='utf-8'))
@@ -331,17 +355,20 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     (OUT.parent / 'areas.json').write_text(json.dumps(campaign_areas(), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    (OUT.parent / 'items.json').write_text(json.dumps(item_names(bases, uniques), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     mods = LUA.globals().LoadModule('Data/ModItem')
     essences = {e.name: essence_card(e, mods) for _, e in sorted(LUA.globals().LoadModule('Data/Essence').items()) if e.name in ESSENCES}
     write('essences', essences)
     for guide in guides:
         cards, missing = {}, []
-        for name in guide['skills']:
+        # Gems for other weapons and shields get their cards too.
+        extra = [slot for plan in guide['items'] for tier in plan['tiers'] for slot in tier['slots']]
+        for name in dict.fromkeys([*guide['skills'], *(slot['s'] for slot in extra)]):
             if name in gems:
                 cards[name] = gem_card(gems[name])
             else:
                 missing.append(name)
-        for name in dict.fromkeys(s for stage in guide['loadout'].values() for slot in stage for s in slot['sup']):
+        for name in dict.fromkeys(s for slot in [*(slot for stage in guide['loadout'].values() for slot in stage), *extra] for s in slot['sup']):
             if name in supports:
                 cards[name] = gem_card(supports[name])
             else:

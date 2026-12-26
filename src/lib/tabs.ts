@@ -4,6 +4,7 @@ export const TABS = [
   { id: 'tree', label: 'Tree', title: 'passive tree order' },
   { id: 'skills', label: 'Skills', title: 'skill gems and supports' },
   { id: 'gear', label: 'Gear', title: 'gear and uniques' },
+  { id: 'found', label: 'Found it', title: 'what to do with a weapon or armour you found' },
   { id: 'loot', label: 'Loot', title: 'spare items, orbs and selling' },
   { id: 'campaign', label: 'Campaign', title: 'campaign checklist' },
   { id: 'fight', label: 'Fight', title: 'rotations and boss fights' },
