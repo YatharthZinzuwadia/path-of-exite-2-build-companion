@@ -5,6 +5,7 @@ import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
 import { ANSWERS, FACTS } from '../src/data/compare.ts';
 import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES, UNLOCKS } from '../src/data/loot.ts';
 import { FREE_GEMS, ITEMS, LOOK, PICKS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
+import { NOTHING_FOUND, SECRETS } from '../src/data/secrets.ts';
 import { SUP } from '../src/data/supports.ts';
 
 const json = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -115,8 +116,19 @@ for (const area of Object.keys(LOOK)) need(areas.has(area), `where.ts: unknown a
 const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, SUPPLIES, UNLOCKS, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT.campaign, ...SORT.maps];
 for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
+// Secrets: real campaign areas, steps to follow, linked sources, and ids no other tick uses.
+const secrets = Object.entries(SECRETS).flatMap(([act, list]) => list.map((secret) => ({ ...secret, act })));
+need(unique([...ids, ...freeGems.map((gem) => gem.id), ...secrets.map(({ id }) => id)]), 'SECRETS: duplicate id');
+for (const { id, act, area, steps, sources } of secrets) {
+  need(act === 'maps' || areas.has(area), `SECRETS: ${id} has unknown area "${area}"`);
+  need(/^s-[a-z0-9-]+$/.test(id), `SECRETS: id "${id}" should look like s-1-name`);
+  need(steps.length > 0, `SECRETS: ${id} has no steps`);
+  need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `SECRETS: ${id} has no linked source`);
+}
+for (const [act, list] of Object.entries(NOTHING_FOUND)) for (const area of list) need(act === 'maps' || (areas.has(area) && !secrets.some((secret) => secret.area === area)), `NOTHING_FOUND: "${area}" is unknown or has a secret`);
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${steps.join(' + ')} passive steps, ${ids.length} checklist items, ${classes.length} classes`);
+console.log(`OK: ${steps.join(' + ')} passive steps, ${ids.length} checklist items, ${secrets.length} secrets, ${classes.length} classes`);

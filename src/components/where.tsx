@@ -1,12 +1,15 @@
 'use client';
 // Where to find things, and what to do with them.
 import AREAS from '@/data/areas.json';
+import Link from 'next/link';
 import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
 import { CUTS, FREE_GEMS, LOOK, LOOK_SOURCE, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
+import { SECRETS } from '@/data/secrets';
 import { SUP } from '@/data/supports';
 import { isReady } from '@/lib/guide';
 import type { ActId, Advice, FreeGem, Where } from '@/lib/types';
+import { areaId } from '@/lib/secrets';
 import { gemName, rowsFor, whereOf } from '@/lib/where';
 import { useBuild } from './build-context';
 import { Named } from './preview';
@@ -106,6 +109,7 @@ export function RouteMap({ act, open }: { act: ActId; open?: boolean }) {
         {route.stops.map(({ area, side, wp, how }) => {
           const { level, bosses } = LEVELS.get(area)!;
           const get = [...tasks.filter(([id]) => TASKS[id]?.area === area).map(([, , reward]) => reward), ...(FREE_GEMS[act] ?? []).filter((gem) => gem.area === area).map(gemName)];
+          const secrets = (SECRETS[act] ?? []).filter((secret) => secret.area === area).length;
           return (
             <li key={area} className={side ? 'side' : undefined}>
               <b>{area}</b> <span className="muted">level {level}{wp && ' · waypoint'}</span>
@@ -113,6 +117,7 @@ export function RouteMap({ act, open }: { act: ActId; open?: boolean }) {
               {LOOK[area] && <div><b>Look for:</b> {LOOK[area]}</div>}
               {bosses.length > 0 && <div className="muted">Boss: {bosses.join(', ')}</div>}
               {get.length > 0 && <div className="get">Get: {get.join(' · ')}</div>}
+              {secrets > 0 && <Link href={`/secrets#${areaId(area)}`}>{secrets} {secrets > 1 ? 'secrets' : 'secret'} here</Link>}
             </li>
           );
         })}

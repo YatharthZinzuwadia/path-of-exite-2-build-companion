@@ -233,6 +233,27 @@ th{font:600 14px var(--display);color:var(--muted)}
 .route b{font:600 16px var(--display)}
 .route .get{color:var(--good)}
 
+/* Secrets page: search box, act filter, then one block per area */
+.find{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.find input[type=search]{width:100%;font-size:17px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.zone{margin-top:20px;scroll-margin-top:120px}
+.zone h2{font-size:22px;margin-bottom:8px}
+.zone h2 .muted{font:400 14px var(--body)}
+.secret summary{cursor:pointer;list-style:none}
+.secret summary::-webkit-details-marker{display:none}
+.secret h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.secret h3 .badge{color:var(--muted)}
+.secret p{margin:5px 0 0;font-size:14px}
+.secret .label{color:var(--accent);font-weight:600}
+.secret .get{color:var(--good)}
+.secret .open::before{content:'Show steps'} .secret[open] .open::before{content:'Hide steps'}
+.secret .chips{margin-top:7px}
+.secret .open{display:block;margin-top:6px;color:var(--accent);font-size:13px}
+.secret .steps{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.secret .steps li::marker{color:var(--accent);font-weight:700}
+.secret.done summary{opacity:.5}
+.secret .warn{color:var(--bad)}
+
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}
 .intro p{margin:6px 0 10px}
@@ -263,10 +284,10 @@ button:disabled{opacity:.5;cursor:default}
 
 /* Phones: tighter spacing, header scrolls away. */
 @media (max-width:620px){
-  /* Logo, name and all three links stay on one line. */
-  .site{gap:4px 9px;font-size:15px}
-  .site .site-name{gap:5px;font-size:15.5px}
-  .site img{width:26px;height:26px}
+  .site{justify-content:space-between}
+  .site .site-name{width:100%} /* the links take a line of their own */
+  .find{position:static}
+  .zone{scroll-margin-top:12px}
   .b-name{font-size:16px} .build .pick{position:static;align-self:flex-start;margin-top:3px}
   .build[aria-current]{order:-1} /* the row scrolls sideways here, so the open build comes first */
   .lvl-btns button{padding:2px 7px}
