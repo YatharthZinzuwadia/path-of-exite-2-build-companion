@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AreaTicks } from '@/components/areas';
 import { Crumbs } from '@/components/crumbs';
+import { FarmHere } from '@/components/farming';
 import { Named, PreviewHint } from '@/components/preview';
 import { SourceLine, SourceLink, Steps } from '@/components/ui';
 import { AREA_NOTES } from '@/data/area-notes';
@@ -61,6 +62,7 @@ export default async function AreaPage({ params }: Props) {
       )}
       <p className="muted small after"><PreviewHint /></p>
       <div className="progress-dependent"><AreaTicks area={name} /></div>
+      <FarmHere area={name} />
       {note?.packs && (
         <section className="zone">
           <h2>Blue and yellow enemies</h2>

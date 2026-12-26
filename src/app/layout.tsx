@@ -36,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link href="/#classes">Classes</Link>
           <Link href="/campaign">Campaign</Link>
           <Link href="/areas">Areas</Link>
+          <Link href="/farming">Farming</Link>
           <Link href="/progress">Progress</Link>
         </nav>
         <PreviewProvider>{children}</PreviewProvider>

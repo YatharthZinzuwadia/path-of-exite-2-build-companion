@@ -7,7 +7,7 @@ import { TABS, tabHref } from '@/lib/tabs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    '/', '/campaign', '/areas',
+    '/', '/campaign', '/farming', '/areas',
     ...AREA_LIST.map((a) => areaHref(a.name)),
     // Only the picked build's Verdict is listed: the others point to it as their canonical page.
     ...BUILDS.flatMap((b) => TABS.filter((t) => t.id !== 'verdict' || b.pick).map((t) => tabHref(b.slug, t.id))),
