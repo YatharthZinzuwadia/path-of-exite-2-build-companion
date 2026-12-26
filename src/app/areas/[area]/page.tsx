@@ -56,7 +56,7 @@ export default async function AreaPage({ params }: Props) {
       )}
       {note?.way && (
         <section className="zone">
-          <h2>Way through</h2>
+          <h2>{level === 0 ? 'Getting around' : 'Way through'}</h2>
           <div className="card activity"><Steps steps={note.way} /><SourceLine sources={note.sources} /></div>
         </section>
       )}

@@ -15,10 +15,12 @@ const slug = (text: string) => text.toLowerCase().replace(/['’]/g, '').replace
 export const areaHref = (name: string) => `/areas/${slug(name)}`;
 export const bossId = (name: string) => `b-${slug(name)}`;
 
+/** In the game files, but no 1.0 source shows a way in (poexile.com/campaign, 24 Dec). */
+const NO_WAY_IN = ['Root Hollow', 'Library of Kamasa'];
+
 /** Areas in the order you reach them. One without a stop on the route follows its act's town or level. */
 export const AREA_LIST: Area[] = (() => {
-  // Root Hollow is in the game files, but nothing leads there in 1.0 (poexile.com/campaign, 24 Dec).
-  const campaign = (AREAS as [number, number, string, string[]][]).filter(([, , name]) => name !== 'Root Hollow').map(([act, level, name, bosses]) => {
+  const campaign = (AREAS as [number, number, string, string[]][]).filter(([, , name]) => !NO_WAY_IN.includes(name)).map(([act, level, name, bosses]) => {
     const id = `act${act}` as ActId;
     const stops = ROUTE[id]?.stops ?? [];
     const at = stops.findIndex(({ area }) => area === name);

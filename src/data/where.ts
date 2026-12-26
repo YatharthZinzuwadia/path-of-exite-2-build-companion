@@ -92,7 +92,7 @@ export const TASKS: Record<string, Where> = {
   a3b: { area: 'The Venom Crypts', text: 'The entrance is next to the Jungle Ruins waypoint. Bring the Corpse-snake Venom to Servi in town. You also get an Artificer’s Orb.', source: ACT3 },
   a3c: { area: "Jiquani's Machinarium", text: 'Put a Small Soul Core in the Stone Altar to open the hidden room. Kill Blackjaw, then right-click the Flame Core.', source: ACT3 },
   a3d: { area: 'The Azak Bog', text: 'Touch every effigy of the Flameskin Ritual first: it helps against her fire. Kill her, then right-click the Gemrot Skull.', source: ACT3 },
-  a3e: { area: 'Aggorat', text: 'Kill Vaal enemies until a Sacrificial Heart drops. Put it on the sacrifice altar and stab it.', source: ACT3 },
+  a3e: { area: 'Aggorat', text: 'Kill Vaal Goliaths until a Sacrificial Heart drops. Put it on the raised blood altar and click the dagger next to it.', source: ACT3 },
   a3f: { area: 'The Temple of Chaos', text: 'Kill Xyclucian in the Chimeral Wetlands and take the Chimeral Inscribed Ultimatum. Use it in the Temple of Chaos, next to the Wetlands.', source: ACT3 },
   a4a: { area: "Journey's End", text: 'Kill Captain Hartlin and bring the Verisium to Dannig for spikes. Free Freya at the Karui totems, kill Omniphobia, then talk to Tujen in town.', source: ACT4 },
   a4b: { area: 'Halls of the Dead', text: 'Kill Yama the White. Take the Silver Coin into the Trial of the Ancestors and give it to Navali.', source: ACT4 },
@@ -169,14 +169,14 @@ export const FREE_GEMS: Partial<Record<ActId, FreeGem[]>> = {
     { id: 'g1o', story: true, area: 'Ogham Manor', kind: 'support', text: 'Kill Count Geonor.', source: ACT1_DATA },
   ],
   act2: [
-    { id: 'g2a', area: 'Vastiri Outskirts', kind: 'skill', level: 5, text: 'Kill Rathbreaker, then talk to Zarka.', source: TIPS },
+    { id: 'g2a', story: true, area: 'Vastiri Outskirts', kind: 'skill', level: 5, text: 'Kill Rathbreaker, then talk to Zarka.', source: TIPS },
     { id: 'g2b', area: "Traitor's Passage", kind: 'skill', level: 6, text: 'Open the Bell Chest.', source: TIPS },
-    { id: 'g2c', area: 'The Halani Gates', kind: 'skill', level: 7, text: 'Kill Jamanra, the Risen King, then talk to Zarka.', source: TIPS },
-    { id: 'g2d', area: 'The Bone Pits', kind: 'support', level: 2, text: 'Take the Mastodon Tusks of Iktab and Ekbab. Bring them to Zarka.', source: TIPS },
+    { id: 'g2c', story: true, area: 'The Halani Gates', kind: 'skill', level: 7, text: 'Kill Jamanra, the Risen King, then talk to Zarka.', source: TIPS },
+    { id: 'g2d', story: true, area: 'The Bone Pits', kind: 'support', level: 2, text: 'Take the Mastodon Tusks of Iktab and Ekbab. Bring them to Zarka.', source: TIPS },
     { id: 'g2e', area: 'Mastodon Badlands', kind: 'support', text: 'Find the effigy at the Shrine of Bones.', source: TIPS },
     { id: 'g2f', area: 'The Lost City', kind: 'spirit', level: 6, text: 'Open the sarcophagus in the Golden Tomb. Scarabs ambush you.', source: TIPS },
-    { id: 'g2g', area: 'Buried Shrines', kind: 'support', level: 2, text: 'Kill Azarian. Bring the Essence of Water to Zarka.', source: TIPS },
-    { id: 'g2h', area: 'The Titan Grotto', kind: 'support', level: 2, text: 'Kill Zalmarath. Bring the Flame Ruby to Zarka.', source: TIPS },
+    { id: 'g2g', story: true, area: 'Buried Shrines', kind: 'support', level: 2, text: 'Kill Azarian. Bring the Essence of Water to Zarka.', source: TIPS },
+    { id: 'g2h', story: true, area: 'The Titan Grotto', kind: 'support', level: 2, text: 'Kill Zalmarath. Bring the Flame Ruby to Zarka.', source: TIPS },
     { id: 'g2i', area: 'Path of Mourning', kind: 'support', level: 2, text: 'Find the Hushed Urn.', source: TIPS },
     { id: 'g2j', area: 'Trial of the Sekhemas', kind: 'spirit', text: 'Kill Rattlecage for the first time.', source: TIPS },
   ],
@@ -353,6 +353,7 @@ export const LOOK: Record<string, string> = {
   'Domain of the Beast': 'Essence crystals line the way to the Beast.',
 };
 
+const TOWN2: Source = ['https://allthings.how/path-of-exile-2-ardura-caravan/', 'The caravan, 23 Dec'];
 const TOWN1: Source = ['https://allthings.how/path-of-exile-2-act-1-vendors/', 'Act 1 town, 22 Dec'];
 /** Who does what in each town. */
 export const VENDORS: Partial<Record<ActId, Advice[]>> = {
@@ -364,10 +365,10 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Varric', at: ['North-east of the big fire, once you free him.', TOWN1], text: 'Reforging Bench, after Forged in Blood.', source: LEAGUE },
   ],
   act2: [
-    { what: 'Shambrin', text: 'Weapons and armour.', source: ACT2 },
-    { what: 'Zarka', text: 'Flasks, jewellery, charms and caster weapons. Disenchants items into orb shards.', source: ACT2 },
-    { what: 'Risu', text: 'Gambling and the Currency Exchange, once you free her in the Mawdun Mine.', source: ACT2 },
-    { what: 'Sekhema Asala', text: 'Weapons and armour. Buy back what you sold by mistake.', source: ACT2 },
+    { what: 'Shambrin', at: ['Middle wagon.', TOWN2], text: 'Weapons and armour.', source: ACT2 },
+    { what: 'Zarka', at: ['Middle wagon.', TOWN2], text: 'Flasks, jewellery, charms and caster weapons. Disenchants items into orb shards.', source: ACT2 },
+    { what: 'Risu', at: ['In Sekhema Asala’s room.', TOWN2], text: 'Gambling and the Currency Exchange, once you free her in the Mawdun Mine.', source: ACT2 },
+    { what: 'Sekhema Asala', at: ['In the front wagon, next to the Desert Map.', TOWN2], text: 'Weapons and armour. Buy back what you sold by mistake.', source: ACT2 },
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: ACT2 },
   ],
   act3: [
