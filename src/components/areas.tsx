@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BUILDS } from '@/data/builds';
-import { RUMOURS } from '@/data/area-notes';
+import { MAP_BOSSES, RUMOURS } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK_TIPS } from '@/data/how';
 import { activitiesOf, AREA_LIST, areaHref, grouped, matches, neighbours, type Area } from '@/lib/areas';
@@ -151,6 +151,9 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         {tool === 'statues' && <StatueSolver />}
         {tool === 'rumours' && (
           <dl className="advice">{RUMOURS.map(([rumour, island, what]) => <div key={rumour}><dt>{rumour}</dt><dd><b>{island}.</b> {what}.</dd></div>)}</dl>
+        )}
+        {tool === 'bosses' && (
+          <details><summary>{MAP_BOSSES.length} maps from A to Z</summary><ul className="map-bosses">{MAP_BOSSES.map(([map, boss]) => <li key={map}><b>{map}:</b> {boss}</li>)}</ul></details>
         )}
         {get && <p className="get">Get: <Named>{get}</Named></p>}
         {worth && <p><b className={worth.yes ? 'good' : 'muted'}>{worth.yes ? 'Worth it' : 'Only for 100%'}:</b> {worth.why}</p>}

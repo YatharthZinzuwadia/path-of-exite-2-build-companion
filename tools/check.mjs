@@ -109,7 +109,7 @@ for (const fact of FACTS) need(fact.duel && fact.monk && fact.sources.length > 0
 need(unique(ANSWERS.map(([question]) => question)), 'ANSWERS: duplicate question');
 
 // Everything with a location must point to a real area, a real checklist item and a source.
-const areas = new Set(json('areas.json').map(([, , name]) => name));
+const areas = new Set(AREA_LIST.map(({ name }) => name));
 const freeGems = Object.values(FREE_GEMS).flat();
 for (const id of Object.keys(TASKS)) need(ids.includes(id), `TASKS: unknown checklist id "${id}"`);
 need(unique([...ids, ...freeGems.map((gem) => gem.id)]), 'FREE_GEMS: duplicate id');
@@ -120,11 +120,11 @@ const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, 
 for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
 // Activities: real areas, sources, and ids no other tick uses. An entry may replace a checklist item, gem or boss of its own area.
-const activities = Object.entries(ACTIVITIES).flatMap(([act, list]) => list.map((activity) => ({ ...activity, act })));
+const activities = Object.values(ACTIVITIES).flat();
 need(unique(activities.map(({ id }) => id)), 'ACTIVITIES: duplicate id');
 const known = new Map(AREA_LIST.flatMap(({ name }) => builtIn(name)).map((item) => [item.id, item.area]));
-for (const { id, act, area, name, steps, sources } of activities) {
-  need(act === 'maps' || areas.has(area), `ACTIVITIES: ${id} has unknown area "${area}"`);
+for (const { id, area, name, steps, sources } of activities) {
+  need(areas.has(area), `ACTIVITIES: ${id} has unknown area "${area}"`);
   need(known.get(id) === area || (!known.has(id) && /^x-[a-z0-9-]{1,60}$/.test(id)), `ACTIVITIES: id "${id}" should look like x-1-name, or be the id of what it replaces`);
   need(steps.length > 0, `ACTIVITIES: ${id} has no steps`);
   need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `ACTIVITIES: ${id} has no linked source`);

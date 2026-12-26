@@ -58,7 +58,7 @@ export const AREA_NOTES: Record<string, AreaNote> = {
   'Valley of the Titans': { way: ['Three paths lead off the open middle. At the end of each, climb the stairs under a carved titan and use the Ancient Seal. A checkpoint is at the foot.', 'Its portal takes you back to the middle.', 'After the third seal, go into the rock under the column of light, to The Titan Grotto.'], packs: ['Quake Golem', 'Skitter Golem', 'Walking Goliath', 'Dune Lurker', 'Desiccated Lich', 'Risen Maraketh', 'Mantis Rat'], sources: [guide('a-crown-of-stone', 'Valley of the Titans, 24 Dec')] },
   'The Titan Grotto': { way: ['Go past the giant sword, over the bridge and up the long curved stairs.', 'Touch the checkpoint below the Dais of Reckoning. Zalmarath is above it.'], packs: ['Black Strider', 'Sandflesh Warrior', 'Sandflesh Mage', 'Vril Apparition', 'Winged Horror', 'Terracotta Fanatic', 'Goliath'], sources: [guide('a-crown-of-stone', 'Valley of the Titans, 24 Dec')] },
   'The Ardura Caravan': { way: ['You always arrive on the rear wagon.', 'Got all three items from the Buried Shrines, The Bone Pits and The Titan Grotto? Give them to Zarka and take the Horn of the Vastiri. It needs a free space 4 wide and 2 high in your bag.', 'Open the Desert Map and click the yellow mark in the mountains, right of the Halani Gates. There is no fight.', 'Walk to the open deck at the very front, up a few steps past Sekhema Asala’s room.', 'Click Sound the Horn, talk to Asala and travel to Deshar.'], sources: [guide('horn-of-the-vastiri', 'The Horn, 24 Dec'), guide('ardura-caravan', 'The caravan, 23 Dec')] },
-  'Trial of the Sekhemas': { way: ['Talk to Balbala, who gives you a relic.', 'Click the Relic Altar. Put the Barya in the top slot and the relic in the grid.', 'Clear seven rooms. Honour is a second health bar: at zero the run is over.', 'Kill Rattlecage and use the Altar of Ascendancy.'], sources: [guide('trial-of-the-sekhemas', 'Trial of the Sekhemas, 25 Dec')] },
+  'Trial of the Sekhemas': { way: ['Talk to Balbala, who gives you a relic.', 'Click the Relic Altar. Put the Barya in the top slot and the relic in the grid.', 'Pick your rooms: take Chalice (kill the yellow names) and Hourglass (survive about 55 seconds). Avoid Escape, Gauntlet and rooms with a purple frame.', 'Clear seven rooms. Honour is a second health bar: at zero the run is over, even if the boss dies.', 'Keep 5 Sacred Water. A red door hides a shrine that restores Honour for it.', 'Need a break? Quit to the character screen. The altar lets you continue later.', 'Kill Rattlecage and use the Altar of Ascendancy.'], sources: [guide('trial-of-the-sekhemas', 'Trial of the Sekhemas, 25 Dec')] },
   Deshar: { way: ['Get the Final Letter in the middle.', 'Cross to the far side. A path paved with bricks leads to the Path of Mourning.'], packs: ['Rasp Scavenger', 'Porcupine Goliath', 'Cinder Spider', 'Regurgitating Vulture', 'Vile Vulture', 'Maraketh Undead'], sources: [guide('deshar', 'Deshar, 24 Dec')] },
   'Path of Mourning': { way: ['Cross the bridges to The Spires of Deshar. There are many gaps, so a skill that moves you helps.'], packs: ['Risen Tale-woman', 'Risen Maraketh', 'Maraketh Undead', 'Urnwalker'], sources: [SPEEDRUN] },
   'The Spires of Deshar': { way: ['Go east over the towers with bridges to the shrine.', 'Go north-east and north over three towers to the one with fire braziers.', 'Touch the checkpoint on the bridge and kill Tor Gul. Dead ends are normal here.'], packs: ['Faridun soldiers', 'Winged Fiend', 'Vile Vulture', 'Maraketh Undead'], sources: [guide('spires-of-deshar', 'Spires of Deshar, 24 Dec')] },
@@ -130,6 +130,9 @@ export const AREA_NOTES: Record<string, AreaNote> = {
   "Oriana's Dream": { way: ['Find Oriana and listen.', 'Go to the Church of the Fractured and kill her.', 'Wait for the book, about 30 seconds, and read it.', 'Go on to the Domain of the Beast.'], packs: ['Seraph of Blind Faith', 'Remnant of Dogma', 'Husk of Fervour', 'Martyr of Mercy'], sources: [ACT6, db('Orianas_Dream')] },
   'Domain of the Beast': { way: ['Break the essence crystals on the path.', 'Go on to the Nexus of Nightmare.'], packs: ['Dread Abomination', 'Aperture of Nightmare', 'Sentient Carapace', 'Horned Bloodweaver', 'Beastskin crawlers'], sources: [ACT6, db('Domain_of_the_Beast')] },
   'Nexus of Nightmare': { way: ['Open the strongboxes.', 'Kill the Beast.', 'Open the chest on the beach.', 'Talk to Doryani.', 'Open the World Map, travel to The Ziggurat Refuge and talk to Doryani again.'], packs: ['Tangible Impulse', 'Serrated Vermin', 'Primitive Instinct', 'Gluttonous Worm', 'Spinemaw Terror'], sources: [ACT6, db('Nexus_of_Nightmare')] },
+  // Endgame
+  'Ziggurat Refuge': { way: ['Talk to Doryani, read the Book of Specialisation and take the Waystone.', 'Open your first map with it and talk to Doryani again.', 'Do the Fortress story up to the Arbiter of Ash.', 'Between those maps, do Delirium until you can anoint your amulet.', 'Then do your league quest: Expedition for the Duelist and the Druid, Breach for the Monk.', 'Visit Hilda’s Campsite when you can reach it.', 'Do the 4th ascendancy at level 75.', 'Do the two Halls and the Arbiter of Divinity when tier 15 maps feel safe.'], sources: [['https://conquestcapped.com/guides/path-of-exile-2/endgame/', 'Endgame guide, 12 Dec'], ['https://pathofexile2.th.gl/db/quests/quest_endgamequestinvestigatetower', 'Quest data']] },
+  'Atlas Masters': { way: ['Only one master is active at a time. Switching is free.', 'Do you still die in maps? Use Doryani: Stitch the Flesh gives one more revive.', 'You survive? Use Hilda for more Waystones.', 'Use Jado once tier 15 maps are easy.'], sources: [['https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/', 'Atlas masters, 14 Dec'], ['https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html', 'Endgame guide']] },
 };
 
 /** What a boat icon says when you hover over it with a Logbook, the island it means, and what is there. Best first. */
@@ -154,4 +157,39 @@ export const RUMOURS: [rumour: string, island: string, what: string][] = [
   ['Crazed Chieftain…', 'The Jade Isles', 'Boss fight. Dying can end it'],
   ['Bleak and awful…', 'Barren Atoll or Bleached Shoals', 'Guides swap these two'],
   ['Somethin’ fishy…', 'Bleached Shoals or Barren Atoll', 'Guides swap these two'],
+];
+
+/** Every map and its boss, from the map list on poe2db.tw/us/Waystones (26 Dec). */
+export const MAP_BOSSES: [map: string, boss: string][] = [
+  ['Alpine Ridge', 'Ignatia and Gelida'], ['Amphitheatre', 'Incarnation of Death'], ['Archives', 'Acheron'], ['Arid Plains', 'Akthi and Anundr'],
+  ['Ashlands', 'The Queen of Filth'], ['Asylum', 'Margot'], ['Augury', 'Gressor-Kul'], ['Backwash', 'Yaota'],
+  ['Bastille', 'Veynar'], ['Bazaar', 'Viper Napuatzi'], ['Bloodwood', 'Gorian'], ['Blooming Field', 'The Black Crow'],
+  ['Bluff', 'Gressor-Kul'], ['Burial Bog', 'Grudgelash'], ['Cabaret', 'Valentino'], ['Caldera', 'The Ravenous Fang'],
+  ['Canyon', 'Morvak'], ['Catacombs', 'Core of the Blight'], ['Cenotes', 'Bahlak'], ['Channel', 'Hask'],
+  ['Chasm', 'Diamora'], ['Circuit', 'Netor'], ['Cliffside', 'Brakkus'], ['Cloister', 'Remius'],
+  ['Colony', 'Chetza'], ['Commune of the Lost', 'Vasya'], ['Confluence', 'Manassa'], ['Creek', 'Tierney'],
+  ['Crimson Shores', 'Volkhar'], ['Crossing', 'Remius'], ['Crypt', 'Meltwax'], ['Decay', 'The Fungus Behemoth'],
+  ['Deforestation', 'Morwyn'], ['Deserted', 'Lord of the Pit'], ['Digsite', 'Aurelian'], ['Docks', 'Ultor'],
+  ['Domes', 'Trividon'], ['Domicile', 'Netor'], ['Dried Cistern', 'Meslar'], ['Epitaph', 'Saphira'],
+  ['Flotsam', 'Malgor'], ['Forge', 'Vastweld'], ['Fortified Penitentiary', 'Oswin'], ['Fortress', 'Pirasha'],
+  ['Frozen Falls', 'Thraeven'], ['Gemling Sanctum', 'Paron'], ['Ghetto', 'Margot'], ['Greenhouse', 'Rootgrasp'],
+  ['Grimhaven', 'Saphira'], ['Headland', 'Hask'], ['Hidden Grotto', 'Zar Wali'], ['Ice Cave', 'The Frostborn Fiend'],
+  ['Impenetrable Fortress', 'Ryaldon'], ['Lazarin Castle', 'Rithva'], ['Lofty Summit', 'Oloton'], ['Lost Towers', 'Chetza'],
+  ['Marrow', 'Zar Wali'], ['Mausoleum', 'Ravaging Blightfiend'], ['Merciless Tribe', 'Amatili and Apokito'], ['Mesa', 'Karash'],
+  ['Mezzanine', 'Acheron'], ['Mineshaft', 'Vorrik'], ['Mire', 'Riona'], ['Molten Vault', 'Gulzal'],
+  ['Mortuary', 'Micata'], ['Morukoa Castle', 'Laukoto'], ['Necromancer’s Gathering', 'Rek Tak Por'], ['Necropolis', 'Tycho'],
+  ['Neglected Lighthouse', 'Avalius'], ['Noble Necropolis', 'Sigbert and Godwin'], ['Oasis', 'Ishtaroth'], ['Ominous Altar', 'Crizar'],
+  ['Orbala’s Crossing', 'Serath'], ['Ornate Chambers', 'Serath'], ['Overgrown', 'Tetzcatl'], ['Penitentiary', 'Incarnation of Death'],
+  ['Pit', 'Brakkus'], ['Plantation', 'Varloch'], ['Plaza', 'The Heinous Violation'], ['Port', 'Malgor'],
+  ['Rathmire Castle', 'Eldra'], ['Raucous Menagerie', 'Karash'], ['Ravine', 'Tetzcatl'], ['Razed Fields', 'Elvara and Rael'],
+  ['Reservoir', 'Grudgelash'], ['Riverhold', 'Thariel'], ['Riverside', 'Zekoa'], ['Rockpools', 'Brughor'],
+  ['Rugosa', 'Syvora'], ['Rupture', 'Zekoa'], ['Rustbowl', 'Gozen'], ['Sanctuary', 'Pirasha'],
+  ['Sandspit', 'The Sandstrider'], ['Savannah', 'Caedron'], ['Seepage', 'The Fungus Behemoth'], ['Septic', 'The Rabid King'],
+  ['Serpent Territory', 'Ihemod'], ['Sinkhole', 'Yama the White'], ['Sinking Spire', 'Stormgore'], ['Sinter Rift', 'Brughor'],
+  ['Slash', 'The Black Crow'], ['Slick', 'Vorrik'], ['Snowfall', 'Thariel'], ['Spider Woods', 'Rootgrasp'],
+  ['Spring', 'Manassa'], ['Steaming Springs', 'Manassa'], ['Steppe', 'Gozen'], ['Stronghold', 'The Shackled Horror'],
+  ['Sulphuric Caverns', 'The Bone Colossus'], ['Sump', 'Brakka'], ['Sun Temple', 'Tonqui'], ['Swarm', 'Gorian'],
+  ['The Assembly', 'Tetzcatl'], ['The Last Bastion', 'The Bloated Miller'], ['The Sanguar Sanctuary', 'Sevira'], ['Treacherous Dig Site', 'Bodom'],
+  ['Trenches', 'Gorian'], ['Vaal City', 'Viper Napuatzi'], ['Wayward Isle', 'Lord of the Pit'], ['Wetlands', 'Caedron'],
+  ['Wharf', 'Raynor'], ['Willow', 'Connal'], ['Woodland', 'Murtagh and Colm'],
 ];

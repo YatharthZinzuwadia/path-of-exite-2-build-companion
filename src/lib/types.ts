@@ -49,7 +49,7 @@ export type Activity = {
   /** The story does not go on without it. */
   story?: true;
   /** A small helper shown under the steps. */
-  tool?: 'statues' | 'rumours';
+  tool?: 'statues' | 'rumours' | 'bosses';
   worth?: { yes: boolean; why: string };
   /** When it is gone for good. */
   missable?: string;

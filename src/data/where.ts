@@ -107,15 +107,16 @@ export const TASKS: Record<string, Where> = {
   a5d: { area: 'Den of Pleasure', text: 'In the Theater of Flesh. Kill Armando and read the book he leaves.', source: ACT5 },
   a6a: { area: "Oriana's Dream", text: 'In the Church of the Fractured. Kill Oriana and read the book.', source: ACT6 },
   a6b: { area: 'Nexus of Nightmare', text: 'Kill the Beast and talk to Doryani. Travel by World Map to The Ziggurat Refuge and talk to Doryani again: that gives the points.', source: ACT6 },
-  e1: { text: 'World Map → The Ziggurat Refuge. Talk to Doryani there, then open your first map with a tier 1 Waystone.', source: ENDGAME },
-  e2: { text: 'Run the first Precursor Tower on the Atlas. Then run the Ancient Gateway and the Burning Monolith.', source: ENDGAME },
-  e3: { text: 'Clear the Western Gateway, then open the Western Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
-  e4: { text: 'Clear the Eastern Gateway, then open the Eastern Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
-  e5: { text: 'At the Burning Monolith, walk past the Mysterious Obelisk to the Sealed Passageway. Add your two Crisis Fragments and press Activate.', source: ARBITER },
-  e6: { text: 'Both are inside the Fortress on the Atlas. Run each with a tier 15 Waystone. One death fails the map. They give the Origin Spark and the Origin Cradle.', source: ENDGAME },
-  e7: { text: 'In the centre of the Fortress. Bring the Origin Spark and the Origin Cradle. You can retry the story fight without limit.', source: ENDGAME },
+  e1: { area: 'Ziggurat Refuge', text: 'World Map → The Ziggurat Refuge. Talk to Doryani there, then open your first map with a tier 1 Waystone.', source: ENDGAME },
+  e2: { area: 'Precursor Fortress', text: 'Run the first Precursor Tower on the Atlas. Then run the Ancient Gateway and the Burning Monolith.', source: ENDGAME },
+  e3: { area: 'Precursor Fortress', text: 'Clear the Western Gateway, then open the Western Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
+  e4: { area: 'Precursor Fortress', text: 'Clear the Eastern Gateway, then open the Eastern Enigma Chamber with a tier 11 Waystone. You get a Crisis Fragment.', source: ARBITER },
+  e5: { area: 'Precursor Fortress', text: 'At the Burning Monolith, walk past the Mysterious Obelisk to the Sealed Passageway. Add your two Crisis Fragments and press Activate.', source: ARBITER },
+  e6: { area: 'Precursor Fortress', text: 'Both are inside the Fortress on the Atlas. Run each with a tier 15 Waystone. One death fails the map. Pick up the Origin Spark and the Origin Cradle before you leave.', source: ENDGAME },
+  e7: { area: 'Precursor Fortress', text: 'In the centre of the Fortress. Make the Origin Core from the Spark, the Cradle and the Seed. You can retry the story fight without limit.', source: ENDGAME },
+  e10: { area: 'Delirium', text: 'Activate a Mirror of Delirium in any map and free Elder Madox. Go to The Withered Willow, then kill five map bosses in the fog.', source: ['https://pathofexile2.th.gl/db/quests/quest_endgameleaguedelirium', 'Quest data'] },
   e8: { text: 'Get a Djinn Barya of level 75 or higher that shows 4 trials: it drops in tier 11+ maps, or buy one on the trade site. Put on relics with Honour Resistance, clear 4 floors of the Trial of the Sekhemas and kill Zarokh.', source: ASCENDANCY },
-  e9: { text: 'Do its events in your maps, follow its questline on the Atlas, and kill its boss.', source: ENDGAME },
+  e9: { text: 'Do its events in your maps, follow its questline on the Atlas, and kill its boss. The pages Ocean and islands and Breach have every step.', source: ENDGAME },
 };
 
 /** What to take, and what it adds to the reward totals. */
@@ -408,6 +409,13 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'Oswald', text: 'Armour and melee weapons.', source: NPCS },
     { what: 'Zolin', text: 'Flasks and general goods. Disenchants items into orb shards.', source: NPCS },
     { what: 'The Hooded One', text: 'Identifies everything, turns a cut gem back into an uncut gem, and refunds Atlas passives.', source: NPCS },
+    { what: 'Hilda', text: 'Gambling and the Currency Exchange. Buy back what you sold by mistake.', source: NPCS },
+    { what: 'Zelina', text: 'General goods and the books for the Ritual tree. Zolin has the ones for the Breach tree.', source: NPCS },
+    { what: 'Ailith', text: 'Buys and sells. Gives you the Breach Tablet.', source: NPCS },
+    { what: 'Elder Madox', text: 'Your Delirium rewards.', source: NPCS },
+    { what: 'Aoife', text: 'Lets you choose maps for Ritual.', source: NPCS },
+    { what: 'Jado', text: 'Gives the tasks for the anomaly maps.', source: NPCS },
+    { what: 'Farrow', text: 'Starts the Expedition quest after your first Expedition in a map.', source: ['https://pathofexile2.th.gl/db/quests/quest_endgameleagueexpedition', 'Quest data'] },
   ],
 };
 

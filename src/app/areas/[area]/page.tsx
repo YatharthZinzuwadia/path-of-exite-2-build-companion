@@ -5,7 +5,6 @@ import { AreaTicks } from '@/components/areas';
 import { Crumbs } from '@/components/crumbs';
 import { Named, PreviewHint } from '@/components/preview';
 import { SourceLine, SourceLink, Steps } from '@/components/ui';
-import { RESEARCHED } from '@/data/activities';
 import { AREA_NOTES } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK, LOOK_SOURCE, ROUTE, VENDORS } from '@/data/where';
@@ -78,8 +77,7 @@ export default async function AreaPage({ params }: Props) {
         </section>
       )}
       {!items.length && !people.length && <p className="section">Nothing listed here yet.</p>}
-      {act !== 'maps' && level !== 0 && !RESEARCHED.everything.includes(act) && <p className="note">Still being filled in: {RESEARCHED.secrets.includes(act) ? 'more fixed enemies' : 'more hidden places, fixed enemies'} and chests of {actName} come next.</p>}
-      {RESEARCHED.secrets.includes(act) && level !== 0 && !items.some(({ secret }) => secret) && <p className="note">No hidden place found here in a current source.</p>}
+      {act !== 'maps' && level !== 0 && !items.some(({ secret }) => secret) && <p className="note">No hidden place found here in a current source.</p>}
       {next && <p className="section">All done? Go on to <Link href={areaHref(next.area)}>{next.area}</Link>.</p>}
     </main>
   );

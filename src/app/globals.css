@@ -73,6 +73,8 @@ footer{padding-bottom:24px;font-size:13px}
 .wide{grid-column:1/-1}
 /* Cards of very different heights, packed into columns without gaps. */
 .stack{columns:320px;column-gap:12px}
+/* Every map and its boss: a long list, in columns where there is room. */
+.map-bosses{columns:220px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
 .stack>.card{break-inside:avoid;margin-bottom:12px}
 .link{font-size:14px;text-decoration:none;white-space:nowrap}
 .link:hover{text-decoration:underline}

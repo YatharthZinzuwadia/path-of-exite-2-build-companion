@@ -43,11 +43,12 @@ export const ACTS: Act[] = [
  {id:'maps',name:'Maps',lv:[65,100],hub:'Ziggurat Refuge',boss:'Arbiters',items:[
    ['e1','Talk to Doryani: first Waystone','Atlas unlocks',{}],
    ['e2','Clear a Precursor Tower','Opens the Ancient Gateway',{}],
-   ['e3','Western Enigma Chamber: Count Geonor','Tier 11+ waystone',{}],
-   ['e4','Eastern Enigma Chamber: Doryani','Tier 11+ waystone',{}],
-   ['e5','Arbiter of Ash','First pinnacle',{}],
-   ['e6','Patriarch + Matriarch Halls','Tier 15+. One try only',{}],
-   ['e7','Arbiter of Divinity','Main endgame boss',{}],
+   ['e10','Delirium: free Elder Madox','Lets you anoint your amulet',{}],
+   ['e3','Western Enigma Chamber: Count Geonor','Crisis Fragment. Needs a tier 11+ Waystone',{}],
+   ['e4','Eastern Enigma Chamber: Doryani','Crisis Fragment. Needs a tier 11+ Waystone',{}],
+   ['e5','Arbiter of Ash','Main Atlas tree, and the way to the Halls',{}],
+   ['e6','Patriarch + Matriarch Halls','Origin Spark and Cradle. Needs tier 15+ Waystones',{}],
+   ['e7','Arbiter of Divinity','End of the Fortress story',{}],
    ['e8','4th Ascendancy (level 75+)','Final ascendancy points',{}],
    ['e9','One league mechanic to its boss','Loot + its own tree',{}]]}
 ];

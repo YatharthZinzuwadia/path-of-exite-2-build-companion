@@ -1,6 +1,6 @@
 // Everything to do in one area, gathered from the checklist, the free gems, the boss list and activities.ts.
 import AREAS from '../data/areas.json' with { type: 'json' };
-import { ACTIVITIES, LINKS } from '../data/activities.ts';
+import { ACTIVITIES, ENDGAME_AREAS, LINKS } from '../data/activities.ts';
 import { ACTS } from '../data/campaign.ts';
 import { HOW, HOW_SOURCES } from '../data/how.ts';
 import { FREE_GEMS, REMNANT_DATA, REMNANT_LIST, REMNANTS, ROUTE, TASKS } from '../data/where.ts';
@@ -26,7 +26,7 @@ export const AREA_LIST: Area[] = (() => {
     const at = stops.findIndex(({ area }) => area === name);
     return { name, act: id, level, bosses, side: Boolean(stops[at]?.side), at: level === 0 ? -1 : at < 0 ? stops.length : at };
   });
-  const maps = [...new Set((ACTIVITIES.maps ?? []).map(({ area }) => area))].map((name) => ({ name, act: 'maps' as ActId, bosses: [], side: false, at: 0 }));
+  const maps = ENDGAME_AREAS.map((name, at) => ({ name, act: 'maps' as ActId, level: name === 'Ziggurat Refuge' ? 0 : undefined, bosses: [], side: false, at }));
   const order = ACTS.map(({ id }) => id);
   return [...campaign, ...maps].sort((a, b) => order.indexOf(a.act) - order.indexOf(b.act) || a.at - b.at).map(({ at: _, ...area }) => area);
 })();
