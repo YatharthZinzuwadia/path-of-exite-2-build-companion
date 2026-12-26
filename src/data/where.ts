@@ -247,7 +247,7 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'The Temple of Chaos', side: true, how: 'From the Chimeral Wetlands. Bring the Ultimatum from Xyclucian.' },
     { area: "Jiquani's Machinarium", wp: true, how: 'From the Wetlands, past Xyclucian.' },
     { area: "Jiquani's Sanctum", wp: true, how: 'From the Machinarium.' },
-    { area: 'The Matlan Waterways', wp: true, how: 'Use the Stone Altar in the Jungle Ruins to raise it.' },
+    { area: 'The Matlan Waterways', wp: true, how: 'Bring the Large Soul Core to the Stone Altar in the Jungle Ruins and summon Alva there.' },
     { area: 'The Azak Bog', wp: true, side: true, how: 'Entrance in The Matlan Waterways.' },
     { area: 'The Drowned City', wp: true, how: 'Drain the water, then talk to Alva at the foot of the Ziggurat.' },
     { area: 'The Molten Vault', wp: true, side: true, how: 'From The Drowned City.' },
