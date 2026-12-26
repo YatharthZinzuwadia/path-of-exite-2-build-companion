@@ -39,8 +39,8 @@ export const HOW: Record<string, string[]> = {
   a5c: ['Go to The Hallowed Tombs and take the stairs covered in roots to the Blighted Crypt.', 'Summon Elwynian there.', 'Destroy the Heart of the Blight.', 'Pick up the Gemcrust Skull and right-click it in your bag.', 'Talk to Elwynian for a level 14 uncut gem.'],
   a5d: ['Go to the Fallen Estates and take the side entrance to the Den of Pleasure.', 'Find the Theater of Flesh and kill Armando. Roll away from the smoke and stay off marked spots.', 'Read the book he leaves.'],
   // Act 6
-  a6a: ['Finish the dreams of Asala, Doryani and Tavakai. Each opens from the Corrupted Expanse.', 'Go to Oriana’s Dream and find the Church of the Fractured.', 'Kill Oriana.', 'Wait about 30 seconds: the book drops late. Then read it.'],
-  a6b: ['Kill the Beast in the Nexus of Nightmare.', 'Talk to Doryani there.', 'Open the World Map and travel to the Ziggurat Refuge.', 'Talk to Doryani again. This is where you get the points.'],
+  a6a: ['Finish the dreams of Asala, Doryani and Tavakai. Each opens from the Corrupted Expanse.', 'Go to Oriana’s Dream and find the Church of the Fractured.', 'Kill Oriana. Step out of the cone of the sword fan and out of the line of the World Splitter.', 'Wait about 30 seconds: the book drops late. Then read it.'],
+  a6b: ['Open the strongboxes in the Nexus of Nightmare and get your fire, cold and lightning resistance as high as you can.', 'Kill the Beast. Leave the lines of the beams early and stay away from where the shots land.', 'Open the chest on the beach.', 'Talk to Doryani there.', 'Open the World Map and travel to the Ziggurat Refuge.', 'Talk to Doryani again. This is where you get the points.'],
   // Endgame
   e1: ['Open the World Map and travel to the Ziggurat Refuge.', 'Talk to Doryani.', 'Put a tier 1 Waystone in the Map Device and open your first map. No Waystone? Doryani sells them.'],
   e2: ['Run the first Precursor Tower you see on the Atlas. It reveals the Fortress.', 'Run the Ancient Gateway.', 'Run the Burning Monolith. It gives you the quest for the two Gateways.'],

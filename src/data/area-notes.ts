@@ -23,6 +23,8 @@ const LEVELING4: Source = ['https://domistae.github.io/poe2-leveling/poe2_act4_g
 const ACT5: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-5/', 'Act 5 guide, 12 Dec'];
 const LEVELING5: Source = ['https://domistae.github.io/poe2-leveling/poe2_act5_guide.html', 'Act 5 leveling guide'];
 const MAP5: Source = ['https://pathofexile2guide.com/map/act-5/', 'Act 5 map guide'];
+const ACT6: Source = ['https://conquestcapped.com/guides/path-of-exile-2/act-6/', 'Act 6 guide, 12 Dec'];
+const OVERGEAR6: Source = ['https://overgear.com/guides/poe-2/act-6-walkthrough/', 'Act 6 walkthrough, 16 Dec'];
 /** The game data page of an area. */
 const db = (area: string): Source => [`https://poe2db.tw/us/${area}`, 'Game data'];
 
@@ -119,6 +121,15 @@ export const AREA_NOTES: Record<string, AreaNote> = {
   'The Procession Hall': { way: ['Walk through the hall to Nero.', 'Kill Nero and go on to the Noble Terraces.'], packs: ['Execratus Poisoner', 'Execratus Executioner', 'Twilight Order'], sources: [ACT5, LEVELING5, db('The_Procession_Hall')] },
   'Noble Terraces': { way: ['Listen to Lumerius.', 'Ring the bells on your way.', 'Kill Magnus at the Gatehouse.', 'Pull the lever that opens the Sea Gate. No guide says exactly where it is.', 'Go on to the Square of the Saviour.'], packs: ['Tortured Heretic', 'Execratus Poleaxe', 'Twilight Order'], sources: [ACT5, LEVELING5, db('Noble_Terraces')] },
   'Square of the Saviour': { way: ['Find the Twilight Bureaus before the boss.', 'Kill Lumerius. Act 6 starts after the scene.'], packs: ['Twilight Order', 'Execratus soldiers'], sources: [ACT5, LEVELING5, db('Square_of_the_Saviour')] },
+  // Act 6
+  'All That Remains': { way: ['The Corrupted Expanse leads to every dream.', 'Freed Asala, Doryani and Tavakai? One guide says they open shops here: gambling, caster gear and melee weapons.'], sources: [OVERGEAR6] },
+  'Corrupted Expanse': { way: ['Talk to The Hooded One here. That opens the dreams of Asala, Doryani and Tavakai.', 'Do the three dreams in any order. No guide says where their entrances are.', 'Talk to The Hooded One here again. That opens Oriana’s Dream.'], packs: ['Twisted Brute', 'Twisted Sanguimancer', 'Twisted Faithful', 'Malformed Fleshmass', 'Wicked Amalgam', 'Crawlers'], sources: [OVERGEAR6, db('Corrupted_Expanse')] },
+  "Asala's Dream": { way: ['Find Kaladi behind the waterfall first.', 'Kill Asala.', 'Click Leave the Dream, open the Cocoon and talk to Asala. Without this the quest does not go on.'], packs: ['Maraketh Marksman', 'Maraketh Blade'], sources: [ACT6, db('Asalas_Dream')] },
+  "Doryani's Dream": { way: ['Kill Doryani.', 'Click Leave the Dream, open the Cocoon and talk to Doryani. Without this the quest does not go on.'], packs: ['Transcended Thaumaturge', 'Unrealised Vision', 'Melded Thought', 'Foreboding Colossus', 'Mindless Guardian'], sources: [ACT6, db('Doryanis_Dream')] },
+  "Tavakai's Dream": { way: ['Kill Tavakai.', 'Click Leave the Dream, open the Cocoon and talk to Tavakai. Without this the quest does not go on.'], packs: ['Jade Warrior', 'Jade Spearwoman', 'Unbound Ancestor', 'Preserved Warmaster', 'Carved Hook Dancer'], sources: [ACT6, db('Tavakais_Dream')] },
+  "Oriana's Dream": { way: ['Find Oriana and listen.', 'Go to the Church of the Fractured and kill her.', 'Wait for the book, about 30 seconds, and read it.', 'Go on to the Domain of the Beast.'], packs: ['Seraph of Blind Faith', 'Remnant of Dogma', 'Husk of Fervour', 'Martyr of Mercy'], sources: [ACT6, db('Orianas_Dream')] },
+  'Domain of the Beast': { way: ['Break the essence crystals on the path.', 'Go on to the Nexus of Nightmare.'], packs: ['Dread Abomination', 'Aperture of Nightmare', 'Sentient Carapace', 'Horned Bloodweaver', 'Beastskin crawlers'], sources: [ACT6, db('Domain_of_the_Beast')] },
+  'Nexus of Nightmare': { way: ['Open the strongboxes.', 'Kill the Beast.', 'Open the chest on the beach.', 'Talk to Doryani.', 'Open the World Map, travel to The Ziggurat Refuge and talk to Doryani again.'], packs: ['Tangible Impulse', 'Serrated Vermin', 'Primitive Instinct', 'Gluttonous Worm', 'Spinemaw Terror'], sources: [ACT6, db('Nexus_of_Nightmare')] },
 };
 
 /** What a boat icon says when you hover over it with a Logbook, the island it means, and what is there. Best first. */
