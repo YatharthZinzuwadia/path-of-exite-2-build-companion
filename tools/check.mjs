@@ -166,6 +166,7 @@ for (const [id, plans] of Object.entries(ITEM_PLANS)) {
       need(['until', 'if', 'later'].includes(verdict) === Boolean(level), `${where}: "until", "if" and "later" need a level, and only they`);
       need((verdict === 'if') === Boolean(order.times), `${where}: "if" needs times, and only there`);
       need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `${where}: no linked source`);
+      need(plan.verdict !== 'if' || verdict === 'no' || tiers.length > 0, `${where}: no skills listed`);
       tiers.forEach(({ from, to, slots }, i) => {
         need(from <= to && (i === 0 || from > tiers[i - 1].to), `${where}: levels ${from} to ${to} overlap`);
         for (const { s, sup, on } of slots) {

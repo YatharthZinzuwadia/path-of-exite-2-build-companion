@@ -231,7 +231,7 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
   ],
   act2: [
     { build: 'duel', what: 'Weapon', text: ['Level 16: Rippled Longsword (21 Str, 16 Dex).', 'Level 23: Ritual Sword (29 Str, 21 Dex).', 'Level 27: Arced Blade (33 Str, 24 Dex).'], source: POB },
-    { build: 'monk', what: 'Weapon', text: ['Level 16: Splinterheart. None? Recurve Bow (31 Dex).', 'Level 22: Composite Bow (41 Dex), if you have no Splinterheart.', 'Level 28: Dualstring Bow (52 Dex), if you have no Splinterheart.'], source: POB },
+    { build: 'monk', what: 'Weapon', text: ['Level 16: Splinterheart. None? Recurve Bow. Both need 31 Dex, so wear a Jade Amulet until level 20.', 'Level 22: Composite Bow (41 Dex), if you have no Splinterheart.', 'Level 28: Dualstring Bow (52 Dex), if you have no Splinterheart.'], source: POB },
     { build: 'monk', what: 'Daggers (set II, for Shroud)', text: ['Level 16: Skinning Knife.', 'Level 20: Moon Dagger.', 'Level 27: Engraved Knife. Attack speed comes first.'], source: POB },
     { what: 'Rings', text: 'Topaz Ring from level 16, until lightning resistance is no longer your lowest.', source: POB },
     { build: 'duel', what: 'Belt', text: ['Rawhide Belt.', 'Level 24: Plate Belt.'], source: POB },

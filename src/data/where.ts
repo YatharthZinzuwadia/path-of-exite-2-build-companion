@@ -44,7 +44,7 @@ const lineage = (price: string, from = ''): Where => ({ text: `Buy it at the Cur
 
 /** Uniques, lineage supports, orbs and other materials, by the name on their preview card. */
 export const ITEMS: Record<string, Where> = {
-  Splinterheart: { text: 'Buy it with Instant Buyout at level 16. You need no unlock to buy. It costs about 1 Exalted Orb. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
+  Splinterheart: { text: 'Buy it with Instant Buyout at level 16. It needs 31 Dexterity, so wear a Jade Amulet with it until level 20. You need no unlock to buy. It costs about 1 Exalted Orb. Can’t pay yet? Wear your bow with the highest physical damage.', map: TRADE_SITE, source: TRADING },
   Greentusk: { text: 'Buy two with Instant Buyout before level 41. You need no unlock to buy. One costs about 4 Exalted Orbs (poe.ninja, 25 Dec). Can’t pay yet? Use a one-hand sword and buckler, and parry by hand.', map: TRADE_SITE, source: TRADING },
   'Mace Strike': { text: 'It comes with any two-handed mace.', source: GEM_DATA },
   'Skeletal Warrior': { text: 'It comes with a Rattling Sceptre. Una in town sells caster weapons.', source: NPCS },

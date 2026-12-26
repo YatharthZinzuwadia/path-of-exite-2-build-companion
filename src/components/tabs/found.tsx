@@ -108,7 +108,7 @@ function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (nam
         {!over && <p className="before"><b><Named>{order.call}</Named></b></p>}
         <p className="muted before"><Named>{order.why}</Named></p>
         {order.after && <p className="before"><b className="good">{over ? 'Now' : `At level ${order.level! + 1}`}:</b> <Named>{order.after}</Named></p>}
-        {order.verdict === 'own' && <p className="before"><Link href={tabHref(build.slug, 'skills')}>Its gems are on the Skills tab ({stageAt(build, level).name})</Link></p>}
+        {plan.verdict === 'own' && order.verdict !== 'no' && !over && <p className="before"><Link href={tabHref(build.slug, 'skills')}>Its gems are on the Skills tab ({stageAt(build, level).name})</Link></p>}
         {!named && !over && plan.verdict !== 'no' && groupOf(plan.type) !== 'Weapons and shields' && looksFor(build.gear[stageAt(build, level).id].slots, plan.type, item?.[5]).map(([slot, stats]) => (
           <div className="skillrow" key={slot}><b>{slot}</b><div className="chips">{stats.map((stat, i) => <span className="chip" key={stat}><b>{i + 1}</b><Named>{stat}</Named></span>)}</div></div>
         ))}
