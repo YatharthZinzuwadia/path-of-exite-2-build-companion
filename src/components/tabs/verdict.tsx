@@ -17,7 +17,7 @@ export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
   const pair = [build, other];
   const rows = pair.flatMap((b) => {
     const ladder = COMPARE[b.id]?.ladder;
-    return ladder ? [ladder.build, ladder.ascendancy].map(([name, count]) => ({ name, count, build: b, url: ladder.url })) : [];
+    return ladder ? [ladder.build, ...(ladder.ascendancy ? [ladder.ascendancy] : [])].map(([name, count]) => ({ name, count, build: b, url: ladder.url })) : [];
   });
   const most = Math.max(...rows.map(({ count }) => count));
   return (

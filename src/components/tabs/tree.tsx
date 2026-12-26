@@ -13,7 +13,7 @@ export function TreeTab() {
 }
 
 function TreeView({ tree, path }: Passives) {
-  const { level, cursor: chosen, setCursor, camera } = useBuild();
+  const { build, level, cursor: chosen, setCursor, camera } = useBuild();
   const cursor = resolveCursor(chosen, path, level);
   const last = path.act.length - 1;
   const { show, hide } = usePreviews();
@@ -182,6 +182,7 @@ function TreeView({ tree, path }: Passives) {
         <StepCard tree={tree} path={path} cursor={cursor} />
       </div>
       <p className="nodeinfo muted">Hover or tap any node to read it.</p>
+      {build.treeNote && <p className="note">{build.treeNote.text} <a href={build.treeNote.source[0]} target="_blank" rel="noopener">{build.treeNote.source[1]}</a></p>}
       <input type="range" min={-1} max={last} value={cursor} aria-label="Passive step" onChange={(e) => goTo(Number(e.target.value))} />
       <p className="legend">
         <span><i className="k0" />Allocate (both sets)</span><span><i className="k1" />Weapon set I</span><span><i className="k2" />Set II</span><span><i className="k3" />Set III</span><span><i className="kn" />Coming next</span><span><i className="kr" />Refund</span>

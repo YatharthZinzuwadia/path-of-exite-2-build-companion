@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { BUILDS } from '../src/data/builds/index.ts';
 import { druid } from '../src/data/builds/druid.ts';
 import { duel } from '../src/data/builds/duel.ts';
 import { monk } from '../src/data/builds/monk.ts';
@@ -32,7 +33,7 @@ test('the Now tab only lists gems you can use', () => {
 });
 
 test('no stage asks for more than the 9 skill gems a character can equip', () => {
-  for (const build of [duel, monk, druid]) {
+  for (const build of BUILDS) {
     for (const [stage, skills] of Object.entries(build.loadout)) {
       // Skills without a gem tier come from the ascendancy and take no slot.
       const gems = skills.filter(({ s }) => build.skills[s].t > 0);

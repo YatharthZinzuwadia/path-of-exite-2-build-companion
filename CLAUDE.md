@@ -1,8 +1,9 @@
 # PoE2 build companion
 
 A web app that shows a Path of Exile 2 player what to do at their current level.
-It has pages for all classes and ascendancies, and full guides for three builds so far:
-Duelist (Eviscerate, Master at Arms), Monk (Poisonburst Arrow, Acolyte of Chayula) and Druid (Sunder Totem, Shaman). More classes and builds follow gradually.
+It has pages for all classes and ascendancies, and full guides for four builds so far:
+Duelist (Eviscerate, Master at Arms), Monk (Poisonburst Arrow, Acolyte of Chayula),
+Druid (Sunder Totem, Shaman) and Ranger (Ice Shot, Deadeye). More classes and builds follow gradually.
 Data is for patch 1.0.1, checked 25 Dec 2026.
 
 The owner is new to the game and plays on weekends. Build priorities: power first, beginner-friendly second, looks third.

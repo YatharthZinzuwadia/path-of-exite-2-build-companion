@@ -58,6 +58,7 @@ export const ITEMS: Record<string, Where> = {
   'The Fall of the Axe': unique('2.3 Divine Orbs'),
   'Rite of Passage': unique('160 Divine Orbs'),
   Headhunter: unique('285 Divine Orbs'),
+  "Lavianga's Spirits": { text: 'Buy it with Instant Buyout. It cost about 1.5 Divine Orbs on 16 Dec.', map: TRADE_SITE, source: ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'] },
   Mageblood: unique('440 Divine Orbs'),
   "Daresso's Passion": lineage('5 Exalted Orbs', 'any monster'),
   "Uruk's Smelting": lineage('12 Exalted Orbs', 'any monster'),

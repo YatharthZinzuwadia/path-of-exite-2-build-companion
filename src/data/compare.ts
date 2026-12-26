@@ -11,6 +11,7 @@ const PATCH_NOTES: Source = ['https://www.dsogaming.com/patches/path-of-exile-2-
 const EVISCERATE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'];
 const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
+const ICE_SHOT: Source = ['https://conquestcapped.com/guides/path-of-exile-2/ice-shot-deadeye-build/', 'Ranger guide, 15 Dec'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
 const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
 
@@ -29,7 +30,7 @@ export const FACTS = {
 export type FactId = keyof typeof FACTS;
 
 /** Characters on the poe.ninja softcore trade ladder, which lists level 90 and up. */
-type Ladder = { build: [name: string, count: number]; ascendancy: [name: string, count: number]; url: string };
+type Ladder = { build: [name: string, count: number]; ascendancy?: [name: string, count: number]; url: string };
 export type Compared = { facts: Partial<Record<FactId, [value: string, source: Source]>>; ladder?: Ladder };
 
 export const LADDER = { title: 'Ladder, 25 Dec', total: 124037, url: NINJA };
@@ -63,6 +64,21 @@ export const COMPARE: Record<string, Compared> = {
       patch: ['Buff: Herald of Plague hits 3–5 enemies, was 1', PATCH_NOTES],
     },
     ladder: { build: ['Monks playing Poisonburst', 767], ascendancy: ['All Acolytes of Chayula', 16933], url: `${NINJA}?class=Acolyte+of+Chayula` },
+  },
+  ranger: {
+    facts: {
+      tier: ['S', PACESTAT],
+      maxroll: ['A', KAMI],
+      difficulty: ['Easy', PACESTAT],
+      start: ['Level 14', ICE_SHOT],
+      unique: ['None', ICE_SHOT],
+      cheap: ['About 32 Exalted', ICE_SHOT],
+      costly: ['About 16 Divine, without Headhunter', ICE_SHOT],
+      high: ['60%', RAIDRELAY],
+      patch: ['Tornado Shot copies chaining projectiles again', PATCH_NOTES],
+    },
+    // Counted a day earlier than the others; no count of all Deadeyes was found.
+    ladder: { build: ['Deadeyes playing Ice Shot (24 Dec)', 4975], url: RAIDRELAY[0] },
   },
   druid: {
     facts: {

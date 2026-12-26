@@ -13,6 +13,8 @@ export const SUP: Record<string, number> = {
   'Thrill of the Kill I':1,'Brutality I':1,'Fist of War I':1,'Mark of Siphoning I':1,'Rearm I':1,
   'Ice Bite I':1,'Fire Attunement':1,'Pursuit I':1,'Chain I':1,'Multishot I':1,
   'Impact Shockwave':1,'Brink I':1,'Overabundance I':1,'Execute I':1,'Short Fuse I':2,
+  'Elemental Armament II':2,'Ice Bite II':3,'Heavy Projectiles II':3,'Elemental Focus':3,'Window of Opportunity II':5,'Overabundance II':4,'Durability II':4,'Longshot II':3,'Innervate':1,
+  'Charged Mark':5,'Eternal Mark':3,'Perpetual Charge':1,'Cold Attunement':1,'Lunar Bombardment':2,'Cooldown Recovery I':3,
   'Conceal':1,'Withering Touch':1,'Corrosion':1,'Fork':3,'Maim':2,'Blinding Potency':5,'Astral Projection':3,'Exploit Weakness':2,'Stoicism II':5,
   'Beguiling Shades':3,'Cursed Ground':3,'Heightened Curse':5,
   "Khatal's Rejuvenation":0,"Arakaali's Lust":0,"Uul-Netol's Embrace":0,"Tacati's Ire":0,"Vorana's Siege":0,'Her Declaration':0

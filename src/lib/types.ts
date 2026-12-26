@@ -185,6 +185,8 @@ export type Build = {
   milestones: Record<ActId, string[]>;
   respecNote?: { level: number; text: string };
   nodeWarnings?: Record<string, string>;
+  /** Shown under the passive tree, for example when the order stops early. */
+  treeNote?: Note;
   /** Side notes keyed by stage id: shown with that stage's gems, and under its rotations. */
   stageNotes?: Record<string, Note>;
   rotNotes?: Record<string, Note>;

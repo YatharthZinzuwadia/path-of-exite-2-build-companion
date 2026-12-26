@@ -28,6 +28,8 @@ BUILDS = {
               'stages': ['druid.plants', 'druid.swap', 'druid.map', 'druid.max'], 'stage_levels': {1: 52, 2: 65, 3: 90}, 'in_rounds': {1}, 'shared': True,
               'attributes': ['druid.plants-attributes'],
               'attribute_changes': {1: 'druid.swap-attributes', 2: 'druid.map-attributes', 3: 'druid.max-attributes'}, 'class_options': True},
+    'ranger': {'class': 'Ranger', 'ascendancy': 'Deadeye', 'stages': ['ranger.tree'], 'stage_levels': {}, 'shared': True,
+               'attributes': ['ranger.attributes'], 'class_options': True},
 }
 
 # Campaign weapon set points: (character level reached, total earned by then). Estimated from quest order.

@@ -148,6 +148,7 @@ function RefundCards({ tree, path }: Passives) {
 /** Last three and next six points, with a small map of them. */
 function NextPassives({ tree, path }: Passives) {
   const { build, level } = useBuild();
+  const note = build.treeNote?.text;
   const canvas = useRef<HTMLCanvasElement>(null);
   const cursor = cursorForLevel(path, level);
   const next = nextAdds(path, cursor, 6);
@@ -175,9 +176,9 @@ function NextPassives({ tree, path }: Passives) {
   };
   return (
     <>
-      <p className="before">At level {level} you should have <b>{pointsIn(stateAt(path, cursor))}</b> points per weapon set.</p>
+      <p className="before">{next.length || !note ? <>At level {level} you should have <b>{pointsIn(stateAt(path, cursor))}</b> points per weapon set.</> : <>You have the whole order: <b>{pointsIn(stateAt(path, cursor))}</b> points.</>}</p>
       {latest.length > 0 && <div className="chips"><span className="muted">Latest:</span>{latest.map((i) => chip(i))}</div>}
-      <div className="chips after"><span className="muted">Next:</span>{next.length ? next.map((i, j) => chip(i, j + 1)) : <span>Tree complete.</span>}</div>
+      <div className="chips after"><span className="muted">Next:</span>{next.length ? next.map((i, j) => chip(i, j + 1)) : <span>{note ?? 'Tree complete.'}</span>}</div>
       <Link href={tabHref(build.slug, 'tree')} aria-label="Open the full tree"><canvas className="mini" ref={canvas} /></Link>
     </>
   );
