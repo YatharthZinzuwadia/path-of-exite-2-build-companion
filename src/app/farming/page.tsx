@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { FarmPhaseCard } from '@/components/farming';
+import { FarmPhaseCard, OrderList } from '@/components/farming';
 import { PreviewHint } from '@/components/preview';
-import { FARMING } from '@/data/farming';
+import { FARM_RULES, FARMING } from '@/data/farming';
 
 export const metadata: Metadata = {
   title: 'Best farming in every act',
@@ -20,6 +20,7 @@ export default function FarmingPage() {
         <p className="muted">One place for each thing you need. <PreviewHint /></p>
       </header>
       <div className="nearby">{FARMING.map(({ name }) => <Link key={name} href={`#${idOf(name)}`}>{name}</Link>)}</div>
+      <section className="zone"><div className="card"><header><h2>Rules for every act</h2></header><OrderList rows={FARM_RULES} /></div></section>
       {FARMING.map((phase) => <section className="zone" id={idOf(phase.name)} key={phase.name}><FarmPhaseCard phase={phase} /></section>)}
     </main>
   );

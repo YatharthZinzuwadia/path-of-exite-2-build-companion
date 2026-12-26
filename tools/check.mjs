@@ -137,7 +137,8 @@ for (const name of [...Object.keys(REMNANTS), ...Object.keys(AREA_NOTES)]) need(
 for (const name of LINKS.flat()) need(areas.has(name), `LINKS: unknown area "${name}"`);
 
 // Farming: real areas and sources.
-for (const { name, source, farms } of FARMING) {
+for (const { name, source, farms, rest } of FARMING) {
+  for (const row of rest) need(row.source[0].startsWith('https://'), `FARMING ${name}: "${row.what}" has no linked source`);
   need(source[0].startsWith('https://'), `FARMING ${name}: no linked source`);
   need(unique(farms.map(({ goal }) => goal)), `FARMING ${name}: a goal is listed twice`);
   for (const { goal, area, steps, sources } of farms) {

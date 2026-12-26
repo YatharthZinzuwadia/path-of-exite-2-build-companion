@@ -70,6 +70,8 @@ export type Farm = {
   area?: string;
   /** Character levels where it is worth the time. */
   levels: [from: number, to: number];
+  /** The situation that makes it worth it, when it isn't always. */
+  when?: string;
   steps: string[];
   get: string;
   /** Pays one time per character. */
@@ -91,6 +93,8 @@ export type FarmPhase = {
   leaveAt?: number;
   source: Source;
   farms: Farm[];
+  /** Things not to farm here, or to get another way. build limits a row to one guide. */
+  rest: Advice[];
 };
 
 /** Skills for one kind of weapon, for a stretch of levels. Gem levels and needs come from the preview cards. */

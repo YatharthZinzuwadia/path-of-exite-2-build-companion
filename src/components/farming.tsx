@@ -1,12 +1,16 @@
+'use client';
 // Where to farm: the order for an act, and one place for each thing you may need.
 import Link from 'next/link';
 import { FARMING } from '@/data/farming';
 import { areaHref } from '@/lib/areas';
-import type { ActId, Farm, FarmPhase } from '@/lib/types';
+import type { ActId, Advice, Farm, FarmPhase } from '@/lib/types';
+import { useMaybeBuild } from './build-context';
 import { Named } from './preview';
 import { HowTo, SourceLine, SourceLink } from './ui';
 
 export const farmsAt = (area: string) => FARMING.flatMap(({ farms }) => farms).filter((farm) => farm.area === area);
+
+const CLASS_OF: Record<string, string> = { duel: 'Duelist', monk: 'Monk', druid: 'Druid' };
 
 const levels = ([from, to]: Farm['levels']) => `level ${from}${to >= 100 ? '+' : ` to ${to}`}`;
 
@@ -17,6 +21,7 @@ function FarmRow({ farm, here }: { farm: Farm; here?: boolean }) {
       <dt><Named>{farm.goal}</Named></dt>
       <dd>
         {here ? <b className="act">Here</b> : farm.area ? <Link className="act" href={areaHref(farm.area)}>{farm.area}</Link> : <b className="act">Anywhere</b>} <span className="muted">· {levels(farm.levels)} · {farm.once ? 'pays once' : 'repeat it'}</span>
+        {farm.when && <><br /><b><Named>{farm.when}</Named></b></>}
         <br /><b>You get:</b> <Named currency>{farm.get}</Named>
         {farm.danger && <><br /><b className="bad">Careful:</b> <Named>{farm.danger}</Named></>}
         <HowTo steps={farm.steps} open={here} />
@@ -27,12 +32,29 @@ function FarmRow({ farm, here }: { farm: Farm; here?: boolean }) {
   );
 }
 
+/** Orders in one line each. Inside a guide only its own rows show; elsewhere a row says which class it is for. */
+export function OrderList({ rows }: { rows: Advice[] }) {
+  const own = useMaybeBuild()?.build.id;
+  return (
+    <dl className="advice">
+      {rows.filter(({ build }) => !own || !build || build === own).map(({ what, build, text, source }) => (
+        <div key={what + build}>
+          <dt><Named>{what}</Named>{build && !own && <span className="muted"> · {CLASS_OF[build]}</span>}</dt>
+          <dd><Named currency>{String(text)}</Named> <SourceLink source={source} /></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function FarmPhaseCard({ phase }: { phase: FarmPhase }) {
   return (
     <div className="card">
       <header><h2>Farming · {phase.name}</h2>{phase.leaveAt && <span className="muted">leave at level {phase.leaveAt}</span>}</header>
       <p className="before"><b><Named>{phase.order}</Named></b> <Named>{phase.why}</Named> <span className="small"><SourceLink source={phase.source} /></span></p>
       <dl className="advice">{phase.farms.map((farm) => <FarmRow key={farm.goal} farm={farm} />)}</dl>
+      <h3 className="after">Everything else</h3>
+      <OrderList rows={phase.rest} />
     </div>
   );
 }
