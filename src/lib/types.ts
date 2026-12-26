@@ -130,8 +130,6 @@ export type ItemOrder = {
 export type ItemPlan = ItemOrder & {
   /** The game's name of the kind, as in items.json. */
   type: string;
-  /** Stats to look for on it, best first. */
-  stats?: string[];
   named?: (ItemOrder & { name: string })[];
 };
 

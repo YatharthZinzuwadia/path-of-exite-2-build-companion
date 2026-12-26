@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes src/data/previews/<build>.json, the text of the in-game style preview cards, src/data/areas.json and
-src/data/items.json (every weapon, off-hand and armour piece by name).
+src/data/items.json (every weapon, off-hand, armour piece and jewel by name).
 
 Covers every gem, support, unique, base, rune and ascendancy passive that a build guide names.
 The wording comes from Path of Building's own data files and stat describer, never typed by hand.
@@ -291,16 +291,17 @@ def campaign_areas():
 HELD = {'Bow', 'Buckler', 'Crest Shield', 'Crossbow', 'Dagger', 'Focus', 'One Hand Mace', 'One Hand Sword', 'Quarterstaff',
         'Quiver', 'Sceptre', 'Spear', 'Staff', 'Talisman', 'Targe', 'Tower Shield', 'Trap', 'Two Hand Mace', 'Two Hand Sword', 'Wand'}
 WORN = {'Helmet', 'Body Armour', 'Gloves', 'Boots'}
+JEWELLERY = {'Ring', 'Amulet', 'Belt'}
 
 
 def item_names(bases, uniques):
-    """[kind, name, base of a unique or '', level, [str, dex, int], armour slot or ''] of everything to hold or wear."""
+    """[kind, name, base of a unique or '', level, [str, dex, int], armour slot, 'Jewellery' or ''] of everything to hold or wear."""
     def row(name, base, base_name='', level=None):
         worn = base.type in WORN
         return [base.subType.replace('/', ' + ') if worn else base.type, name, base_name, level or int(base.req.level or 1),
-                [int(base.req[key] or 0) for key in ('str', 'dex', 'int')], base.type if worn else '']
+                [int(base.req[key] or 0) for key in ('str', 'dex', 'int')], base.type if worn else 'Jewellery' if base.type in JEWELLERY else '']
 
-    kept = {name: base for name, base in bases.items() if base.type in HELD or (base.type in WORN and base.subType)}
+    kept = {name: base for name, base in bases.items() if base.type in HELD | JEWELLERY or (base.type in WORN and base.subType)}
     rows = [row(name, base) for name, base in kept.items()]
     for name, block in uniques.items():
         base_name = block.strip().split('\n')[1].strip()

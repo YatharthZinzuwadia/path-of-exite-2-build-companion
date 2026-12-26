@@ -18,8 +18,13 @@ const verdictOf = ({ verdict, level }: ItemOrder) => ({
   own: 'Your build’s weapon', use: 'Use it', until: `Use it until level ${level}`, if: 'Only a very strong one', later: `From level ${level}`, no: 'Don’t use it',
 }[verdict]);
 const ORDER = ['own', 'use', 'until', 'if', 'later', 'no'];
-/** Kinds whose items go into four slots rather than a hand. */
-const isArmour = (type: string) => /^(Armour|Evasion|Energy Shield)/.test(type);
+const GROUPS = ['Weapons and shields', 'Armour', 'Jewellery'] as const;
+const groupOf = (type: string) => (/^(Armour|Evasion|Energy Shield)/.test(type) ? 'Armour' : ['Ring', 'Amulet', 'Belt'].includes(type) ? 'Jewellery' : 'Weapons and shields');
+/** The guide's own stat lists for this item, or for every slot of an armour kind. Slot names in the guides start alike: "Rings ×2", "Body". */
+const looksFor = (slots: Record<string, string[]>, type: string, slot = '') => {
+  const wanted = groupOf(type) === 'Armour' ? (slot && slot !== 'Jewellery' ? [slot.split(' ')[0]] : ['Helmet', 'Body', 'Gloves', 'Boots']) : [type];
+  return Object.entries(slots).filter(([name]) => wanted.some((w) => name.startsWith(w)));
+};
 
 export function FoundTab() {
   const { build, level, tools, setTool } = useBuild();
@@ -47,7 +52,7 @@ export function FoundTab() {
   };
   const covered = rows?.filter((row) => plans.some((p) => p.type === row[0])) ?? [];
   const found = picked && typed === picked[1] ? [] : searchItems(covered, typed);
-  const list = (armour: boolean) => plans.filter((p) => isArmour(p.type) === armour).sort((a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict));
+  const list = (group: string) => plans.filter((p) => groupOf(p.type) === group).sort((a, b) => ORDER.indexOf(a.verdict) - ORDER.indexOf(b.verdict));
 
   if (!plans.length) return <p className="section">The orders for this build are being researched. They show up here once they are checked.</p>;
 
@@ -60,7 +65,7 @@ export function FoundTab() {
         {found.length > 0 && (
           <ul className="found-list">
             {found.map(([type, name, base, , , slot]) => (
-              <li key={name}><button onClick={() => pick(type, name)}><b>{name}</b> <span className="muted">{base && `${base} · `}{type}{slot && ` · ${slot}`}</span></button></li>
+              <li key={name}><button onClick={() => pick(type, name)}><b>{name}</b> <span className="muted">{base && `${base} · `}{type}{slot && slot !== type && slot !== 'Jewellery' && ` · ${slot}`}</span></button></li>
             ))}
           </ul>
         )}
@@ -70,15 +75,15 @@ export function FoundTab() {
       {plan && <Plan plan={plan} item={picked} pick={(name) => pick(plan.type, name)} />}
       {plan && <button className="after" onClick={() => pick('')}>Show every kind again</button>}
 
-      {!plan && [false, true].map((armour) => (
-        <section className="zone" key={String(armour)}>
-          <h2>{armour ? 'Armour' : 'Weapons and shields'}</h2>
+      {!plan && GROUPS.map((group) => (
+        <section className="zone" key={group}>
+          <h2>{group}</h2>
           <ul className="area-list flat found-kinds">
-            {list(armour).map((p) => (
+            {list(group).map((p) => (
               <li key={p.type}><button className={p.verdict} onClick={() => pick(p.type)}><b>{p.type}</b><span className="count">{verdictOf(p)}{['no', 'if'].includes(p.verdict) && p.named?.some((n) => n.verdict !== 'no') && ', with exceptions'}</span></button></li>
             ))}
           </ul>
-          {!list(armour).length && <p className="muted">Being researched. It shows up here once it is checked.</p>}
+          {!list(group).length && <p className="muted">Being researched. It shows up here once it is checked.</p>}
         </section>
       ))}
       {plan && <p className="muted small"><PreviewHint /> Level {level} is set at the top of the page.</p>}
@@ -99,12 +104,14 @@ function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (nam
     <>
       <div className={`card before ${order.verdict === 'no' || over ? 'alert' : 'hot'}`}>
         <header><h2>{item?.[1] ?? plan.type}</h2><span className="muted">{over ? `Only good until level ${order.level}` : verdictOf(order)}</span></header>
-        {item && <p className="before muted">{[item[2], plan.type, item[5], item[3] > 1 && `needs level ${item[3]}`, ...needs].filter(Boolean).join(' · ')}{level < item[3] && <b className="bad"> · too early, keep it</b>}</p>}
+        {item && <p className="before muted">{[item[2], plan.type, item[5] !== 'Jewellery' && item[5], item[3] > 1 && `needs level ${item[3]}`, ...needs].filter(Boolean).join(' · ')}{level < item[3] && <b className="bad"> · too early, keep it</b>}</p>}
         {!over && <p className="before"><b><Named>{order.call}</Named></b></p>}
         <p className="muted before"><Named>{order.why}</Named></p>
         {order.after && <p className="before"><b className="good">{over ? 'Now' : `At level ${order.level! + 1}`}:</b> <Named>{order.after}</Named></p>}
         {order.verdict === 'own' && <p className="before"><Link href={tabHref(build.slug, 'skills')}>Its gems are on the Skills tab ({stageAt(build, level).name})</Link></p>}
-        {plan.stats && <div className="chips"><span className="muted">Look for:</span>{plan.stats.map((stat, i) => <span className="chip" key={stat}><b>{i + 1}</b>{stat}</span>)}</div>}
+        {!named && !over && plan.verdict !== 'no' && groupOf(plan.type) !== 'Weapons and shields' && looksFor(build.gear[stageAt(build, level).id].slots, plan.type, item?.[5]).map(([slot, stats]) => (
+          <div className="skillrow" key={slot}><b>{slot}</b><div className="chips">{stats.map((stat, i) => <span className="chip" key={stat}><b>{i + 1}</b><Named>{stat}</Named></span>)}</div></div>
+        ))}
       </div>
 
       {order.times && !over && <div className="after"><WeaponCalc times={order.times} /></div>}
@@ -122,7 +129,7 @@ function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (nam
           {order.stops && <p className="before"><b className="bad">Stops working:</b> <Named>{order.stops}</Named></p>}
         </div>
       )}
-      {plan.named && !named && (
+      {plan.named && !item && (
         <section className="zone">
           <h2>Named ones with their own answer</h2>
           <ul className="area-list flat found-kinds">

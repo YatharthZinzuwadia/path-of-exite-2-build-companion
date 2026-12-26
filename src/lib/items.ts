@@ -1,6 +1,6 @@
 // Finds an item by the name a player types, and tells which weapons a skill gem works with.
 
-/** [kind, name, base of a unique or '', level, [str, dex, int], armour slot or ''], as in items.json. */
+/** [kind, name, base of a unique or '', level, [str, dex, int], armour slot, 'Jewellery' or ''], as in items.json. */
 export type ItemRow = [kind: string, name: string, base: string, level: number, needs: number[], slot: string];
 
 const words = (text: string) => text.toLowerCase().replaceAll('’', "'").split(/[^a-z']+/).filter((w) => w.length > 1);

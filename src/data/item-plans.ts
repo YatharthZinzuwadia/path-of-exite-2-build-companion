@@ -14,7 +14,12 @@ const DUEL_GUIDE: Source = ['https://maxroll.gg/poe2/build-guides/eviscerate-mas
 /** A kind that isn't worth a gem. */
 const skip = (type: string, call: string, why: string): ItemPlan => ({ type, verdict: 'no', call, why, tiers: [], sources: [DATA] });
 
+/** A unique to wear up to a level. Which one to wear when is our own call, from its stats. */
+const wear = (name: string, level: number, call: string, why: string) => ({ name, verdict: 'until' as const, level, call, why, derived: 'how long to wear it, from its stats.', sources: [DATA] });
+const never = (name: string, why: string) => ({ name, verdict: 'no' as const, call: 'Don’t wear it. Disenchant it.', why, sources: [DATA] });
+
 // ---------- Duelist ----------
+const NO_INT = 'It needs Intelligence, and you have almost none.';
 const BACK_TO_SWORD = 'Ask the Hooded One to turn these gems back into uncut gems for gold, cut your sword gems again and disenchant this weapon. Sockets you added to those gems are lost.';
 const MACE_KEEPS = 'Infernal Cry, Herald of Ash, every passive and both ascendancy picks.';
 const MACE_STOPS = 'Bloodied Blade, Charged Slash and Skewer. They need a sword.';
@@ -177,6 +182,65 @@ const DUEL: ItemPlan[] = [
   skip('Targe', 'Don’t use it while leveling. Salvage or sell it.', 'Your two-handed sword leaves no hand for it.'),
   skip('Tower Shield', 'Don’t use it. Salvage or sell it.', 'Your two-handed sword leaves no hand for it.'),
   skip('Crest Shield', 'Don’t use it. Salvage or sell it.', 'Your two-handed sword leaves no hand for it.'),
+  // Things to wear
+  {
+    type: 'Armour', verdict: 'use', call: 'This is your armour, at every level. Wear the piece with more life and resistance.',
+    why: 'You have the Strength for all of it, and your late passives build on it. The stats below come first, in this order.', sources: [DUEL_GUIDE, DATA],
+    named: [
+      wear('Horns of Brynden', 12, 'Wear it until level 12.', 'It gives 20 to 30 Strength and Rage when you hit.'),
+      wear('Wings of Caelyn', 12, 'Wear it until level 12, when a weapon or gem asks for more Dexterity than you have.', 'It gives Dexterity.'),
+      wear('Ezomyte Peak', 26, 'Wear it from level 12 to 26.', 'It gives 50 to 80 life, regeneration and a lot of stun resistance.'),
+      wear('Thrillsteel', 40, 'Wear it from level 27 to 40.', 'You always have Onslaught, which makes everything faster.'),
+      wear('Blackbraid', 32, 'Wear it until level 32.', 'Its armour also works on elemental damage.'),
+      wear('The Infinite Pursuit', 32, 'Wear it from level 16 to 32.', '15% movement speed and 80 to 100 life.'),
+      wear('Birth of Fury', 64, 'Wear it from level 33, until you find boots with 25% movement speed, life and resistance.', '20% movement speed, life and fire resistance.'),
+      never('Lochtonial Caress', 'It lowers your mana.'),
+      never('Treefingers', 'Your passive tree already gives you Giant’s Blood.'),
+      never('Titanrot Cataphract', 'You can’t regenerate life with it.'),
+    ],
+  },
+  {
+    type: 'Armour + Evasion', verdict: 'until', level: 64, call: 'Wear it when it has more life and resistance than your piece.',
+    why: 'You have enough Dexterity for the bases up to level 33. From 65 your passives only build on armour.', sources: [DUEL_GUIDE, DATA],
+    named: [
+      wear('Belly of the Beast', 64, 'Wear it from level 33, until a rare has 100 life and two resistances.', 'It gives a lot of life, and your life flask heals at once.'),
+      wear('Jarngreipr', 32, 'Wear it from level 6 to 32.', 'Your Strength stands in for the Dexterity you lack on melee weapons and skills. It also gives life, attack speed and damage.'),
+      wear('Deathblow', 64, 'Wear it from level 33, until you find gloves with levels to melee skills.', 'You get life and mana for each kill, and it finishes weak enemies.'),
+      wear('The Knight-errant', 15, 'Wear it from level 6 to 15.', '10% movement speed.'),
+      never('Coat of Red', 'It makes you bleed when you are hit.'),
+    ],
+  },
+  { ...skip('Evasion', 'Don’t wear it. Keep one with life and two resistances in the stash for a Monk.', 'It needs more Dexterity than you have.'), named: [
+    wear('Northpaw', 5, 'Wear it until level 5.', 'It adds physical damage to your attacks.'),
+    wear('Goldrim', 40, 'Wear it for act bosses that use fire, cold or lightning, from level 14 to 40.', 'It gives 25 to 35% to all elemental resistances.'),
+  ] },
+  { ...skip('Armour + Energy Shield', 'Don’t wear it. Keep one with life and two resistances in the stash for your Druid.', NO_INT), named: [
+    wear('Crown of the Victor', 12, 'Wear it from level 5 to 12.', '+1 to all your skills, and life and mana for each kill.'),
+  ] },
+  { ...skip('Energy Shield', 'Don’t wear it. Keep one with life and two resistances in the stash for your Druid.', NO_INT), named: [
+    { name: 'Wanderlust', verdict: 'no', call: 'You can’t equip it. Stash it for a Monk.', why: 'It needs 17 Intelligence.', sources: [DATA] },
+  ] },
+  skip('Evasion + Energy Shield', 'Don’t wear it. Keep one with life and two resistances in the stash for a Monk.', NO_INT),
+  skip('Armour + Evasion + Energy Shield', 'Don’t wear it. Sell it.', NO_INT),
+  {
+    type: 'Ring', verdict: 'use', call: 'Wear the one with more of the stats below.', why: 'Rings need no attributes.', sources: [DUEL_GUIDE],
+    named: [
+      wear('Blackheart', 40, 'Wear it until your rare rings give added damage with life or resistance.', 'It adds physical and chaos damage.'),
+      wear('Death Rush', 64, 'Wear one from level 26, unless you wear Thrillsteel.', 'Each kill gives you Onslaught, which makes everything faster. It does not stack with Thrillsteel.'),
+      never('Thief\'s Torment', 'It blocks your other ring.'),
+    ],
+  },
+  {
+    type: 'Amulet', verdict: 'use', call: 'Wear the one with more of the stats below.', why: 'Amulets need no attributes.', sources: [DUEL_GUIDE],
+    named: [
+      wear('Revered Resin', 40, 'Wear it from level 8 to 40.', 'It gives life, and your life flask refills itself.'),
+      { name: 'Astramentis', verdict: 'use', call: 'Wear it.', why: 'It gives 50 to 100 to all attributes, which solves your lack of Dexterity.', sources: [DATA] },
+    ],
+  },
+  {
+    type: 'Belt', verdict: 'use', call: 'Wear the one with more of the stats below.', why: 'Belts need no attributes.', sources: [DUEL_GUIDE],
+    named: [wear('Birthright Buckle', 40, 'Wear it from level 14 to 40.', 'Your flasks get more charges, and heal at once when you are low.')],
+  },
 ];
 
 export const ITEM_PLANS: Record<string, ItemPlan[]> = { duel: DUEL };

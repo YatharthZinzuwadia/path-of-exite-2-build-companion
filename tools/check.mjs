@@ -154,7 +154,7 @@ const kindOf = new Map(itemRows.map(([kind, name]) => [name, kind]));
 for (const [id, plans] of Object.entries(ITEM_PLANS)) {
   const cards = json(`previews/${id}.json`);
   need(unique(plans.map(({ type }) => type)), `ITEM_PLANS ${id}: a kind is listed twice`);
-  // Every kind needs an answer, so that a search never ends in nothing. Armour may follow later, but then all of it.
+  // Every kind needs an answer, so that a search never ends in nothing. Things to wear may follow later, but then all of them.
   const armour = plans.some(({ type }) => kinds.get(type));
   for (const [kind, slot] of kinds) need((slot && !armour) || plans.some(({ type }) => type === kind), `ITEM_PLANS ${id}: no plan for "${kind}"`);
   for (const plan of plans) {
