@@ -13,6 +13,7 @@ const SALVAGE: Source = ['https://games.gg/path-of-exile-2/guides/path-of-exile-
 const CAMPAIGN: Source = ['https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide', 'Campaign guide, 12 Dec'];
 const SUPPLIES: Source = ['https://outputlag.com/guides/path-of-exile-2-how-to-get-supplies-varric-battles/', 'Supplies'];
 const ONE_SITE = 'The place comes from one site. The levels are worked out from the experience rule.';
+const GEMS = 'Don’t farm. Take the free ones listed on the Loot tab. Still short: turn a gem you don’t use back into an uncut gem at the Hooded One.';
 
 /** True in every act. */
 export const FARM_RULES: Advice[] = [
@@ -93,7 +94,7 @@ export const FARMING: FarmPhase[] = [
     rest: [
       { what: 'Gold', text: 'Don’t farm. Sell what you pick up. No Act 2 treasure room is known to refill.', source: cc('early-currency-farm', 'Early currency') },
       { what: 'Weapon', text: 'Check Shambrin at every new level. The base to look for is on the Loot tab.', source: TIPS },
-      { what: 'Uncut gems', text: 'Don’t farm. Take the free ones listed on the Loot tab. Still short: turn a gem you don’t use back into an uncut gem at the Hooded One.', source: TIPS },
+      { what: 'Uncut gems', text: GEMS, source: TIPS },
       { what: 'Spirit gem', text: 'Don’t farm. Rattlecage, the first boss of the Trial of the Sekhemas, gives one.', source: TIPS },
       { what: 'Orbs', text: 'Don’t farm. Break down what you don’t wear.', source: SALVAGE },
       { what: 'Runes', text: 'Don’t farm. Click the fallen Titan’s sword in The Titan Grotto.', source: cc('act-2', 'Act 2 guide, 12 Dec') },
@@ -122,10 +123,87 @@ export const FARMING: FarmPhase[] = [
     rest: [
       { what: 'Gold', text: 'Don’t farm. Pick up every golden idol in Utzaal and Aggorat and sell them all to Oswald.', source: cc('act-3', 'Act 3 guide, Dec 2026') },
       { what: 'Weapon and armour', text: 'At every new level visit the two hidden sellers: weapons at the camp in Infested Barrens, armour at the camp in Jungle Ruins.', source: cc('act-3', 'Act 3 guide, Dec 2026') },
-      { what: 'Uncut gems', text: 'Don’t farm. Take the free ones listed on the Loot tab. Still short: turn a gem you don’t use back into an uncut gem at the Hooded One.', source: TIPS },
+      { what: 'Uncut gems', text: GEMS, source: TIPS },
       { what: 'Orbs', text: 'Don’t farm. Break down what you don’t wear.', source: SALVAGE },
       { what: 'Trials', text: 'Don’t farm. Run The Trial of Chaos once, for your next two Ascendancy points.', source: cc('ascendancy-points-guide', 'Ascendancy guide, 10 Dec') },
       { what: 'League supplies', text: 'Don’t farm. Kill the guards of each cache you pass.', source: SUPPLIES },
+    ],
+  },
+  {
+    act: 'act4', name: 'Act 4', from: 45, to: 51, leaveAt: 48, source: SPEED,
+    order: 'Don’t farm Act 4.', why: 'Play straight through and leave it at level 48 or higher.',
+    farms: [
+      {
+        goal: 'Levels', area: 'Isle of Kin', levels: [41, 48],
+        when: 'Only if you are under 48 late in the act, or a boss stops you.',
+        steps: [
+          'Take the waypoint to Isle of Kin.',
+          'Clear the shore and the old mine. Kill the rare in the Beast Pen and every blue or yellow pack.',
+          'Stop before the Blind Beast. Ctrl+click the waypoint, pick NEW and run it again.',
+        ],
+        get: 'experience, gold, items to sell or break down, and random gems and orbs.',
+        unsure: ONE_SITE,
+        sources: [STRONGER, SPEED],
+      },
+    ],
+    rest: [
+      { what: 'Gold', text: 'Don’t farm. Finish the quest in Journey’s End: it pays 7,500 gold, once.', source: ['https://poexile.com/campaign/', 'Campaign list, 24 Dec'] },
+      { what: 'Orbs', text: 'Don’t farm. Ring both golden bells in Arastas for 3 Regal Orbs and 3 Exalted Orbs, once.', source: cc('act-4', 'Act 4 guide, Dec 2026') },
+      { what: 'Weapon and armour', text: 'Check Dannig at every new level. Before the last fight of the act, check Ruhaki in Ngakanu.', source: cc('act-4', 'Act 4 guide, Dec 2026') },
+      { what: 'Uncut gems', text: GEMS, source: TIPS },
+      { what: 'Verisium', text: 'Open every Expedition you meet. Don’t reset areas to look for more.', source: cc('runeforging', 'Runeforging guide, 23 Dec') },
+      { what: 'League supplies', text: 'Don’t farm. Kill the guards of each cache you pass.', source: SUPPLIES },
+    ],
+  },
+  {
+    act: 'act5', name: 'Act 5', from: 52, to: 59, leaveAt: 55, source: SPEED,
+    order: 'Don’t farm Act 5.', why: 'Play straight through and leave it at level 55 or higher.',
+    farms: [
+      {
+        goal: 'Levels', area: 'Gardens of Cecilia', levels: [51, 55],
+        when: 'Only if you are under 55 late in the act, or a boss stops you.',
+        steps: [
+          'Take the waypoint to the Gardens of Cecilia.',
+          'Clear it on the way to the Fallen Estates, the hedge maze included. Turn back at the exit.',
+          'Ctrl+click the waypoint, pick NEW and run it again.',
+        ],
+        get: 'experience, gold, items to sell or break down, and random gems and orbs.',
+        unsure: 'No guide names this place. We picked it because it has a waypoint and no boss.',
+        sources: [SPEED],
+      },
+    ],
+    rest: [
+      { what: 'Orbs', text: 'Don’t farm. Kill Phanos in the Temple of Wealth in Eternal Pantheon, once.', source: ['https://domistae.github.io/poe2-leveling/poe2_act5_guide.html', 'Act 5 leveling guide'] },
+      { what: 'Weapon', text: 'Check Cedrus at every new level.', source: cc('act-5', 'Act 5 guide, 12 Dec') },
+      { what: 'Weapon', build: 'monk', text: 'No seller in Act 5 is known to sell bows. Gamble for one at Ange.', source: cc('act-5', 'Act 5 guide, 12 Dec') },
+      { what: 'Runes', text: 'Don’t farm. Open the two chests of the giant chess board in the Gardens of Cecilia for two Greater Runes, once.', source: ['https://domistae.github.io/poe2-leveling/poe2_act5_guide.html', 'Act 5 leveling guide'] },
+      { what: 'Uncut gems', text: GEMS, source: TIPS },
+      { what: 'Gold', text: 'Don’t farm. Sell what you pick up.', source: cc('early-currency-farm', 'Early currency') },
+    ],
+  },
+  {
+    act: 'act6', name: 'Act 6', from: 60, to: 64, leaveAt: 58, source: SPEED,
+    order: 'Don’t farm Act 6.', why: 'Leave it at level 58 or higher. From 59 your first maps give full experience.',
+    farms: [
+      {
+        goal: 'Levels', area: 'Domain of the Beast', levels: [58, 60],
+        when: 'Only if the last bosses stop you. Under level 58 do this in the Corrupted Expanse instead.',
+        steps: [
+          'Take the waypoint to the Domain of the Beast.',
+          'Clear the path and break the essence crystals. Stop before the Nexus of Nightmare.',
+          'Ctrl+click the waypoint, pick NEW and run it again, until you beat the boss.',
+        ],
+        get: 'experience, gold, items to sell or break down, and essences from the crystals.',
+        danger: 'the monsters are 4 or more levels above you. Clear one pack at a time.',
+        unsure: 'The guide only says to farm the area before the boss. We worked out which one that is.',
+        sources: [STRONGER],
+      },
+    ],
+    rest: [
+      { what: 'Orbs', text: 'Don’t farm. Open the strongboxes before the Beast, and the Beast’s Loot chest after it, once.', source: ['https://raiddex.com/en/path-of-exile-2/guides/act-6', 'Act 6 guide, 12 Dec'] },
+      { what: 'Weapon and armour', text: 'Check Delwyn at every new level. Take the free unique from Kaladi in Asala’s Dream before you kill Asala.', source: ['https://pathofexile2guide.com/map/act-6/', 'Act 6 map guide'] },
+      { what: 'Uncut gems', text: 'Don’t farm. Keep spare ones for level 65, when your build changes.', source: TIPS },
+      { what: 'Abyss bones', text: 'Use every Gnawed bone before your first map. They stop working on items above item level 64.', source: cc('abyssal-bones', 'Abyss bones guide, 12 Dec') },
     ],
   },
 ];

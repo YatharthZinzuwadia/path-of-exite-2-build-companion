@@ -300,7 +300,7 @@ th{font:600 14px var(--display);color:var(--muted)}
 .found-kinds button{display:flex;gap:10px;align-items:center;height:100%}
 .found-kinds .count{color:var(--muted);font-size:14px}
 .found-kinds .own .count,.found-kinds .use .count{color:var(--good)}
-.found-kinds .until .count{color:var(--accent)}
+.found-kinds .until .count,.found-kinds .later .count{color:var(--accent)}
 
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}

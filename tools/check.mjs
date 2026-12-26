@@ -148,29 +148,33 @@ for (const { name, source, farms, rest } of FARMING) {
 }
 
 // Plans for found items: real kinds, gems that work with them, and levels without overlaps.
-const kinds = new Set(json('items.json').map(([kind]) => kind));
-const itemNames = new Set(json('items.json').map(([, name]) => name));
+const itemRows = json('items.json');
+const kinds = new Map(itemRows.map(([kind, , , , , slot]) => [kind, slot]));
+const kindOf = new Map(itemRows.map(([kind, name]) => [name, kind]));
 for (const [id, plans] of Object.entries(ITEM_PLANS)) {
   const cards = json(`previews/${id}.json`);
   need(unique(plans.map(({ type }) => type)), `ITEM_PLANS ${id}: a kind is listed twice`);
-  // Every kind needs an answer, so that a search never ends in nothing.
-  for (const kind of kinds) need(plans.some(({ type }) => type === kind), `ITEM_PLANS ${id}: no plan for "${kind}"`);
-  for (const { type, verdict, until, tiers, named = [], sources } of plans) {
-    const where = `ITEM_PLANS ${id} ${type}`;
-    need(kinds.has(type), `${where}: unknown kind`);
-    need((verdict === 'until') === Boolean(until), `${where}: "until" needs a level, and only there`);
-    need([...sources, ...named.map((n) => n.source)].every(([url]) => url.startsWith('https://')) && sources.length > 0, `${where}: no linked source`);
-    for (const { name } of named) need(itemNames.has(name), `${where}: unknown item "${name}"`);
-    tiers.forEach(({ from, to, slots }, i) => {
-      need(from <= to && (i === 0 || from > tiers[i - 1].to), `${where}: levels ${from} to ${to} overlap`);
-      for (const { s, sup, on } of slots) {
-        need(cards[s]?.kind === 'gem', `${where}: no gem card for "${s}". Run tools/previews.py`);
-        need(gemWorksWith(cards[s]?.weapon, on ?? type), `${where}: ${s} needs ${cards[s]?.weapon}`);
-        // A gem you can't use yet at the end of the range is a mistake.
-        need((cards[s]?.levels?.[(cards[s].tier ?? 1) - 1] ?? 1) <= to, `${where}: ${s} unlocks after level ${to}`);
-        for (const support of sup) need(support in SUP && support in cards, `${where}: support "${support}" is unknown or has no card`);
-      }
-    });
+  // Every kind needs an answer, so that a search never ends in nothing. Armour may follow later, but then all of it.
+  const armour = plans.some(({ type }) => kinds.get(type));
+  for (const [kind, slot] of kinds) need((slot && !armour) || plans.some(({ type }) => type === kind), `ITEM_PLANS ${id}: no plan for "${kind}"`);
+  for (const plan of plans) {
+    need(kinds.has(plan.type), `ITEM_PLANS ${id}: unknown kind "${plan.type}"`);
+    for (const { name } of plan.named ?? []) need(kindOf.get(name) === plan.type, `ITEM_PLANS ${id}: "${name}" is not a ${plan.type}`);
+    for (const { name, verdict, level, tiers = [], sources } of [plan, ...plan.named ?? []]) {
+      const where = `ITEM_PLANS ${id} ${name ?? plan.type}`;
+      need(['until', 'later'].includes(verdict) === Boolean(level), `${where}: "until" and "later" need a level, and only they`);
+      need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `${where}: no linked source`);
+      tiers.forEach(({ from, to, slots }, i) => {
+        need(from <= to && (i === 0 || from > tiers[i - 1].to), `${where}: levels ${from} to ${to} overlap`);
+        for (const { s, sup, on } of slots) {
+          need(cards[s]?.kind === 'gem', `${where}: no gem card for "${s}". Run tools/previews.py`);
+          need(gemWorksWith(cards[s]?.weapon, on ?? plan.type), `${where}: ${s} needs ${cards[s]?.weapon}`);
+          // A gem you can't use yet at the end of the range is a mistake.
+          need((cards[s]?.levels?.[(cards[s].tier ?? 1) - 1] ?? 1) <= to, `${where}: ${s} unlocks after level ${to}`);
+          for (const support of sup) need(support in SUP && support in cards, `${where}: support "${support}" is unknown or has no card`);
+        }
+      });
+    }
   }
 }
 

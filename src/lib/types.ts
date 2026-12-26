@@ -106,27 +106,31 @@ export type WeaponTier = {
   packs: Step[];
   bosses: Step[];
 };
-/** What one build does with one kind of weapon, off-hand or armour it finds. */
-export type ItemPlan = {
-  /** The game's name of the kind, as in items.json. */
-  type: string;
-  /** own = the build's normal weapon, use = as good, until = only up to that level, no = don't spend gems on it. */
-  verdict: 'own' | 'use' | 'until' | 'no';
-  until?: number;
-  /** The order, in one sentence. */
+/** The answer for a found item. */
+export type ItemOrder = {
+  /** own = the build's normal weapon, use = as good, until = up to and including `level`, later = from `level` on, no = not worth a gem. */
+  verdict: 'own' | 'use' | 'until' | 'later' | 'no';
+  level?: number;
+  /** The order, in one or two sentences. */
   call: string;
   why: string;
+  /** What to do when `level` is over. */
+  after?: string;
   /** Empty for things that change no skills, such as most armour. */
-  tiers: WeaponTier[];
-  /** Stats to look for on it, best first. */
-  stats?: string[];
+  tiers?: WeaponTier[];
   keeps?: string;
   stops?: string;
-  /** Items with a name that need their own order. */
-  named?: { name: string; text: string; source: Source }[];
   /** What we worked out from the game data, because no guide says it. */
   derived?: string;
   sources: Source[];
+};
+/** What one build does with one kind of weapon, off-hand or armour, and with named items that need another answer. */
+export type ItemPlan = ItemOrder & {
+  /** The game's name of the kind, as in items.json. */
+  type: string;
+  /** Stats to look for on it, best first. */
+  stats?: string[];
+  named?: (ItemOrder & { name: string })[];
 };
 
 export type Build = {

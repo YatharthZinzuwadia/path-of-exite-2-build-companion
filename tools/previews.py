@@ -287,8 +287,9 @@ def campaign_areas():
 
 
 # Found in a hand, or worn. The armour slots are grouped by what they protect with.
-HELD = {'Bow', 'Buckler', 'Claw', 'Crest Shield', 'Crossbow', 'Dagger', 'Flail', 'Focus', 'One Hand Axe', 'One Hand Mace', 'One Hand Sword', 'Quarterstaff',
-        'Quiver', 'Sceptre', 'Spear', 'Staff', 'Talisman', 'Targe', 'Tower Shield', 'Two Hand Axe', 'Two Hand Mace', 'Two Hand Sword', 'Wand'}
+# Axes, claws and flails are in the files but not in the game yet.
+HELD = {'Bow', 'Buckler', 'Crest Shield', 'Crossbow', 'Dagger', 'Focus', 'One Hand Mace', 'One Hand Sword', 'Quarterstaff',
+        'Quiver', 'Sceptre', 'Spear', 'Staff', 'Talisman', 'Targe', 'Tower Shield', 'Trap', 'Two Hand Mace', 'Two Hand Sword', 'Wand'}
 WORN = {'Helmet', 'Body Armour', 'Gloves', 'Boots'}
 
 
@@ -362,7 +363,7 @@ def main():
     for guide in guides:
         cards, missing = {}, []
         # Gems for other weapons and shields get their cards too.
-        extra = [slot for plan in guide['items'] for tier in plan['tiers'] for slot in tier['slots']]
+        extra = [slot for plan in guide['items'] for order in [plan, *plan.get('named', [])] for tier in order.get('tiers', []) for slot in tier['slots']]
         for name in dict.fromkeys([*guide['skills'], *(slot['s'] for slot in extra)]):
             if name in gems:
                 cards[name] = gem_card(gems[name])

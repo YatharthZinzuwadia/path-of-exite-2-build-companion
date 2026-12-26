@@ -8,14 +8,15 @@ import { stageAt } from '@/lib/guide';
 import { searchItems, type ItemRow } from '@/lib/items';
 import { at } from '@/lib/previews';
 import { tabHref } from '@/lib/tabs';
-import type { ItemPlan, WeaponTier } from '@/lib/types';
+import type { ItemOrder, ItemPlan, WeaponTier } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
-import { Sequence, SetBadge, SourceLine, SourceLink } from '../ui';
+import { Sequence, SetBadge, SourceLine } from '../ui';
 
-const VERDICT = { own: 'Your build’s weapon', use: 'Use it', until: 'Use it for now', no: 'Don’t socket for it' } as const;
-const verdictOf = ({ verdict, until }: ItemPlan) => (verdict === 'until' ? `Use it until level ${until}` : VERDICT[verdict]);
-const ORDER = ['own', 'use', 'until', 'no'];
+const verdictOf = ({ verdict, level }: ItemOrder) => ({
+  own: 'Your build’s weapon', use: 'Use it', until: `Use it until level ${level}`, later: `From level ${level}`, no: 'Don’t use it',
+}[verdict]);
+const ORDER = ['own', 'use', 'until', 'later', 'no'];
 /** Kinds whose items go into four slots rather than a hand. */
 const isArmour = (type: string) => /^(Armour|Evasion|Energy Shield)/.test(type);
 
@@ -65,7 +66,7 @@ export function FoundTab() {
         {rows && !found.length && typed.trim().length > 2 && picked?.[1] !== typed && <p className="muted">No item with that name. Pick its kind below.</p>}
       </div>
 
-      {plan && <Plan plan={plan} item={picked} />}
+      {plan && <Plan plan={plan} item={picked} pick={(name) => pick(plan.type, name)} />}
       {plan && <button className="after" onClick={() => pick('')}>Show every kind again</button>}
 
       {!plan && [false, true].map((armour) => (
@@ -73,9 +74,10 @@ export function FoundTab() {
           <h2>{armour ? 'Armour' : 'Weapons and shields'}</h2>
           <ul className="area-list flat found-kinds">
             {list(armour).map((p) => (
-              <li key={p.type}><button className={p.verdict} onClick={() => pick(p.type)}><b>{p.type}</b><span className="count">{verdictOf(p)}</span></button></li>
+              <li key={p.type}><button className={p.verdict} onClick={() => pick(p.type)}><b>{p.type}</b><span className="count">{verdictOf(p)}{p.verdict === 'no' && p.named?.some((n) => n.verdict !== 'no') && ', with exceptions'}</span></button></li>
             ))}
           </ul>
+          {!list(armour).length && <p className="muted">Being researched. It shows up here once it is checked.</p>}
         </section>
       ))}
       {plan && <p className="muted small"><PreviewHint /> Level {level} is set at the top of the page.</p>}
@@ -83,46 +85,51 @@ export function FoundTab() {
   );
 }
 
-function Plan({ plan, item }: { plan: ItemPlan; item?: ItemRow }) {
+function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (name: string) => void }) {
   const { build, level } = useBuild();
   const named = plan.named?.find(({ name }) => name === item?.[1]);
-  const over = plan.verdict === 'until' && level > plan.until!;
-  const now = plan.tiers.find((t) => level >= t.from && level <= t.to);
+  // A named item has its own answer.
+  const order: ItemOrder = named ?? plan;
+  const tiers = order.tiers ?? [];
+  const over = order.verdict === 'until' && level > order.level!;
+  const now = tiers.find((t) => level >= t.from && level <= t.to);
   const needs = item?.[4].map((value, i) => value > 0 && `${value} ${['Str', 'Dex', 'Int'][i]}`).filter(Boolean) ?? [];
   return (
     <>
-      <div className={`card before ${plan.verdict === 'no' || over ? 'alert' : 'hot'}`}>
-        <header><h2>{item?.[1] ?? plan.type}</h2><span className="muted">{over ? `Your level is past ${plan.until}` : verdictOf(plan)}</span></header>
-        {item && <p className="before muted">{[item[2], plan.type, item[5], `needs level ${item[3]}`, ...needs].filter(Boolean).join(' · ')}{level < item[3] && <b className="bad"> · too early, keep it</b>}</p>}
-        {named && <p className="before"><b><Named>{named.text}</Named></b> <SourceLink source={named.source} /></p>}
-        <p className="before"><b><Named>{plan.call}</Named></b></p>
-        <p className="muted before"><Named>{plan.why}</Named></p>
-        {plan.verdict === 'own' && <p className="before"><Link href={tabHref(build.slug, 'skills')}>Its gems are on the Skills tab ({stageAt(build, level).name})</Link></p>}
+      <div className={`card before ${order.verdict === 'no' || over ? 'alert' : 'hot'}`}>
+        <header><h2>{item?.[1] ?? plan.type}</h2><span className="muted">{over ? `Only good until level ${order.level}` : verdictOf(order)}</span></header>
+        {item && <p className="before muted">{[item[2], plan.type, item[5], item[3] > 1 && `needs level ${item[3]}`, ...needs].filter(Boolean).join(' · ')}{level < item[3] && <b className="bad"> · too early, keep it</b>}</p>}
+        {!over && <p className="before"><b><Named>{order.call}</Named></b></p>}
+        <p className="muted before"><Named>{order.why}</Named></p>
+        {order.after && <p className="before"><b className="good">{over ? 'Now' : `At level ${order.level! + 1}`}:</b> <Named>{order.after}</Named></p>}
+        {order.verdict === 'own' && <p className="before"><Link href={tabHref(build.slug, 'skills')}>Its gems are on the Skills tab ({stageAt(build, level).name})</Link></p>}
         {plan.stats && <div className="chips"><span className="muted">Look for:</span>{plan.stats.map((stat, i) => <span className="chip" key={stat}><b>{i + 1}</b>{stat}</span>)}</div>}
       </div>
 
       {now && !over && <Tier tier={now} open />}
-      {plan.tiers.filter((t) => t !== now).map((tier) => (
+      {tiers.filter((t) => t !== now).map((tier) => (
         <details className="how" key={tier.from}>
           <summary>Levels {tier.from} to {tier.to}</summary>
           <Tier tier={tier} />
         </details>
       ))}
 
-      {(plan.keeps || plan.stops) && (
+      {!over && (order.keeps || order.stops) && (
         <div className="card after">
-          {plan.keeps && <p className="before"><b className="good">Still works:</b> <Named>{plan.keeps}</Named></p>}
-          {plan.stops && <p className="before"><b className="bad">Stops working:</b> <Named>{plan.stops}</Named></p>}
+          {order.keeps && <p className="before"><b className="good">Still works:</b> <Named>{order.keeps}</Named></p>}
+          {order.stops && <p className="before"><b className="bad">Stops working:</b> <Named>{order.stops}</Named></p>}
         </div>
       )}
       {plan.named && !named && (
-        <div className="card after">
-          <header><h2>Special ones</h2></header>
-          {plan.named.map(({ name, text, source }) => <p className="before" key={name}><b><Named>{name}</Named>:</b> <Named>{text}</Named> <SourceLink source={source} /></p>)}
-        </div>
+        <section className="zone">
+          <h2>Named ones with their own answer</h2>
+          <ul className="area-list flat found-kinds">
+            {plan.named.map((n) => <li key={n.name}><button className={n.verdict} onClick={() => pick(n.name)}><b>{n.name}</b><span className="count">{verdictOf(n)}</span></button></li>)}
+          </ul>
+        </section>
       )}
-      {plan.derived && <p className="note">Worked out from the game data, not stated by a guide: {plan.derived}</p>}
-      <SourceLine sources={plan.sources} />
+      {order.derived && <p className="note">Worked out from the game data, not stated by a guide: {order.derived}</p>}
+      <SourceLine sources={order.sources} />
     </>
   );
 }
@@ -131,7 +138,8 @@ function Tier({ tier, open }: { tier: WeaponTier; open?: boolean }) {
   const { level, previews } = useBuild();
   return (
     <>
-      {open && <h2 className="section">Socket these, in this order</h2>}
+      {open && <h2 className="section">Socket these</h2>}
+      {open && <p className="muted">A spare uncut gem goes to the first one you don’t have yet.</p>}
       <div className="grid">
         {tier.slots.map(({ s, sup, why, set, on }, i) => {
           const card = previews?.cards[s];
