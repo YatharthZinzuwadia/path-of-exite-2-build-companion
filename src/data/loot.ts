@@ -103,7 +103,7 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { what: 'Uncut gems', text: 'Keep them for the new gems at level 65.', source: SKILLS },
     { what: 'Gnawed bones', text: 'Use every one now. They stop working above item level 64.', source: BONES },
     { what: 'Essence crystals in the Domain of the Beast', text: 'Use them on your gear before the last fight.', source: ACT6 },
-    { what: 'Strongboxes in the Nexus of Nightmare', text: 'Open them after the Beast is dead.', source: ACT6 },
+    { what: 'Strongboxes in the Nexus of Nightmare', text: 'Open them before you fight the Beast. The story sends you away soon after.', source: ['https://onlyfarms.gg/guides/path-of-exile-2-act-6-walkthrough/', 'Act 6 walkthrough, 17 Dec'] },
     { build: 'druid', what: 'Uncut gems', text: 'Raise Sunder, then Ancestral Warrior Totem. Keep one level 14 spirit gem for Berserk and sell the rest.', source: SKILLS },
   ],
   maps: [

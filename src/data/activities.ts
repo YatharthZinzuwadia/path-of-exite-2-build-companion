@@ -29,6 +29,12 @@ const QUESTS5: Source = ['https://www.destructoid.com/all-path-of-exile-2-act-5-
 const KEEN5: Source = ['https://www.keengamer.com/articles/guides/poe-2-1-0-act-5-walkthrough-all-bosses-quests-and-rewards/', 'Act 5 walkthrough, 22 Dec'];
 const SHOWGAMER5: Source = ['https://showgamer.com/en/prohozhdeniya-igr/9654-prohozhdenie-path-of-exile-2-akt-5-vse-bossy-kvesty-i-sekrety', 'Act 5 quests, 15 Dec'];
 const RAFE: Source = ['https://pathofexile2.th.gl/guides/the-rat-eater-walkthrough', 'Rafe, 22 Dec'];
+const SECRETS6: Source = ['https://outputlag.com/guides/path-of-exile-2-act-6-secrets-the-beast-dreams-oriana/', 'Act 6 secrets, 25 Dec'];
+const MAP6: Source = ['https://pathofexile2guide.com/map/act-6/', 'Act 6 map guide'];
+const SHOWGAMER6: Source = ['https://showgamer.com/en/prohozhdeniya-igr/9593-prohozhdenie-path-of-exile-2-akt-6-vse-zadaniya-i-bossy', 'Act 6 quests, 14 Dec'];
+const OVERGEAR6: Source = ['https://overgear.com/guides/poe-2/act-6-walkthrough/', 'Act 6 walkthrough, 16 Dec'];
+const FARMS6: Source = ['https://onlyfarms.gg/guides/path-of-exile-2-act-6-walkthrough/', 'Act 6 walkthrough, 17 Dec'];
+const ITALIAN6: Source = ['https://www.absolutegamer.it/atto-6-path-of-exile-2-guida-2/', 'Act 6 guide (Italian), 19 Dec'];
 
 // Everything to do in an area beyond what other files already hold, in the order to do it: secrets, side areas,
 // named enemies, people, chests, items. Checklist items, free gems and bosses are added by src/lib/areas.ts; an
@@ -154,14 +160,21 @@ export const ACTIVITIES: Partial<Record<ActId, Activity[]>> = {
     { id: 'x-5-square-of-the-savi-supply', area: 'Square of the Saviour', name: 'Supply chests', kind: 'chest', spot: 'Just before the last fight.', steps: ['Open them before you fight Lumerius.'], get: 'Supplies for the fight', sources: [ACT5] },
   ],
   act6: [
-    { id: 'x-6-asalas-dream-kaladi', area: "Asala's Dream", name: 'Kaladi at the Serene Interloper', kind: 'person', steps: ['Free Kaladi.'], get: 'Players report a unique item of your choice', unsure: 'the reward rests on player reports only.', sources: [ACT6, MISSABLES] },
-    { id: 'x-6-domain-of-the-beas-crystals', area: 'Domain of the Beast', name: 'Essence crystals', kind: 'item', spot: 'Crystals along the way to the Beast.', steps: ['Use them to craft your gear before the last fight.'], get: 'Free crafting', sources: [ACT6] },
-    { id: 'x-6-nexus-of-nightmare-boxes', area: 'Nexus of Nightmare', name: 'Strongboxes', kind: 'chest', steps: ['Kill the Beast first, then open them.'], get: 'Chests', sources: [ACT6] },
+    { id: 'x-6-asalas-dream-kaladi', area: "Asala's Dream", name: 'Kaladi at the Serene Interloper', kind: 'person', secret: true, spot: 'A waterfall near a checkpoint. The map shows a question mark, Serene Interloper.', steps: ['Do this before you fight Asala.', 'Go through the entrance at the waterfall into the Court of the Sacred Waters.', 'Walk to the far end and talk to Kaladi, the Water Priestess.', 'Choose Take Gift.', 'Take one item you can already wear that gives resistances or life.'], get: 'One unique item of your choice from a random set', reward: 'random', worth: { yes: true, why: 'the best free item in the act.' }, unsure: 'the gift rests on player reports.', sources: [MAP6, SHOWGAMER6, FARMS6, MISSABLES] },
+    { id: 'x-6-ivory-allegiance', area: "Asala's Dream", name: 'Ivory Allegiance', kind: 'rare', spot: 'A side area called Asala’s Ambition.', steps: ['Go in and kill the Reverent Warden and its pack.'], get: 'Loot', reward: 'random', worth: { yes: false, why: 'it is a detour for ordinary loot.' }, sources: [SHOWGAMER6, MAP6, FARMS6] },
+    { id: 'b-asala-the-divine-sekhema', area: "Asala's Dream", name: 'Asala, the Divine Sekhema', kind: 'boss', steps: ['Kill Asala.', 'Click Leave the Dream.', 'Open the Cocoon and talk to Asala. Without this the quest does not go on.'], get: 'Asala is free', worth: { yes: true, why: 'the story needs all three dreams.' }, sources: [ITALIAN6] },
+    { id: 'x-6-discarded-prototype', area: "Doryani's Dream", name: 'Discarded Prototype', kind: 'rare', spot: 'A large round open space in the middle.', steps: ['Kill it if you see it. Don’t search for it.'], get: 'Loot', reward: 'random', worth: { yes: false, why: 'it often does not appear.' }, unsure: 'one guide says it left the map on 17 Dec.', sources: [MAP6, SHOWGAMER6, SECRETS6] },
+    { id: 'b-doryani-the-prodigium', area: "Doryani's Dream", name: 'Doryani, the Prodigium', kind: 'boss', steps: ['Kill Doryani.', 'Click Leave the Dream.', 'Open the Cocoon and talk to Doryani. Without this the quest does not go on.'], get: 'Doryani is free', worth: { yes: true, why: 'the story needs all three dreams.' }, sources: [ITALIAN6] },
+    { id: 'x-6-jade-legacy', area: "Tavakai's Dream", name: 'Jade Legacy', kind: 'rare', spot: 'Akoya, turned to jade. The map marks it as Jade Legacy.', steps: ['Kill it if you see it. Don’t search for it.'], get: 'Loot', reward: 'random', worth: { yes: false, why: 'it is ordinary loot.' }, unsure: 'no source says where in the area it is.', sources: [SHOWGAMER6, SECRETS6] },
+    { id: 'b-tavakai-the-ngakuramakoi', area: "Tavakai's Dream", name: 'Tavakai, the Ngakuramakoi', kind: 'boss', steps: ['Kill Tavakai.', 'Click Leave the Dream.', 'Open the Cocoon and talk to Tavakai. Without this the quest does not go on.'], get: 'Tavakai is free', worth: { yes: true, why: 'the story needs all three dreams.' }, sources: [ITALIAN6] },
+    { id: 'x-6-domain-of-the-beas-crystals', area: 'Domain of the Beast', name: 'Essence crystals', kind: 'event', spot: 'Crystals with a monster frozen inside, on the way to the Nexus of Nightmare. The map marks them.', steps: ['Click the crystal a few times until it breaks.', 'Kill the monster.', 'Pick up the Essence.'], get: 'An Essence', reward: 'random', worth: { yes: true, why: 'it improves your gear right before the last fight.' }, sources: [MAP6, SECRETS6, OVERGEAR6] },
+    { id: 'x-6-nexus-of-nightmare-boxes', area: 'Nexus of Nightmare', name: 'Strongboxes', kind: 'chest', spot: 'The map marks them as Strongboxes.', steps: ['Do this before you fight the Beast.', 'Kill the monsters around the box.', 'Open it, then go to the next one.'], get: 'Loot', reward: 'random', worth: { yes: true, why: 'they are on the map, so you don’t have to search.' }, missable: 'the story sends you out of the area soon after the fight.', danger: 'opening one can wake a pack.', sources: [SECRETS6, FARMS6, ACT6] },
+    { id: 'x-6-beasts-loot', area: 'Nexus of Nightmare', name: 'The Beast’s Loot', kind: 'chest', spot: 'On the beach after the last fight, a little away from Doryani.', steps: ['Kill the Beast.', 'Open the chest on the beach.', 'Only then travel on.'], get: 'Loot', reward: 'random', worth: { yes: true, why: 'it is the chest for the last boss.' }, sources: [['https://raiddex.com/en/path-of-exile-2/guides/act-6', 'Act 6 guide, 12 Dec'], ITALIAN6, PUZZLES] },
   ],
 };
 
 /** Acts whose research is in, so an area with nothing hidden isn't mistaken for one that wasn't looked at. */
-export const RESEARCHED: { secrets: ActId[]; everything: ActId[] } = { secrets: ['act1', 'act4', 'act5'], everything: [] };
+export const RESEARCHED: { secrets: ActId[]; everything: ActId[] } = { secrets: ['act1', 'act4', 'act5', 'act6'], everything: [] };
 
 /** Areas you can go to and from, as the route in where.ts describes them. Town stands for the map or boat there.
  * A missing link means no source states the way. */
