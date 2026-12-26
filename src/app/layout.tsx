@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link className="site-name" href="/"><Image src={logo as StaticImageData} alt="" width={30} height={30} unoptimized loading="eager" />{SITE_NAME}</Link>
           <Link href="/#classes">Classes</Link>
           <Link href="/campaign">Campaign</Link>
-          <Link href="/secrets">Secrets</Link>
+          <Link href="/areas">Areas</Link>
           <Link href="/progress">Progress</Link>
         </nav>
         {children}

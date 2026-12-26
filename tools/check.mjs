@@ -5,8 +5,9 @@ import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
 import { ANSWERS, FACTS } from '../src/data/compare.ts';
 import { BASES, MISSING, ORBS, SORT, SPARE, SUPPLIES, UNLOCKS } from '../src/data/loot.ts';
 import { FREE_GEMS, ITEMS, LOOK, PICKS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
-import { NOTHING_FOUND, SECRETS } from '../src/data/secrets.ts';
+import { ACTIVITIES, LINKS } from '../src/data/activities.ts';
 import { SUP } from '../src/data/supports.ts';
+import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
 
 const json = (file) => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
 const tree = json('tree.json');
@@ -116,19 +117,21 @@ for (const area of Object.keys(LOOK)) need(areas.has(area), `where.ts: unknown a
 const sourced = [...Object.values(ITEMS), ...Object.values(TASKS), ...freeGems, ...[SPARE, MISSING, VENDORS, SUPPLIES, UNLOCKS, BASES, ORBS].flatMap((acts) => Object.values(acts).flat()), ...SORT.campaign, ...SORT.maps];
 for (const { text, source } of sourced) need(source?.[0]?.startsWith('https://'), `where.ts or loot.ts: no source for "${text}"`);
 
-// Secrets: real campaign areas, steps to follow, linked sources, and ids no other tick uses.
-const secrets = Object.entries(SECRETS).flatMap(([act, list]) => list.map((secret) => ({ ...secret, act })));
-need(unique([...ids, ...freeGems.map((gem) => gem.id), ...secrets.map(({ id }) => id)]), 'SECRETS: duplicate id');
-for (const { id, act, area, steps, sources } of secrets) {
-  need(act === 'maps' || areas.has(area), `SECRETS: ${id} has unknown area "${area}"`);
-  need(/^s-[a-z0-9-]+$/.test(id), `SECRETS: id "${id}" should look like s-1-name`);
-  need(steps.length > 0, `SECRETS: ${id} has no steps`);
-  need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `SECRETS: ${id} has no linked source`);
+// Activities: real areas, sources, and ids no other tick uses. An entry may replace a checklist item, gem or boss of its own area.
+const activities = Object.entries(ACTIVITIES).flatMap(([act, list]) => list.map((activity) => ({ ...activity, act })));
+need(unique(activities.map(({ id }) => id)), 'ACTIVITIES: duplicate id');
+const known = new Map(AREA_LIST.flatMap(({ name }) => builtIn(name)).map((item) => [item.id, item.area]));
+for (const { id, act, area, name, steps, sources } of activities) {
+  need(act === 'maps' || areas.has(area), `ACTIVITIES: ${id} has unknown area "${area}"`);
+  need(known.get(id) === area || (!known.has(id) && /^x-[a-z0-9-]{1,60}$/.test(id)), `ACTIVITIES: id "${id}" should look like x-1-name, or be the id of what it replaces`);
+  need(steps.length > 0, `ACTIVITIES: ${id} has no steps`);
+  need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `ACTIVITIES: ${id} has no linked source`);
+  need(id === bossId(name) || !known.has(bossId(name)), `ACTIVITIES: ${id} should have the id ${bossId(name)}, the boss it describes`);
 }
-for (const [act, list] of Object.entries(NOTHING_FOUND)) for (const area of list) need(act === 'maps' || (areas.has(area) && !secrets.some((secret) => secret.area === area)), `NOTHING_FOUND: "${area}" is unknown or has a secret`);
+for (const name of LINKS.flat()) need(areas.has(name), `LINKS: unknown area "${name}"`);
 
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log(`OK: ${steps.join(' + ')} passive steps, ${ids.length} checklist items, ${secrets.length} secrets, ${classes.length} classes`);
+console.log(`OK: ${steps.join(' + ')} passive steps, ${ids.length} checklist items, ${activities.length} activities, ${classes.length} classes`);

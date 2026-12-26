@@ -230,29 +230,39 @@ th{font:600 14px var(--display);color:var(--muted)}
 .route .side{padding-left:44px}
 .route .side::after{left:26px;top:5px;width:8px;height:8px;background:var(--panel);border:2px solid var(--accent)}
 .route .side b::before{content:'';position:absolute;left:8px;top:10px;width:18px;border-top:2px solid var(--line)}
-.route b{font:600 16px var(--display)}
+.route b{font:600 16px var(--display)} .route b a{color:inherit}
 .route .get{color:var(--good)}
 
-/* Secrets page: search box, act filter, then one block per area */
+/* Area pages: search and filters, the list of areas, then one tick card per activity */
 .find{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;display:grid;gap:8px;border-bottom:1px solid var(--line)}
-.find input[type=search]{width:100%;font-size:17px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
-.zone{margin-top:20px;scroll-margin-top:120px}
+.find input{width:100%;font-size:17px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.area-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.area-list a{display:flex;gap:10px;align-items:baseline;height:100%;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}
+.area-list a:hover{border-color:var(--accent)}
+.area-list b{font:600 17px var(--display)}
+.area-list .count{margin-left:auto;white-space:nowrap}
+.area-list .side{padding-left:18px} .area-list.flat{margin-top:0} .area-list.flat .side{padding-left:0}
+.zone{margin-top:20px}
 .zone h2{font-size:22px;margin-bottom:8px}
-.zone h2 .muted{font:400 14px var(--body)}
-.secret summary{cursor:pointer;list-style:none}
-.secret summary::-webkit-details-marker{display:none}
-.secret h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.secret h3 .badge{color:var(--muted)}
-.secret p{margin:5px 0 0;font-size:14px}
-.secret .label{color:var(--accent);font-weight:600}
-.secret .get{color:var(--good)}
-.secret .open::before{content:'Show steps'} .secret[open] .open::before{content:'Hide steps'}
-.secret .chips{margin-top:7px}
-.secret .open{display:block;margin-top:6px;color:var(--accent);font-size:13px}
-.secret .steps{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
-.secret .steps li::marker{color:var(--accent);font-weight:700}
-.secret.done summary{opacity:.5}
-.secret .warn{color:var(--bad)}
+.zone h2 a{color:inherit}
+.muted.small-type{font:400 14px var(--body)}
+.activity>label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.activity>label input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.activity h3{flex:1}
+.activity .badge{color:var(--muted);margin-top:4px} .activity .badge.is-secret{color:var(--set2)} .activity .badge.is-rare{color:#e8d44d} .activity .badge.is-magic{color:#8a8aff}
+.activity .body{margin-left:30px}
+.activity p{margin:5px 0 0;font-size:14px}
+.activity .label{color:var(--accent);font-weight:600}
+.activity .get{color:var(--good)}
+.activity .chips{margin-top:7px}
+.activity details{margin-top:6px}
+.activity summary{cursor:pointer;color:var(--accent);font-size:13px}
+.activity .steps li::marker{color:var(--accent);font-weight:700}
+.activity.done{opacity:.5}
+.activity .warn{color:var(--bad)}
+.nearby{display:flex;flex-wrap:wrap;gap:6px}
+.nearby a{padding:7px 12px;background:var(--raise);border:1px solid var(--line);border-radius:6px;color:inherit;text-decoration:none;font:600 15px var(--display)}
+.nearby a:hover{border-color:var(--accent)}
 
 /* Home, class and progress pages */
 .intro{padding:14px 0 6px}
@@ -287,7 +297,6 @@ button:disabled{opacity:.5;cursor:default}
   .site{justify-content:space-between}
   .site .site-name{width:100%} /* the links take a line of their own */
   .find{position:static}
-  .zone{scroll-margin-top:12px}
   .b-name{font-size:16px} .build .pick{position:static;align-self:flex-start;margin-top:3px}
   .build[aria-current]{order:-1} /* the row scrolls sideways here, so the open build comes first */
   .lvl-btns button{padding:2px 7px}

@@ -29,29 +29,31 @@ export type Stop = { area: string; how: string; side?: boolean; wp?: boolean };
 /** One order for one situation. act is the verb shown in front: Use, Sell, Salvage... A list is done step by step. build limits it to one guide, where it replaces the general row of the same name. */
 export type Advice = { what: string; act?: string; text: string | string[]; source: Source; build?: string };
 
-/** Something hidden in an area. spot = what you see first, since layouts are random; steps = one action each, in order. */
-export type Secret = {
+/** One thing to do in an area. spot = what you see first, since layouts are random; steps = one action each, in order. */
+export type Activity = {
   id: string;
   area: string;
   name: string;
-  kind: 'room' | 'chest' | 'boss' | 'person' | 'item' | 'puzzle' | 'event';
-  spot: string;
+  kind: 'quest' | 'gem' | 'side' | 'boss' | 'rare' | 'magic' | 'person' | 'room' | 'chest' | 'item' | 'puzzle' | 'event';
+  /** Hidden: you walk past it unless you know the landmark. */
+  secret?: true;
+  spot?: string;
   steps: string[];
-  get: string;
+  get?: string;
   /** once = one time per character, again = back in every new instance. Leave out when no source says. */
   repeat?: 'once' | 'again';
   /** What exactly repeats, when only a part does. */
   repeatNote?: string;
-  /** Set when it isn't backed by a current source, with the reason. */
-  unsure?: string;
-  /** Our call: true = go for it, false = skip it. why is one short reason. */
-  worth: { yes: boolean; why: string };
+  /** Our call: yes = go for it, no = only for finishing the area. why is one short reason. */
+  worth?: { yes: boolean; why: string };
   /** When it is gone for good. */
   missable?: string;
   /** What can kill you there. */
   danger?: string;
   /** Leave out when no source says whether the reward is always the same. */
   reward?: 'fixed' | 'random';
+  /** Set when it isn't backed by a current source, with the reason. */
+  unsure?: string;
   sources: Source[];
 };
 
