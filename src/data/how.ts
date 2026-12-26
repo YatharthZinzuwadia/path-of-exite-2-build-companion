@@ -1,15 +1,17 @@
+import type { Source } from '../lib/types.ts';
+
 // How to do each thing the guides ask for, one action per step: where to go, what to look for, what to pick up, who to
 // bring it to. Keyed by the saved id of a checklist item or free gem. The source stands with the item in where.ts.
 // Names of areas, people and quest items open their own card, so a step doesn't have to repeat where those are.
 export const HOW: Record<string, string[]> = {
   // Act 1
-  a1a: ['Talk to Renly in Clearfell Encampment, once The Hooded One is healed. That starts the quest.', 'Go to Ogham Village. Look for the big building with the anvil sign: that is his workshop.', 'Pick up Renly’s Smithing Tools inside.', 'Loot the chest next to the tools: an Artificer’s Orb and a Blank Rune.', 'Take the tools back to Renly. The Salvage Bench now works in every town.', 'Swap the Blank Rune with Renly for a real one.'],
-  a1b: ['Go to Clearfell. Beira is near the middle: follow the singing.', 'Kill her. If she kills you, come back one level later.', 'Pick up the Head of the Winter Wolf she drops.', 'Right-click it in your bag. Without that you get nothing.'],
-  a1c: ['Go to the Hunting Grounds and check the corners of the area.', 'Look for a wooden swing gate by a sunken arena. The Crowbell is behind it.', 'Kill it.'],
-  a1d: ['Enter Freythorn from the Hunting Grounds.', 'Activate the three small Ritual Altars. Each finished ritual leaves a dark trail to the next one.', 'Activate the large altar and kill the King in the Mists.', 'Pick up the Gembloom Skull and right-click it in your bag.'],
-  a1e: ['Go to the Ogham Farmlands and follow the main road until it is blocked by broken carts.', 'Search the village huts behind the carts. Una’s Lute is inside one of them.', 'Pick it up.', 'Go back to Clearfell Encampment by waypoint or portal.', 'Give the lute to Una. She stands in town and also sells flasks and jewellery.'],
-  a1f: ['Go to the first floor of Ogham Manor. The act boss is on the top floor, so do this on the way.', 'Read the Psalm of Madness there. That calls Candlemass.', 'Kill Candlemass.', 'Pick up Candlemass’ Essence and use it: +20 maximum life.'],
-  a1g: ['Free Varric from the prison caravan in Clearfell.', 'Go to the Mausoleum of the Praetor and follow the Rite of Blood marker.', 'Click the switch on the pillar outside the Blood Basin room.', 'Use the basin and kill the Sanguar Acolyte.', 'Pick up the Reforging Hammer and take it to Varric in Clearfell Encampment.', 'You get the Reforging Bench, one Sanguar Resin and a weapon.'],
+  a1a: ['Talk to Renly in Clearfell Encampment, once The Hooded One is healed. That starts the quest.', 'Go to Ogham Village. Look for the smithy with the anvil sign: a thatched hut over an open fire pit, with a grindstone and a checkpoint.', 'Pick up Renly’s Smithing Tools. They lie next to the workbench across the lane, against a broken wall.', 'Loot the chest next to the tools: an Artificer’s Orb and a Blank Rune.', 'Take the tools back to Renly. The Salvage Bench now works in every town.', 'Swap the Blank Rune with Renly for a real one.'],
+  a1b: ['Go to Clearfell. Beira is in a clearing east of the waypoint, near the middle: follow the singing.', 'Kill her. If she kills you, come back one level later.', 'Pick up the Head of the Winter Wolf she drops.', 'Right-click it in your bag. Without that you get nothing.'],
+  a1c: ['Go to the Hunting Grounds and check the corners of the area.', 'Look for a wooden swing gate by a sunken arena. The Crowbell is often behind it. Not there? Look in the grass between the bramble thickets.', 'Fight it. It runs off twice, so follow it.', 'Kill it.'],
+  a1d: ['Enter Freythorn from the Hunting Grounds.', 'Activate the three small Ritual Altars. Each has a checkpoint and lasts 30 to 80 seconds. A dark trail then leads to the next one.', 'Activate the large altar. After about two minutes the King in the Mists appears.', 'Kill the King.', 'Pick up the Gembloom Skull and right-click it in your bag.'],
+  a1e: ['Go to the Ogham Farmlands and follow the main road until it is blocked by broken carts.', 'Behind them, look for a large round hut inside a circle of stone wall, with a checkpoint right outside. On the small map it is a pale round shape, sometimes at the edge. The small thatched huts are not it.', 'Go in and pick up Una’s Lute.', 'Go back to Clearfell Encampment by waypoint or portal.', 'Give the lute to Una. She stands in town and also sells flasks and jewellery.'],
+  a1f: ['Go to the first floor of Ogham Manor. The act boss is on the top floor, so do this on the way.', 'Find the chapel, near the hall with the church benches, and read the Psalm of Madness. That calls Candlemass.', 'Kill Candlemass.', 'Pick up Candlemass’ Essence and use it: +20 maximum life.'],
+  a1g: ['Free Varric from the prison caravan in Clearfell.', 'Go to the Mausoleum of the Praetor. Along the outer walls, look for a sealed room with barred windows and a pool of blood inside.', 'From outside, click the small switch on the pillar next to the stone door. It glows blue when you are close.', 'Go in, summon Varric and talk to him.', 'Use the Blood Basin and kill the Sanguar Acolyte.', 'Pick up the Reforging Hammer and take it to Varric in Clearfell Encampment.', 'You get the Reforging Bench, one Sanguar Resin and a weapon.'],
   // Act 2
   a2a: ['Open the Desert Map in The Ardura Caravan and travel to Keth.', 'Head the way the entrance faces. Look for a pit with a checkpoint, near the middle.', 'Go down and kill Kabala.', 'Pick up the Book of Specialisation and right-click it in your bag.'],
   a2b: ['Kill monsters in The Bone Pits until the Sun Clan Relic drops.', 'Kill monsters in Keth, The Lost City or the Buried Shrines until the Kabala Clan Relic drops.', 'Go to the Valley of the Titans. The Relic Altar is next to the waypoint.', 'Put both relics on the altar.', 'Pick your reward. You can change it later at the same altar.'],
@@ -49,13 +51,14 @@ export const HOW: Record<string, string[]> = {
   e7: ['Take the Origin Spark and the Origin Cradle to the centre of the Fortress, above the Burning Monolith.', 'Kill the Arbiter of Divinity. In the story fight you can retry as often as you need.', 'Then run the maps with an icon in the Fortress until your Atlas tree is full.'],
   e8: ['Get a Djinn Barya of level 75 or higher that shows 4 trials. It drops in maps of tier 11 and up, or buy one on the trade site.', 'Equip relics with Honour Resistance.', 'Travel to The Ardura Caravan and open the Desert Map to the Trial of the Sekhemas.', 'Clear 4 floors and kill Zarokh, the Temporal.', 'Spend your last two ascendancy points.'],
   // Free gems
-  g1c: ['Find the campsite in Clearfell, on the far side from Mud Burrow.', 'Open the Abandoned Stash there.'],
-  g1e: ['Find the Witch Hut in The Grelwood.', 'Kill Areagne there.', 'Loot the cauldron too: a free life flask and mana flask.'],
+  g1c: ['Find the Mysterious Campsite in Clearfell: a camp with a campfire, on the far side from Mud Burrow.', 'Open the Abandoned Stash there.'],
+  g1e: ['Find the Witch Hut in The Grelwood: north-east of the Tree of Souls, with a cauldron and a checkpoint.', 'Kill Areagne there.', 'Loot the cauldron too: a free life flask and mana flask.'],
+  g1f: ['Look for a ring of thorn vines in The Grelwood, with a checkpoint at its edge. The map marks it as The Moving Bramble.', 'Kill the Brambleghast.'],
   g1h: ['Look for a narrow corridor in the Tomb of the Consort with an Embattled Trove in it.', 'Open the trove and kill what ambushes you.'],
-  g1j: ['Search the edge of the Hunting Grounds for the Dryadic Ritual.', 'Kill the rare treant.'],
-  g1l: ['Look for the Crop Circle in the Ogham Farmlands.', 'Kill the rare Feral Mutt there.'],
+  g1j: ['Search the edge of the Hunting Grounds for the Dryadic Ritual: an old stone circle.', 'Kill the rare treant.'],
+  g1l: ['Look for the Crop Circle in the Ogham Farmlands: flattened corn with scarecrows around it and a checkpoint nearby.', 'Kill the rare Feral Mutt and its dogs.'],
   g1m: ['Kill The Executioner in Ogham Village.', 'Free the prisoner.', 'Go to Clearfell Encampment and talk to Leitis.'],
-  g1n: ['Find The Gallows in The Manor Ramparts.', 'Cut down the Hanged Man.'],
+  g1n: ['Find The Gallows in The Manor Ramparts: a wooden scaffold in the north-west corner, with a checkpoint to its east.', 'Click the Rope on it to cut down the Hanged Man.'],
   g2a: ['Spears in the ground of the Vastiri Outskirts point to Rathbreaker. Follow them.', 'Kill Rathbreaker.', 'Talk to Zarka in The Ardura Caravan.'],
   g2c: ['Go through the Traitor’s Passage to The Halani Gates.', 'There are three gates. The third is broken: go through it.', 'Kill Jamanra, the Risen King.', 'Talk to Zarka in The Ardura Caravan.'],
   g2d: ['Go to The Bone Pits, through the Mastodon Badlands.', 'Kill Iktab and Ekbab and pick up the Mastodon Tusks.', 'Take the tusks to Zarka in The Ardura Caravan.'],
@@ -65,6 +68,30 @@ export const HOW: Record<string, string[]> = {
   g3c: ['Find the optional entrance to The Molten Vault in The Drowned City.', 'Kill Mektul and pick up the Hammer of Kamasa.', 'Take it to Oswald in Ziggurat Encampment. That also opens the Forgemaster’s Bench.'],
   g4g: ['Finish the steps of the Mist-shrouded Tome quest up to Omniphobia.', 'Kill Omniphobia in Journey’s End.', 'Talk to Tujen in Kingsmarch.'],
   g5a: ['Get the Gemcrust Skull in the Blighted Crypt first.', 'Talk to Elwynian.'],
+};
+
+/** Pages the extra landmarks in a step come from, next to the item's own source. */
+const page = (path: string, label: string): Source => [`https://allthings.how/path-of-exile-2-${path}/`, label];
+const WALK1 = page('act-1-walkthrough', 'Act 1 walkthrough, 22 Dec');
+export const HOW_SOURCES: Record<string, Source> = {
+  a1a: page('salvage-bench', 'Salvage Bench, 22 Dec'), a1b: WALK1, a1c: page('the-crowbell', 'Crowbell, 22 Dec'),
+  a1d: page('freythorn-king-in-the-mists', 'Freythorn, 22 Dec'), a1e: page('lost-lute', 'Una’s Lute, 22 Dec'), a1f: page('ogham-manor', 'Ogham Manor, 23 Dec'),
+  a1g: ['https://outputlag.com/guides/path-of-exile-2-mausoleum-of-the-praetor-blood-basin-forged-in-blood/', 'Blood Basin, 16 Dec'],
+  g1e: WALK1, g1f: page('brambleghast', 'Brambleghast, 21 Dec'), g1l: WALK1, g1n: WALK1,
+  a4c: ['https://pathofexile2guide.com/map/act-4/', 'Act 4 map guide'], a4g: ['https://pathofexile2guide.com/map/act-4/', 'Act 4 map guide'],
+  a4d: ['https://overgear.com/guides/poe-2/act-4-walkthrough/', 'Act 4 walkthrough, 14 Dec'], a4b: ['https://outputlag.com/guides/path-of-exile-2-act-4-secrets-bosses-kingsmarch-missables/', 'Act 4 secrets, 25 Dec'],
+};
+
+/** What to do in any area so that nothing is missed. */
+export const LOOK_TIPS = {
+  steps: [
+    'Press Tab and keep the map on. A hidden place shows its name when you come close.',
+    'Before you leave, press U and look at the area on the world map. It lists the marked places by name.',
+    'A plus sign there is a permanent reward. It turns grey once you have it.',
+    'Missed one? Go back by waypoint. No permanent reward locks when you leave an act.',
+    'For a fresh area with the monsters back, hold Ctrl, click its waypoint and pick NEW. It also gets a new layout.',
+  ],
+  sources: [['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Tips, 11 Dec'], page('forgotten-riches', 'Forgotten Riches, 22 Dec'), page('how-to-reset-instance', 'New copies, 22 Dec'), ['https://outputlag.com/guides/path-of-exile-2-permanent-campaign-buffs-rewards-checklist/', 'Permanent rewards, 12 Dec']] as Source[],
 };
 
 /** The four ascendancy trials, in order. The first two are also on the campaign checklist. */
@@ -77,7 +104,7 @@ export const TRIAL_STEPS: string[][] = [
 
 /** Quest items and places the steps name: what it is, where you get it, and what to do with it. `area` makes a link. */
 export const THINGS: Record<string, { what: string; get: string; use?: string; area?: string }> = {
-  'Una’s Lute': { what: 'Quest item', get: 'In a village hut in the Ogham Farmlands, behind the broken carts on the main road.', use: 'Give it to Una in Clearfell Encampment for 2 weapon set points.', area: 'Ogham Farmlands' },
+  'Una’s Lute': { what: 'Quest item', get: 'In Una’s Hut in the Ogham Farmlands: the large round hut inside a circle of stone wall, with a checkpoint outside.', use: 'Give it to Una in Clearfell Encampment for 2 weapon set points.', area: 'Ogham Farmlands' },
   'Renly’s Smithing Tools': { what: 'Quest item', get: 'In Renly’s workshop in Ogham Village: the big building with the anvil sign.', use: 'Give them to Renly in Clearfell Encampment. That opens the Salvage Bench.', area: 'Ogham Village' },
   'Blank Rune': { what: 'Item', get: 'In the chest next to Renly’s tools in Ogham Village.', use: 'Swap it with Renly for a real rune.', area: 'Ogham Village' },
   'Head of the Winter Wolf': { what: 'Reward item', get: 'Beira drops it in Clearfell.', use: 'Right-click it in your bag for +10% cold resistance.', area: 'Clearfell' },

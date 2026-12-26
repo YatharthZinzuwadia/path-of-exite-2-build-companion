@@ -4,13 +4,14 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BUILDS } from '@/data/builds';
 import { ACTS } from '@/data/campaign';
+import { LOOK_TIPS } from '@/data/how';
 import { activitiesOf, AREA_LIST, areaHref, grouped, matches, neighbours, type Area } from '@/lib/areas';
 import { actIndex } from '@/lib/guide';
 import { ANY_CHARACTER } from '@/lib/progress';
 import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
 import type { ActId, Activity } from '@/lib/types';
 import { Named } from './preview';
-import { SourceLink, Steps } from './ui';
+import { SourceLine, SourceLink, Steps } from './ui';
 
 const KIND: Record<Activity['kind'], string> = {
   quest: 'Reward', gem: 'Free gem', side: 'Side area', boss: 'Boss', rare: 'Yellow name', magic: 'Blue name', person: 'Person',
@@ -65,6 +66,11 @@ export function AreaFinder() {
           {filters.map((name) => <button key={name} aria-pressed={name === on} onClick={() => setFilter(name === on ? null : name)}>{name}</button>)}
         </span>
       </div>
+      <details className="how">
+        <summary>How to find everything in any area</summary>
+        <Steps steps={LOOK_TIPS.steps} />
+        <SourceLine sources={LOOK_TIPS.sources} />
+      </details>
       {listed.length > 0 && (
         <ul className="area-list">
           {listed.map((area) => <AreaRow key={area.name} area={area} checks={checks} />)}

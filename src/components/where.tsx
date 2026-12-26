@@ -4,7 +4,7 @@ import AREAS from '@/data/areas.json';
 import Link from 'next/link';
 import { ACTS } from '@/data/campaign';
 import { MISSING, SPARE } from '@/data/loot';
-import { HOW } from '@/data/how';
+import { HOW, HOW_SOURCES } from '@/data/how';
 import { CUTS, FREE_GEMS, LOOK, LOOK_SOURCE, PICKS, ROUTE, TASKS, VENDORS } from '@/data/where';
 import { SUP } from '@/data/supports';
 import { isReady } from '@/lib/guide';
@@ -33,7 +33,7 @@ function Directions({ id, where, open }: { id: string; where?: Where; open?: boo
   const { area, source } = where;
   return (
     <>
-      <span className="where">{area && <><b>Where:</b> <Link href={areaHref(area)}>{area}</Link> · </>}<SourceLink source={source} /></span>
+      <span className="where">{area && <><b>Where:</b> <Link href={areaHref(area)}>{area}</Link> · </>}<SourceLink source={source} />{HOW_SOURCES[id] && <> · <SourceLink source={HOW_SOURCES[id]} /></>}</span>
       <HowTo steps={HOW[id]} open={open} />
     </>
   );
