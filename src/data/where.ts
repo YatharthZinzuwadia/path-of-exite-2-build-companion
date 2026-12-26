@@ -373,7 +373,7 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
     { what: 'The Hooded One', text: 'Identifies everything for free. Turns a cut gem back into an uncut gem for gold.', source: ACT2 },
   ],
   act3: [
-    { what: 'Oswald', text: 'Armour and melee weapons. Sell him your golden idols.', source: ACT3 },
+    { what: 'Oswald', at: ['In the upper part of the camp, near the way to the Jungle Ruins.', ['https://www.gamingdeputy.com/france/path-of-exile-2-golden-emblem/', 'Golden Emblem (French), 16 Dec']], text: 'Armour and melee weapons. Sell him your golden idols.', source: ACT3 },
     { what: 'Servi', text: 'Flasks, charms, jewellery and caster weapons. Disenchants items into orb shards.', source: ACT3 },
     { what: 'Alva', text: 'Gambling and the Currency Exchange.', source: ACT3 },
     { what: 'Doryani', text: 'Rings, amulets, belts, staves and wands.', source: ACT3 },
