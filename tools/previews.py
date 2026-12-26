@@ -342,7 +342,7 @@ LUA = LuaRuntime(unpack_returned_tuples=True)
 
 def main():
     guides = json.loads(subprocess.run(
-        ['node', '--input-type=module', '-e', f"import {{ BUILDS }} from '{(ROOT / 'src/data/builds/index.ts').as_uri()}'; import {{ ITEM_PLANS }} from '{(ROOT / 'src/data/item-plans.ts').as_uri()}'; console.log(JSON.stringify(BUILDS.map((b) => ({{ ...b, items: ITEM_PLANS[b.id] ?? [] }}))))"],
+        ['node', '--input-type=module', '-e', f"import {{ BUILDS }} from '{(ROOT / 'src/data/builds/index.ts').as_uri()}'; import {{ ITEM_PLANS }} from '{(ROOT / 'src/data/found/index.ts').as_uri()}'; console.log(JSON.stringify(BUILDS.map((b) => ({{ ...b, items: ITEM_PLANS[b.id] ?? [] }}))))"],
         capture_output=True, text=True, check=True, encoding='utf-8').stdout)
     tree = json.loads((ROOT / 'src/data/tree.json').read_text(encoding='utf-8'))['n']
     classes = json.loads((ROOT / 'src/data/classes.json').read_text(encoding='utf-8'))

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FarmPhaseCard, OrderList } from '@/components/farming';
 import { PreviewHint } from '@/components/preview';
+import { BUILD_SUMMARIES } from '@/data/builds';
 import { FARM_RULES, FARMING } from '@/data/farming';
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function FarmingPage() {
       </header>
       <div className="nearby">{FARMING.map(({ name }) => <Link key={name} href={`#${idOf(name)}`}>{name}</Link>)}</div>
       <section className="zone"><div className="card"><header><h2>Rules for every act</h2></header><OrderList rows={FARM_RULES} /></div></section>
-      {FARMING.map((phase) => <section className="zone" id={idOf(phase.name)} key={phase.name}><FarmPhaseCard phase={phase} /></section>)}
+      {FARMING.map((phase) => <section className="zone" id={idOf(phase.name)} key={phase.name}><FarmPhaseCard phase={phase} builds={BUILD_SUMMARIES} /></section>)}
     </main>
   );
 }

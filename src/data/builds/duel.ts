@@ -138,6 +138,11 @@ export const duel: Build = {
     ["Atalui's Bloodletting",'Lineage support','—','When affordable','Strong','Heavy Swing']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res at 0+ early, higher later','Top ladder players run about 2,500–4,000 life','Keep an instant life flask'],
+  why:[
+    {text:'By far the most played build here at level 90 and up: 22,943 characters. That is a sign of power, not proof.',source:['https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Master+at+Arms&skills=Eviscerate','poe.ninja, 25 Dec']},
+    {text:'Against it: the averaged launch tier lists put it at B, below the Monk.',source:['https://www.pacestat.com/poe2','PaceStat, 22 Dec']},
+    {text:'Against it: Eviscerate only comes at level 41, and its gear costs more than the Monk’s.',source:['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/','Duelist guide, 16 Dec']}
+  ],
   sources:[
     ['https://maxroll.gg/poe2/build-guides/eviscerate-master-at-arms-build-guide','Maxroll guide'],
     ['https://maxroll.gg/poe2/planner/jr1ndh02','Maxroll planner'],

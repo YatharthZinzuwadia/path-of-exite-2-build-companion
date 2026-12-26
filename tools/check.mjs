@@ -2,14 +2,15 @@
 import { readFileSync } from 'node:fs';
 import { BUILDS } from '../src/data/builds/index.ts';
 import { ACTS, ASCEND_BY } from '../src/data/campaign.ts';
-import { ANSWERS, FACTS } from '../src/data/compare.ts';
+import { COMPARE } from '../src/data/compare.ts';
 import { BASES, MISSING, ORBS, SORT, REMNANT_ORDERS, SPARE, UNLOCKS } from '../src/data/loot.ts';
-import { FREE_GEMS, ITEMS, LOOK, PICKS, REMNANTS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
+import { CUTS, FREE_GEMS, ITEMS, LOOK, PICKS, REMNANTS, ROUTE, TASKS, VENDORS } from '../src/data/where.ts';
 import { ACTIVITIES, LINKS } from '../src/data/activities.ts';
 import { AREA_NOTES } from '../src/data/area-notes.ts';
 import { FARMING } from '../src/data/farming.ts';
-import { ITEM_PLANS } from '../src/data/item-plans.ts';
+import { ITEM_PLANS } from '../src/data/found/index.ts';
 import { gemWorksWith } from '../src/lib/items.ts';
+import { rowsFor } from '../src/lib/where.ts';
 import { HOW, THINGS } from '../src/data/how.ts';
 import { SUP } from '../src/data/supports.ts';
 import { AREA_LIST, bossId, builtIn } from '../src/lib/areas.ts';
@@ -108,8 +109,23 @@ need(unique(BUILDS.map((b) => b.id)) && unique(BUILDS.map((b) => b.slug)), 'BUIL
 const ids = ACTS.flatMap(act => act.items.map(item => item[0]));
 need(unique(ids), 'ACTS: duplicate checklist id');
 // Every fact on the Verdict tab needs a source.
-for (const fact of FACTS) need(fact.duel && fact.monk && fact.sources.length > 0 && fact.sources.every(([url]) => url.startsWith('https://')), `FACTS: "${fact.label}" lacks a value or source`);
-need(unique(ANSWERS.map(([question]) => question)), 'ANSWERS: duplicate question');
+for (const { id, why } of BUILDS) {
+  need(COMPARE[id], `COMPARE: nothing about ${id}`);
+  for (const [fact, [value, source]] of Object.entries(COMPARE[id]?.facts ?? {})) need(value && source[0].startsWith('https://'), `COMPARE ${id}: "${fact}" lacks a value or source`);
+  need(why.length > 0 && why.every(({ source }) => source[0].startsWith('https://')), `${id}: no sourced reason to play it`);
+}
+// Every build has the same features: a list of what to cut, quest picks, answers for found items, and an order for each runic stone.
+for (const { id } of BUILDS) {
+  need(CUTS[id] && ['act1', 'act2', 'act3', 'act4'].every((act) => CUTS[id][act]?.length), `CUTS: ${id} misses an act`);
+  need(PICKS[id], `PICKS: nothing for ${id}`);
+  need(ITEM_PLANS[id], `ITEM_PLANS: nothing for ${id}`);
+  for (const [act, rows] of Object.entries(REMNANT_ORDERS)) {
+    for (const what of new Set(rows.map((row) => row.what))) need(rowsFor(rows, id).some((row) => row.what === what), `REMNANT_ORDERS ${act}: no order for ${id} at "${what}"`);
+  }
+  for (const [name, table] of Object.entries({ SPARE, BASES, ORBS, MISSING })) {
+    for (const [act, rows] of Object.entries(table)) need(rowsFor(rows, id).length > 0, `${name} ${act}: nothing for ${id}`);
+  }
+}
 
 // Everything with a location must point to a real area, a real checklist item and a source.
 const areas = new Set(AREA_LIST.map(({ name }) => name));

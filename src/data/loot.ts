@@ -1,5 +1,6 @@
 // What to do with everything you pick up: spares, missing items, orbs, and what to sell, salvage or keep.
 // One order per situation, never a choice. Every row needs a source for game version 1.0 or later.
+import { withExtras, withOwn } from './extras/index.ts';
 import type { ActId, Advice, Source } from '../lib/types.ts';
 import { NPCS, REMNANT_LIST, REMNANTS } from './where.ts';
 
@@ -44,7 +45,7 @@ const missingGem = (trader: string, free = true): Advice => ({
 });
 
 /** What to do with leftovers. */
-export const SPARE: Partial<Record<ActId, Advice[]>> = {
+export const SPARE = withExtras('spare', {
   act1: [
     { build: 'duel', what: 'Uncut Skill Gem', text: 'Raise Bloodied Blade, then Charged Slash. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
     { build: 'monk', what: 'Uncut Skill Gem', text: 'Raise Poisonburst Arrow, then Toxic Growth, then Vine Arrow. A + on the gem means you can. No +? Keep the gem until you have the level.', source: SKILLS },
@@ -122,11 +123,11 @@ export const SPARE: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Gold', text: ['Have 25,600 ready for the tree change at level 65, and 35,600 for the one at level 90.', 'Pay the fees of the Currency Exchange and the trade site.', 'Buy Waystones from Doryani when you run out.', 'Gamble at Alva only for a slot with no rare item.'], source: ENDGAME },
     { build: 'druid', what: 'Waystones', text: ['Tier 1 to 5: use Transmute. Add an Orb of Alchemy when you have a spare.', 'Tier 6 to 13: use an Orb of Alchemy on every one.', 'Tier 14 and 15: add Exalts up to 5 modifiers. Stop there: a sixth takes away your revive.', 'Too many of one tier? Combine 3 into 1 of the next tier. Never mix magic and rare ones.', 'Skip a Waystone with 60% less Life and Energy Shield recovery, or with monsters that penetrate 25% elemental resistances.'], source: DRUID_END },
   ],
-};
+});
 
 /** What to do with the bonus of each area's Verisium Remnant. */
 const bonus = (area: string, text: string, build?: string): Advice => ({ what: `${area.replace("'", '’')} · ${REMNANTS[area]}`, text, source: REMNANT_LIST, ...(build && { build }) });
-export const REMNANT_ORDERS: Partial<Record<ActId, Advice[]>> = {
+export const REMNANT_ORDERS = withExtras('remnants', {
   act1: [
     bonus('The Grelwood', 'Put it in armour with an empty socket.'),
     bonus('The Grim Tangle', 'Cut Infernal Cry at level 6.', 'duel'),
@@ -188,12 +189,12 @@ export const REMNANT_ORDERS: Partial<Record<ActId, Advice[]>> = {
     bonus('Ngakanu', 'Use it on Toxic Growth.', 'monk'),
     bonus('Ngakanu', 'Keep it for Ancestral Warrior Totem at level 52.', 'druid'),
   ],
-};
+});
 
 const third: Advice = { what: '3rd Ascendancy, from level 60', text: ['Get a Djinn Barya of level 60 or higher that shows 3 trials. It drops at the end of the campaign, or buy one on the trade site.', 'Enter the Trial of the Sekhemas with the Desert Map in the Ardura Caravan (Act 2).', 'Clear 3 floors. The last boss is Ashar, the Sand Mother.'], source: ASCENDANCY };
 
 /** Things to unlock, step by step. */
-export const UNLOCKS: Partial<Record<ActId, Advice[]>> = {
+export const UNLOCKS = withExtras('unlocks', {
   act6: [third],
   maps: [
     third,
@@ -209,10 +210,10 @@ export const UNLOCKS: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Anoint Bestial Rage at level 65', text: ['Wait for an amulet you will keep.', 'Buy at the Currency Exchange: Diluted Liquid Ire, Liquid Disgust, Concentrated Liquid Fear.', 'Put the amulet in the top slot. Ctrl-click the three in that order and press Instil.'], source: POB },
     { build: 'druid', what: 'Anoint Efficient Inscriptions at level 90', text: 'Same steps with Liquid Paranoia, Concentrated Liquid Isolation, Diluted Liquid Greed.', source: POB },
   ],
-};
+});
 
 /** The best item bases for the levels of an act. */
-export const BASES: Partial<Record<ActId, Advice[]>> = {
+export const BASES = withExtras('bases', {
   act1: [
     { build: 'duel', what: 'Weapon', text: ['Level 1: Corroded Longsword.', 'Level 5: Bastard Sword (9 Str, 8 Dex).', 'Level 9: Vampiric Longsword (14 Str, 11 Dex).'], source: POB },
     { build: 'monk', what: 'Weapon', text: ['Level 1: Crude Bow.', 'Level 5: Shortbow (12 Dex).', 'Level 11: Warden Bow (23 Dex).'], source: POB },
@@ -262,13 +263,14 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Weapon', text: 'Keep your staff until level 52.', source: DRUID },
     { build: 'druid', what: 'For level 52: mace', text: 'Jade Club, one-handed (level 49, 87 Str).', source: POB },
     { build: 'druid', what: 'For level 52: sceptre', text: 'Shrine Sceptre (level 26, 17 Str, 38 Int). Take the one with Purity for your lowest resistance.', source: POB },
+    { build: 'druid', what: 'For level 52: armour', text: ['Stash pieces with armour, life and resistances. Your energy shield pieces stop fitting at 52.', 'Body: Chieftain Cuirass, from level 50 (80 Str).', 'Helmet: Fierce Greathelm, from level 51 (73 Str).', 'Gloves: Elegant Mitts, from level 51 (64 Str).', 'Boots: Lionheart Greaves, from level 51 (68 Str).'], source: POB },
   ],
   act5: [
     { build: 'duel', what: 'Weapon', text: ['Level 51: Claymore (59 Str, 42 Dex).', 'Level 58: Regalia Longsword (68 Str, 48 Dex).'], source: POB },
     { build: 'monk', what: 'Weapon', text: 'Rider Bow (91 Dex), until level 61.', source: POB },
     { build: 'druid', what: 'Weapon', text: ['Jade Club (87 Str).', 'Level 54: Lumen Mace (96 Str).', 'Level 57: Execratus Hammer (101 Str).'], source: POB },
     { build: 'druid', what: 'Sceptre', text: 'Shrine Sceptre (17 Str, 38 Int).', source: POB },
-    { build: 'druid', what: 'Armour', text: 'Pieces with armour, not energy shield.', source: DRUID_END },
+    { build: 'druid', what: 'Armour', text: ['Pieces with armour, not energy shield.', 'Body: Colosseum Plate, from level 54 (86 Str).', 'Helmet: Sentinel Greathelm, from level 54 (77 Str).', 'Gloves: Titan Mitts, from level 54 (67 Str).', 'Boots: Monument Greaves, from level 54 (72 Str).'], source: POB },
   ],
   act6: [
     { build: 'duel', what: 'Weapon', text: 'Keep the Regalia Longsword. It beats the Dread Longsword of level 61.', source: POB },
@@ -301,8 +303,8 @@ export const BASES: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Jewellery', text: 'Amber Amulet, Prismatic Ring, Ruby Ring, Plate Belt.', source: POB },
     { build: 'druid', what: 'Runes', text: ['One-handed mace: Perfect Iron Rune. Sceptre: Rune of Liberation. Gloves: The Greatwolf’s Rune of Claws.', 'Helmet: Idol of Eeshta, then Tzamoto’s Soul Core of Ferocity. Body: Idol of Maxarius and Soul Core of Jiquani. Boots with 35% movement speed: Farrul’s Rune of the Chase.', 'Two-handed mace: Fenumus’ Rune of Agony and Farrul’s Rune of the Hunt.', 'You can’t take a rune out, so wait for gear you will keep.'], source: DRUID_END },
   ],
-};
-export const MISSING: Partial<Record<ActId, Advice[]>> = {
+});
+export const MISSING = withExtras('missing', {
   act1: [
     missingGem('Finn'),
     { what: 'A better weapon', text: ['Level 5: loot every weapon pile in The Red Vale.', 'Check Renly at levels 5, 10 and 15.', 'Renly has none of your type? Gamble for it at Finn.'], source: LEVELING },
@@ -389,10 +391,10 @@ export const MISSING: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Lineage supports', text: 'Level 65: buy Uruk’s Smelting at the Currency Exchange.', source: PRICES },
     { build: 'druid', what: 'Resistances', text: ['Get fire, cold and lightning to 75% before your first map.', 'Wear rings with your lowest resistance.', 'Put Greater Desert, Storm or Glacial Runes in armour.', 'Leave the charm slots empty.', 'Still short? Buy a ring on the trade site.'], source: ENDGAME },
   ],
-};
+});
 
 /** How to use each orb. An order stays valid in later acts until a row with the same name replaces it: see upTo in lib/where.ts. */
-export const ORBS: Partial<Record<ActId, Advice[]>> = {
+export const ORBS = withExtras('orbs', {
   act1: [
     { what: 'Orb of Transmutation', act: 'Use', text: 'White weapon first, then white boots, gloves, rings and amulet.', source: LEVELING },
     { what: 'Orb of Augmentation', act: 'Use', text: 'On a magic item with one good modifier: boots with movement speed first, then weapon, ring and amulet.', source: LEVELING },
@@ -517,11 +519,11 @@ export const ORBS: Partial<Record<ActId, Advice[]>> = {
     { build: 'druid', what: 'Lesser Jeweller’s Orb', act: 'Use', text: 'On Thunderstorm if it has 2 sockets. Sell the rest.', source: SKILLS },
     { build: 'druid', what: 'Gemcutter’s Prism', act: 'Use', text: 'On Sunder, then Ancestral Warrior Totem. Sell the rest.', source: SKILLS },
   ],
-};
+});
 
 /** What to do with an item you won't wear. The first row that fits counts. */
 export const SORT: { campaign: Advice[]; maps: Advice[] } = {
-  campaign: [
+  campaign: withOwn([
     { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
     { build: 'druid', what: 'The Hammer of Faith, Heart of the Well, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: DRUID_END },
     { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
@@ -534,8 +536,8 @@ export const SORT: { campaign: Advice[]; maps: Advice[] } = {
     { what: 'Iron and resistance runes, and jewels', act: 'Keep', text: 'You need them for later gear.', source: LEVELING },
     { what: 'Old flasks and double charms', act: 'Sell', text: 'For gold.', source: LEVELING },
     { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
-  ],
-  maps: [
+  ], (own) => own.keep),
+  maps: withOwn([
     { build: 'duel', what: 'Greentusk, Heart of the Well', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
     { build: 'druid', what: 'The Hammer of Faith, Heart of the Well, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: DRUID_END },
     { build: 'monk', what: 'Splinterheart, Blackheart, Plaguefinger, Nascent Hope, The Fall of the Axe, Rite of Passage, Mageblood', act: 'Keep', text: 'In your stash. Your build uses them.', source: POB },
@@ -550,5 +552,5 @@ export const SORT: { campaign: Advice[]; maps: Advice[] } = {
     { build: 'monk', what: 'Liquid Emotions', act: 'Keep', text: 'The ones for Infused Edge and Dominion, listed under Unlock these. Sell every other one.', source: ANOINT },
     { what: 'Iron and resistance runes', act: 'Combine', text: '3 normal ones make 1 Greater at the bench. Sell every other rune.', source: BENCH },
     { what: 'White gear without a socket or quality', act: 'Leave', text: 'On the ground, unless its base is on your list and better than yours.', source: LEVELING },
-  ],
+  ], (own) => own.keepMaps),
 };

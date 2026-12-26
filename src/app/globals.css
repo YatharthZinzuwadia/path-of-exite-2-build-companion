@@ -3,7 +3,7 @@
 :root{
   color-scheme:dark;
   --bg:#0c0e12; --panel:#14171e; --raise:#1c2029; --line:#2b313d; --text:#ece8df; --muted:#939baa;
-  --duel:#e6a552; --monk:#ab95ff; --accent:var(--duel); /* .guide overrides --accent with its build colour */
+  --duel:#e6a552; --accent:var(--duel); /* .guide overrides --accent with its build colour */
   --set1:#46c3cc; --set2:#ee7299; --set3:#b7da66; --bad:#f0625a; --good:#6fca8e;
   --ease:cubic-bezier(.22,1,.36,1);
   --display:var(--font-display),"Arial Narrow",sans-serif; --body:var(--font-body),system-ui,sans-serif;
@@ -38,8 +38,10 @@ h1{font-size:32px;line-height:1.15} h2{font-size:26px} h3,.card h2{font-size:19p
 
 /* Sticky header: build switch, level control, tabs */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-/* Two builds share the row; more of them scroll sideways. */
-.builds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(46%,240px),1fr);gap:8px;padding-top:10px;overflow-x:auto;scrollbar-width:none}
+/* The open build, up to two more of your characters, and the picker. */
+.builds{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
+.build{flex:1 1 0;min-width:0}
+.build-pick{flex:0 1 160px;min-height:44px}
 .build{position:relative;padding:8px 12px;display:flex;flex-direction:column;color:inherit;text-decoration:none;background:var(--raise);border:1px solid var(--line);border-radius:6px}
 .build:hover{border-color:var(--accent)}
 .b-name{font:700 19px/1.1 var(--display)}
@@ -158,18 +160,13 @@ th{font:600 14px var(--display);color:var(--muted)}
 .arrow{color:var(--accent)}
 
 /* Verdict tab */
-.winner{border:1px solid var(--duel);border-radius:12px;padding:18px;background:linear-gradient(100deg,color-mix(in srgb,var(--duel) 18%,var(--panel)),var(--panel) 70%);margin-bottom:12px}
-.winner h2{color:var(--duel);font-size:32px}
-.winner p{margin:6px 0 0}
-.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
-.qa div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--muted)}
-.qa b{display:block;font:700 20px var(--display)}
-.duel{color:var(--duel)} .monk{color:var(--monk)}
-.versus td:first-child{width:40%}
+.versus tbody th{width:28%;text-align:left;font-weight:600}
+.versus thead th{color:var(--accent);text-align:left} .versus thead .small{display:block;color:var(--muted)}
+.versus-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
 .versus .small a{color:inherit}
 .lad{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:8px;align-items:center;font-size:14px;padding:3px 0}
-.lad i{display:block;height:12px;border-radius:3px;background:currentColor}
-.lad span{color:var(--text)}
+.lad i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.lad a{color:inherit}
 
 /* Passive tree canvas and overlays */
 .treebar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
@@ -336,7 +333,8 @@ button:disabled{opacity:.5;cursor:default}
   .site .site-name{width:100%} /* the links take a line of their own */
   .find{position:static}
   .b-name{font-size:16px} .build .pick{position:static;align-self:flex-start;margin-top:3px}
-  .build[aria-current]{order:-1} /* the row scrolls sideways here, so the open build comes first */
+  .build:nth-of-type(n+3){display:none} /* room for two; the picker and the Progress page have the rest */
+  .build-pick{flex:1 1 100%}
   .lvl-btns button{padding:2px 7px}
   #lvl-where{white-space:normal;font-size:15px;line-height:1.1}
   .scen{grid-template-columns:1fr;gap:6px}

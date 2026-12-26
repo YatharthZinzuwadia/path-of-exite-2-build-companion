@@ -1,82 +1,66 @@
-// "Verdict" tab: sourced comparison of the two builds, ladder numbers and sources.
-import Link from 'next/link';
-import { Fragment } from 'react';
-import { buildTitle } from '@/data/builds';
-import { duel } from '@/data/builds/duel';
-import { monk } from '@/data/builds/monk';
-import { ANSWERS, FACTS, LADDER, LIMITS, SOURCES, VERDICT } from '@/data/compare';
-import { tabHref } from '@/lib/tabs';
-import type { Build, Note } from '@/lib/types';
+'use client';
+// "Verdict" tab: why this build, and the same sourced facts next to any other build.
+import { useState, type CSSProperties } from 'react';
+import { COMPARE, FACTS, LADDER, LIMITS, SOURCES, type FactId } from '@/data/compare';
+import type { BuildSummary, Source } from '@/lib/types';
+import { useBuild } from '../build-context';
+import { BuildOptions } from '../build-options';
 
 const Out = ({ url, children }: { url: string; children: string }) => <a href={url} target="_blank" rel="noopener">{children}</a>;
-const Source = (props: { url: string; children: string }) => <li><Out {...props} /></li>;
+const accent = (build: BuildSummary) => ({ '--accent': build.color }) as CSSProperties;
 
-export function VerdictTab({ build }: { build: Build }) {
-  // The table compares only the Duelist and the Monk. Other builds say why they were chosen.
-  if (build.why) return <Why notes={build.why} title={buildTitle(build)} />;
-  return <Comparison />;
-}
-
-function Why({ title, notes }: { title: string; notes: Note[] }) {
+export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
+  const { build, tools, setTool } = useBuild();
+  const others = builds.filter((b) => b.id !== build.id);
+  // The build picked to compare with, or the owner's pick.
+  const other = others.find((b) => b.id === tools.versus) ?? others.find((b) => b.pick) ?? others[0];
+  const pair = [build, other];
+  const rows = pair.flatMap((b) => {
+    const ladder = COMPARE[b.id]?.ladder;
+    return ladder ? [ladder.build, ladder.ascendancy].map(([name, count]) => ({ name, count, build: b, url: ladder.url })) : [];
+  });
+  const most = Math.max(...rows.map(({ count }) => count));
   return (
-    <div className="card">
-      <header><h2>Why {title}</h2></header>
-      <ul>{notes.map(({ text, source: [url, label] }) => <li key={text}>{text} <Out url={url}>{label}</Out></li>)}</ul>
-      <p className="muted">Not tested in game. The <Link href={tabHref(duel.slug, 'verdict')}>table with the Duelist and the Monk</Link> doesn’t cover this build.</p>
-    </div>
-  );
-}
-
-function Comparison() {
-  const most = Math.max(...LADDER.rows.map(([, count]) => count));
-  return (
-    <>
-      <div className="winner"><h2>{VERDICT.title}</h2><p>{VERDICT.text}</p></div>
-      <div className="qa">{ANSWERS.map(([question, answer, build]) => <div key={question}>{question}<b className={build}>{answer}</b></div>)}</div>
-      <div className="grid">
-        <div className="card wide">
-          <header><h2>Side by side</h2><span className="muted">Sources for 1.0 or later</span></header>
-          <table className="versus">
-            <thead><tr><th /><th className="duel">Duelist</th><th className="monk">Monk</th></tr></thead>
-            <tbody>
-              {FACTS.map(({ label, duel, monk, sources }) => (
-                <tr key={label}>
-                  <td>
-                    <b>{label}</b>
-                    <div className="small muted">{sources.map(([url, name], i) => <Fragment key={name}>{i > 0 && ', '}<Out url={url}>{name}</Out></Fragment>)}</div>
-                  </td>
-                  <td>{duel}</td>
-                  <td>{monk}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div className="card">
-          <header><h2>{LADDER.title}</h2><Out url={LADDER.url}>{`${LADDER.total.toLocaleString('en')} characters`}</Out></header>
-          {LADDER.rows.map(([name, count, build]) => (
-            <div className={`lad ${build}`} key={name}>
-              <span>{name}</span><div><i style={{ width: `${(count / most) * 100}%` }} /></div><span>{((count / LADDER.total) * 100).toFixed(1)}%</span>
-            </div>
-          ))}
-          <p className="muted">{LADDER.note}</p>
-        </div>
-        <div className="card">
-          <header><h2>What this can’t tell you</h2></header>
-          <ul>{LIMITS.map((text) => <li key={text}>{text}</li>)}</ul>
-        </div>
-        <div className="card">
-          <header><h2>Sources and assumptions</h2></header>
-          <ul>
-            {[duel, monk].flatMap((b) => [
-              <Source key={b.guide} url={b.guide}>{`Maxroll: ${buildTitle(b)}`}</Source>,
-              <Source key={b.planner} url={b.planner}>{`${b.cls} planner`}</Source>,
-            ])}
-            {SOURCES.map(([url, label]) => <Source key={url} url={url}>{label}</Source>)}
-          </ul>
-          <p className="muted">Assumed: softcore trade league, new characters, trading allowed. Passive node names come from Path of Building 2 data; the order is my own sequencing of the planner trees, checked for connectivity, not tested in game. Level estimates per point are approximate.</p>
-        </div>
+    <div className="grid">
+      <div className={`card wide ${build.pick ? 'hot' : ''}`}>
+        <header><h2>Why {build.name}</h2>{build.pick && <span className="pick">My pick</span>}</header>
+        <ul>{build.why.map(({ text, source: [url, label] }) => <li key={text}>{text} <span className="small"><Out url={url}>{label}</Out></span></li>)}</ul>
       </div>
-    </>
+      <div className="card wide">
+        <header><h2>Side by side</h2><span className="muted">Sources for 1.0 or later</span></header>
+        <label className="versus-pick">Compare with <select value={other.id} onChange={(e) => setTool('versus', e.target.value)}><BuildOptions builds={others} value="id" /></select></label>
+        <table className="versus">
+          <thead><tr><th />{pair.map((b) => <th key={b.id} style={accent(b)}>{b.cls}<span className="small">{b.name}</span></th>)}</tr></thead>
+          <tbody>
+            {(Object.keys(FACTS) as FactId[]).map((id) => (
+              <tr key={id}>
+                <th scope="row">{FACTS[id]}</th>
+                {pair.map((b) => {
+                  const fact = COMPARE[b.id]?.facts[id];
+                  return <td key={b.id}>{fact ? <>{fact[0]}<div className="small muted"><Out url={fact[1][0]}>{fact[1][1]}</Out></div></> : <span className="muted">No source yet</span>}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="card">
+        <header><h2>{LADDER.title}</h2><Out url={LADDER.url}>{`${LADDER.total.toLocaleString('en')} characters`}</Out></header>
+        {rows.map(({ name, count, build: b, url }) => (
+          <div className="lad" key={name} style={accent(b)}>
+            <Out url={url}>{name}</Out><div><i style={{ width: `${(count / most) * 100}%` }} /></div><span>{((count / LADDER.total) * 100).toFixed(1)}%</span>
+          </div>
+        ))}
+      </div>
+      <div className="card">
+        <header><h2>What this can’t tell you</h2></header>
+        <ul>{LIMITS.map((text) => <li key={text}>{text}</li>)}</ul>
+      </div>
+      <div className="card">
+        <header><h2>Sources and assumptions</h2></header>
+        <ul>{([[build.guide, 'Main guide of this build'], [build.planner, 'Its passive planner'], ...SOURCES] satisfies Source[]).map(([url, label]) => <li key={url}><Out url={url}>{label}</Out></li>)}</ul>
+        <p className="muted">Assumed: softcore trade league, new characters, trading allowed. Passive names come from Path of Building data. Not tested in game.</p>
+      </div>
+    </div>
   );
 }

@@ -6,6 +6,7 @@ import { Crumbs } from '@/components/crumbs';
 import { FarmHere } from '@/components/farming';
 import { Named, PreviewHint } from '@/components/preview';
 import { SourceLine, SourceLink, Steps } from '@/components/ui';
+import { BUILD_SUMMARIES } from '@/data/builds';
 import { AREA_NOTES } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK, LOOK_SOURCE, ROUTE, VENDORS } from '@/data/where';
@@ -61,7 +62,7 @@ export default async function AreaPage({ params }: Props) {
         </section>
       )}
       <p className="muted small after"><PreviewHint /></p>
-      <div className="progress-dependent"><AreaTicks area={name} /></div>
+      <div className="progress-dependent"><AreaTicks area={name} builds={BUILD_SUMMARIES} /></div>
       <FarmHere area={name} />
       {note?.packs && (
         <section className="zone">

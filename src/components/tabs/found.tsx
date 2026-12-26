@@ -2,7 +2,6 @@
 // "Found it" tab: type or pick an item you found, and see the order for it and the gems to socket at your level.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ITEM_PLANS } from '@/data/item-plans';
 import { SUP } from '@/data/supports';
 import { stageAt } from '@/lib/guide';
 import { searchItems, type ItemRow } from '@/lib/items';
@@ -26,9 +25,9 @@ const looksFor = (slots: Record<string, string[]>, type: string, slot = '') => {
   return Object.entries(slots).filter(([name]) => wanted.some((w) => new RegExp(`\\b${w}s?\\b`, 'i').test(name)));
 };
 
-export function FoundTab() {
+/** `plans` comes from the page, so that a guide only downloads its own list. */
+export function FoundTab({ plans }: { plans: ItemPlan[] }) {
   const { build, level, tools, setTool } = useBuild();
-  const plans = ITEM_PLANS[build.id] ?? [];
   const [rows, setRows] = useState<ItemRow[] | null>(null);
   const typed = tools.item ?? '';
   // The picked item, or just its kind when it was chosen from the list.

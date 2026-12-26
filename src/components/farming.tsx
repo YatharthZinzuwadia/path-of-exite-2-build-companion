@@ -3,15 +3,14 @@
 import Link from 'next/link';
 import { FARMING } from '@/data/farming';
 import { areaHref } from '@/lib/areas';
-import type { ActId, Advice, Farm, FarmPhase } from '@/lib/types';
+import { rowsFor } from '@/lib/where';
+import type { ActId, Advice, BuildSummary, Farm, FarmPhase } from '@/lib/types';
 import { useMaybeBuild } from './build-context';
 import { Named } from './preview';
 import { HowTo, SourceLine, SourceLink } from './ui';
 
 // Map phases share some farms, so each is listed once.
 export const farmsAt = (area: string) => [...new Set(FARMING.flatMap(({ farms }) => farms))].filter((farm) => farm.area === area);
-
-const CLASS_OF: Record<string, string> = { duel: 'Duelist', monk: 'Monk', druid: 'Druid' };
 
 const levels = ([from, to]: Farm['levels']) => `level ${from}${to >= 100 ? '+' : ` to ${to}`}`;
 
@@ -33,14 +32,14 @@ function FarmRow({ farm, here }: { farm: Farm; here?: boolean }) {
   );
 }
 
-/** Orders in one line each. Inside a guide only its own rows show; elsewhere a row says which class it is for. */
-export function OrderList({ rows }: { rows: Advice[] }) {
+/** Orders in one line each. Inside a guide only its own rows show; elsewhere a row says which build it is for. */
+export function OrderList({ rows, builds = [] }: { rows: Advice[]; builds?: BuildSummary[] }) {
   const own = useMaybeBuild()?.build.id;
   return (
     <dl className="advice">
-      {rows.filter(({ build }) => !own || !build || build === own).map(({ what, build, text, source }) => (
+      {(own ? rowsFor(rows, own) : rows).map(({ what, build, text, source }) => (
         <div key={what + build}>
-          <dt><Named>{what}</Named>{build && !own && <span className="muted"> · {CLASS_OF[build]}</span>}</dt>
+          <dt><Named>{what}</Named>{build && !own && <span className="muted"> · {builds.filter((b) => b.id === build).map((b) => `${b.cls}, ${b.name}`)}</span>}</dt>
           <dd><Named currency>{String(text)}</Named> <SourceLink source={source} /></dd>
         </div>
       ))}
@@ -48,14 +47,14 @@ export function OrderList({ rows }: { rows: Advice[] }) {
   );
 }
 
-export function FarmPhaseCard({ phase }: { phase: FarmPhase }) {
+export function FarmPhaseCard({ phase, builds }: { phase: FarmPhase; builds?: BuildSummary[] }) {
   return (
     <div className="card">
       <header><h2>Farming · {phase.name}</h2>{phase.leaveAt && <span className="muted">leave at level {phase.leaveAt}</span>}</header>
       <p className="before"><b><Named>{phase.order}</Named></b> <Named>{phase.why}</Named> <span className="small"><SourceLink source={phase.source} /></span></p>
       <dl className="advice">{phase.farms.map((farm) => <FarmRow key={farm.goal} farm={farm} />)}</dl>
       <h3 className="after">Everything else</h3>
-      <OrderList rows={phase.rest} />
+      <OrderList rows={phase.rest} builds={builds} />
     </div>
   );
 }

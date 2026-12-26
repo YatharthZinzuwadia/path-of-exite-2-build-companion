@@ -16,7 +16,7 @@ Local imports in files that `tools/` or `tests/` load need the `.ts` ending, bec
 - `src/app/`: pages. `builds/[build]/[tab]`, `classes/[cls]/[asc]`, `campaign`, `areas/[area]`, `progress`; `globals.css` is all styling
 - `src/components/`: `build-shell` (header), `build-context` (state shared by tabs), `tabs/` (one file per tab)
 - `src/lib/`: logic without UI: `guide`, `passives`, `draw-tree`, `progress`, `types`; `site.ts` has the patch number
-- `src/data/builds/`: one file per build. `campaign`, `where` (locations), `loot` (orders for items), `how` (steps for each task, quest items), `activities` (what to do per area), `supports`, `compare`, `classes` sit next to it
+- `src/data/builds/`, `found/` (answers for found items), `extras/` (own loot orders): one file per build. `campaign`, `where` (locations), `loot` (orders for items), `how` (steps for each task, quest items), `activities` (what to do per area), `supports`, `compare`, `classes` sit next to it
 - `src/data/*.json`, `src/data/paths/`, `src/data/previews/`: generated. Never edit by hand
 - `tools/generate.py`, `tools/trees.txt`: rebuild the generated data; `tools/previews.py`: rebuild the preview cards
 

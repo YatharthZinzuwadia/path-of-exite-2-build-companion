@@ -10,16 +10,17 @@ import { LootTab } from '@/components/tabs/loot';
 import { SkillsTab } from '@/components/tabs/skills';
 import { TreeTab } from '@/components/tabs/tree';
 import { VerdictTab } from '@/components/tabs/verdict';
-import { BUILDS, buildBySlug } from '@/data/builds';
+import { BUILDS, BUILD_SUMMARIES, buildBySlug } from '@/data/builds';
+import { ITEM_PLANS } from '@/data/found';
 import { buildMetadata } from '@/lib/build-metadata';
 import { TABS, type TabId } from '@/lib/tabs';
 
 type Props = PageProps<'/builds/[build]/[tab]'>;
-// The Now tab has its own page, and the Verdict tab needs the build.
-type OwnPageTab = Exclude<TabId, 'now' | 'verdict'>;
+// The Now tab has its own page, and these two need more data than the build.
+type OwnPageTab = Exclude<TabId, 'now' | 'verdict' | 'found'>;
 
 const CONTENT: Record<OwnPageTab, ComponentType> = {
-  tree: TreeTab, skills: SkillsTab, gear: GearTab, found: FoundTab, loot: LootTab, campaign: CampaignTab, fight: FightTab,
+  tree: TreeTab, skills: SkillsTab, gear: GearTab, loot: LootTab, campaign: CampaignTab, fight: FightTab,
 };
 
 export const dynamicParams = false;
@@ -33,7 +34,8 @@ export default async function BuildTabPage({ params }: Props) {
   const { build: slug, tab } = await params;
   const build = buildBySlug(slug);
   const Content = CONTENT[tab as OwnPageTab];
-  if (build && tab === 'verdict') return <VerdictTab build={build} />;
+  if (build && tab === 'verdict') return <VerdictTab builds={BUILD_SUMMARIES} />;
+  if (build && tab === 'found') return <FoundTab plans={ITEM_PLANS[build.id] ?? []} />;
   if (!build || !Content) notFound();
   return (
     <>

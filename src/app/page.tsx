@@ -15,7 +15,7 @@ export default function Home() {
       </header>
       <Continue builds={BUILD_SUMMARIES} />
       <h2 className="section">Build guides</h2>
-      <div className="grid">{BUILDS.map((b) => <BuildCard key={b.id} build={b} />)}</div>
+      <div className="grid">{BUILDS.map((b) => <BuildCard key={b.id} build={b} short />)}</div>
       <h2 className="section" id="classes">Classes</h2>
       <div className="grid classes">
         {CLASSES.map((c) => {

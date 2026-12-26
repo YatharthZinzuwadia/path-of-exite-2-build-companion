@@ -1,5 +1,6 @@
 // Where to find what the guides ask for. Every entry needs a source for game version 1.0 or later.
 // A name or id without an entry is not verified yet, so the pages show nothing for it.
+import { EXTRAS } from './extras/index.ts';
 import type { ActId, Advice, FreeGem, Reward, Source, Stop, Where } from '../lib/types.ts';
 
 export const TIPS: Source = ['https://conquestcapped.com/guides/path-of-exile-2/tips-and-tricks/', 'Free gems, 11 Dec'];
@@ -123,6 +124,7 @@ export const TASKS: Record<string, Where> = {
 type Pick = [text: string, gain?: Reward, source?: Source];
 /** Which reward each build takes where a quest offers a choice, by build id and checklist id. */
 export const PICKS: Record<string, { source: Source; of: Record<string, Pick> }> = {
+  ...Object.fromEntries(Object.entries(EXTRAS).map(([id, { picks }]) => [id, picks])),
   duel: { source: DUEL_GUIDE, of: {
     a2b: ['30% increased Charm Charges gained'],
     a3b: ['25% increased Stun Threshold'],
@@ -421,6 +423,7 @@ export const VENDORS: Partial<Record<ActId, Advice[]>> = {
 
 /** What each build cuts its uncut gems into, by build id. Follows the build's own gem list. */
 export const CUTS: Record<string, Partial<Record<ActId, string[]>>> = {
+  ...Object.fromEntries(Object.entries(EXTRAS).map(([id, { cuts }]) => [id, cuts])),
   duel: {
     act1: [
       'First two Uncut Skill Gems: Bloodied Blade and Charged Slash.',

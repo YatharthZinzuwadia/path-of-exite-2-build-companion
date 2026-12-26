@@ -14,18 +14,18 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 - `stageNotes`, `rotNotes` (by stage id), `ascNotes` (by ascendancy row, 0 to 3): short side notes, each `{text, source: [url, label]}`
 - `sources`: links shown under the Skills tab
 - `readyTo`: last level the guide is written for. Later levels show a notice, and the Loot tab hides orders. Leave it out once complete.
-- `why`: sourced reasons, shown on the Verdict tab of builds the comparison doesn't cover
+- `why`: sourced reasons for and against it, on top of the Verdict tab
 - `attributes`: bases and reductions for the "can I equip this?" calculator
 
 ## Other files in src/data/
 - `supports.ts`: support name -> Uncut Support level (0 = lineage support)
 - `campaign.ts`: `{id, name, lv, hub, boss, items: [[id, task, reward, {wp, sp, fire, cold, light}]]}`, shared by all classes
-- `compare.ts`: the Verdict tab. Every row in `FACTS` links a source for 1.0 or later. `LADDER` counts come from poe.ninja with the class and skill filters set.
+- `compare.ts`: the Verdict tab: `COMPARE` has the same facts for every build, each with a source for 1.0 or later. Leave out what no source says. `ladder` counts come from poe.ninja with the class and skill filters set.
 - `where.ts`: where to find things. `TASKS` by checklist id, `PICKS` (quest rewards each build takes), `FREE_GEMS` (own saved ids), `ROUTE`, `VENDORS` and `CUTS` by act, `LOOK` (landmarks by area), `ITEMS` by card name
 - `loot.ts`: the Loot tab: what to do with spares, orbs, runic stones and unwanted items, by act. One order per situation, each with a source; `build` limits a row to one guide, where it replaces the general row with the same `what`
 - `how.ts`: `HOW`, the steps for each checklist item and free gem (by saved id), and `THINGS`, quest items that open a card wherever a text names them. Areas and people get their cards by themselves (`src/lib/things.ts`)
 - `area-notes.ts`: how to cross each area, and which monsters can be blue or yellow there
-- `item-plans.ts`: the Found it tab: per build, one `ItemPlan` for every kind of weapon, off-hand and armour in `items.json`, with a single order and the gems for it. `npm run check` tests that each gem works with the weapon. Rerun `tools/previews.py` after adding a gem
+- `found/<id>.ts`: the Found it tab: per build, one `ItemPlan` for every kind of weapon, off-hand and armour in `items.json`, with a single order and the gems for it. `npm run check` tests that each gem works with the weapon. Rerun `tools/previews.py` after adding a gem
 - `farming.ts`: per act and map phase, one order and the best place for each goal (`FarmPhase`, `Farm`)
 - `activities.ts`: what to do in each area beyond the checklist, free gems and bosses: secrets, side areas, named enemies, chests; which areas connect, and the endgame pages (`ENDGAME_AREAS`). Fields are in `types.ts` (`Activity`). Ids (`x-<act>-<name>`) are saved ticks; an entry with the id of a checklist item, gem or boss replaces it. Leave `repeat` and `reward` out when no source says, and set `unsure` when no 1.0 source confirms it
 - `classes.ts`: one-line play styles and their source
@@ -47,10 +47,10 @@ Types are in `src/lib/types.ts`. `npm run check` finds most mistakes.
 1. Add its trees to `tools/trees.txt` and an entry to `BUILDS` in `tools/generate.py`, then run the generator (see `updating.md`).
 2. Copy an existing file in `src/data/builds/`, fill it in with sourced facts, and list it in `index.ts`.
 3. Run `python3 tools/previews.py ../pob` (see `updating.md`), then `npm run check`. Pages, sitemap and class links follow by themselves.
-4. Add its `CUTS` and `PICKS` in `where.ts` and its rows (`build: '<id>'`) in `loot.ts`.
+4. Write its own orders in `extras/<id>.ts` (`BuildExtras` in `types.ts`) and list it in `extras/index.ts`. Only the first three builds have them inside `where.ts`, `loot.ts` and `farming.ts`.
+5. Write its answers for found items in `found/<id>.ts`, and its facts in `compare.ts`. `npm run check` names what is still missing.
 
-Two things aren't automatic: the Verdict tab still compares only the Duelist and the Monk, and `level_needed()` in the
-generator only knows Master at Arms' extra points.
+Not automatic: `level_needed()` in the generator only knows Master at Arms' extra points.
 
 ## Saved progress
 `src/lib/progress.ts` holds the shape, `progress-store.ts` reads and writes it. Accounts and a database plug in at the store.

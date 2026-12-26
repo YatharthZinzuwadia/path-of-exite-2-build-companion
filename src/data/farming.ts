@@ -1,5 +1,6 @@
 // Where to farm in each act and in maps: one order per act, then the best place for each thing you may need.
 // Shown on /farming, the Now and Loot tabs, and on the page of each area.
+import { withOwn } from './extras/index.ts';
 import type { Advice, Farm, FarmPhase, Source } from '../lib/types.ts';
 
 const cc = (page: string, label: string): Source => [`https://conquestcapped.com/guides/path-of-exile-2/${page}/`, label];
@@ -89,7 +90,7 @@ export const FARM_RULES: Advice[] = [
   { what: 'What to sell', text: 'Body armour, bows, crossbows and wands pay the most gold. Leave flasks and cheap helmets and boots.', source: cc('early-currency-farm', 'Early currency') },
 ];
 
-export const FARMING: FarmPhase[] = [
+const PHASES: FarmPhase[] = [
   {
     act: 'act1', name: 'Act 1', from: 1, to: 15, leaveAt: 13, source: SPEED,
     order: 'Don’t farm Act 1.', why: 'Play straight through and leave it at level 13 or higher.',
@@ -158,6 +159,7 @@ export const FARMING: FarmPhase[] = [
     rest: [
       { what: 'Gold', text: 'Don’t farm. Sell what you pick up. No Act 2 treasure room is known to refill.', source: cc('early-currency-farm', 'Early currency') },
       { what: 'Weapon', text: 'Check Shambrin at every new level. The base to look for is on the Loot tab.', source: TIPS },
+      { what: 'Weapon', build: 'druid', text: 'Check Zarka for a better staff at every new level. Zarka sells the caster weapons.', source: cc('act-2', 'Act 2 guide, 12 Dec') },
       { what: 'Uncut gems', text: GEMS, source: TIPS },
       { what: 'Spirit gem', text: 'Don’t farm. Rattlecage, the first boss of the Trial of the Sekhemas, gives one.', source: TIPS },
       { what: 'Orbs', text: 'Don’t farm. Break down what you don’t wear.', source: SALVAGE },
@@ -367,3 +369,4 @@ export const FARMING: FarmPhase[] = [
     ],
   },
 ];
+export const FARMING: FarmPhase[] = PHASES.map((phase) => ({ ...phase, rest: withOwn(phase.rest, ({ farming }) => farming[phase.name]) }));

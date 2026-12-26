@@ -1,55 +1,87 @@
-// The Verdict tab: Duelist (Eviscerate) against Monk (Poisonburst Arrow).
-// Every fact here needs a source for game version 1.0 or later. No invented scores.
-
+// The Verdict tab: the same facts for every build, so that any two can stand side by side.
+// Every fact needs a source for game version 1.0 or later. No invented scores. Leave a fact out when no source has it: the page then says that there is no source yet.
+import type { Source } from '../lib/types.ts';
 import { CURRENCY_SOURCE } from './currency.ts';
 
 const NINJA = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast';
-const EVISCERATE_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/';
-const POISONBURST_COSTS = 'https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/';
+const PACESTAT: Source = ['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec'];
+const KAMI: Source = ['https://kami-labs.fr/en/path-of-exile-2/tier-list-de-poe2-1-0-croisee/', 'Kami Labs, 17 Dec'];
+const RAIDRELAY: Source = ['https://raidrelay.com/poe-2-leveling-builds', 'RaidRelay, 24 Dec'];
+const PATCH_NOTES: Source = ['https://www.dsogaming.com/patches/path-of-exile-2-update-1-0-1-released-full-patch-notes/', 'Patch notes, 24 Dec'];
+const EVISCERATE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/eviscerate-master-at-arms-build/', 'Duelist guide, 16 Dec'];
+const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
+const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
+const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
+const SUNDER_END: Source = ['https://www.poe-vault.com/poe2/druid/shaman/rage-totems-build-guide', 'Druid endgame guide, 20 Dec'];
 
-export const VERDICT = {
-  title: 'My pick: Duelist, Eviscerate Master at Arms',
-  text: 'It is by far the most played build of the two at level 90+. That is a sign of power, not proof. The Monk is rated higher by the tier lists, costs less, and uses its main skill from level 1.',
-};
+/** Rows of the table, in order. */
+export const FACTS = {
+  tier: 'Tier, launch lists averaged',
+  maxroll: 'Tier at Maxroll',
+  difficulty: 'Difficulty',
+  start: 'Main skill from',
+  unique: 'Must-have unique',
+  cheap: 'Starter gear cost',
+  costly: 'Endgame gear cost',
+  high: 'Level 90+ players who reached 95',
+  patch: 'Changed in patch 1.0.1',
+} as const;
+export type FactId = keyof typeof FACTS;
 
-// Rows are [question, answer, which build it names]. Each one is backed by a row in FACTS.
-export const ANSWERS: [string, string, 'duel' | 'monk'][] = [
-  ['Most played', 'Duelist', 'duel'], ['Rated higher', 'Monk', 'monk'], ['Cheaper', 'Monk', 'monk'],
-  ['Main skill at level 1', 'Monk', 'monk'], ['My pick', 'Duelist', 'duel'],
-];
+/** Characters on the poe.ninja softcore trade ladder, which lists level 90 and up. */
+type Ladder = { build: [name: string, count: number]; ascendancy: [name: string, count: number]; url: string };
+export type Compared = { facts: Partial<Record<FactId, [value: string, source: Source]>>; ladder?: Ladder };
 
-type Fact = { label: string; duel: string; monk: string; sources: [url: string, label: string][] };
-export const FACTS: Fact[] = [
-  { label: 'Tier, launch lists averaged', duel: 'B', monk: 'S', sources: [['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec']] },
-  { label: 'Tier at Maxroll', duel: 'A', monk: 'S', sources: [['https://kami-labs.fr/en/path-of-exile-2/tier-list-de-poe2-1-0-croisee/', 'quoted by Kami Labs, 17 Dec']] },
-  { label: 'Difficulty', duel: 'Medium', monk: 'Medium', sources: [['https://www.pacestat.com/poe2', 'PaceStat, 22 Dec']] },
-  { label: 'Main skill from', duel: 'Level 41', monk: 'Level 1. Slow on bosses until 14', sources: [[EVISCERATE_COSTS, 'Duelist guide'], ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide']] },
-  { label: 'Must-have unique', duel: 'Greentusk: 97% use it', monk: 'None', sources: [[`${NINJA}?class=Master+at+Arms&skills=Eviscerate`, 'poe.ninja, 25 Dec'], ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide']] },
-  { label: 'Starter gear cost', duel: 'About 30 Exalted', monk: 'About 6 Exalted', sources: [[EVISCERATE_COSTS, 'Duelist'], [POISONBURST_COSTS, 'Monk, both 16 Dec']] },
-  { label: 'Endgame gear cost', duel: 'About 23 Divine', monk: 'About 6 Divine', sources: [[EVISCERATE_COSTS, 'Duelist'], [POISONBURST_COSTS, 'Monk, both 16 Dec']] },
-  { label: 'Level 90+ players who reached 95', duel: '61%', monk: '59%', sources: [['https://raidrelay.com/poe-2-leveling-builds', 'RaidRelay, 24 Dec']] },
-  { label: 'Changed in patch 1.0.1', duel: 'No Eviscerate change listed', monk: 'Buff: Herald of Plague hits 3–5 enemies, was 1', sources: [['https://www.dsogaming.com/patches/path-of-exile-2-update-1-0-1-released-full-patch-notes/', 'patch notes, 24 Dec']] },
-];
+export const LADDER = { title: 'Ladder, 25 Dec', total: 124037, url: NINJA };
 
-// Character counts read from the poe.ninja softcore trade ladder, which lists level 90 and up.
-export const LADDER = {
-  title: 'Ladder, 25 Dec',
-  total: 124037,
-  url: NINJA,
-  rows: [
-    ['Duelists playing Eviscerate', 22943, 'duel'], ['All Masters at Arms', 28506, 'duel'],
-    ['Monks playing Poisonburst', 767, 'monk'], ['All Acolytes of Chayula', 16933, 'monk'],
-  ] as [name: string, count: number, build: 'duel' | 'monk'][],
-  note: 'Most Acolytes play other skills, so the ascendancy being popular says little about this Monk build. Popular is not the same as strong.',
+/** By build id. */
+export const COMPARE: Record<string, Compared> = {
+  duel: {
+    facts: {
+      tier: ['B', PACESTAT],
+      maxroll: ['A', KAMI],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 41', EVISCERATE],
+      unique: ['Greentusk: 97% use it', [`${NINJA}?class=Master+at+Arms&skills=Eviscerate`, 'poe.ninja, 25 Dec']],
+      cheap: ['About 30 Exalted', EVISCERATE],
+      costly: ['About 23 Divine', EVISCERATE],
+      high: ['61%', RAIDRELAY],
+      patch: ['No Eviscerate change listed', PATCH_NOTES],
+    },
+    ladder: { build: ['Duelists playing Eviscerate', 22943], ascendancy: ['All Masters at Arms', 28506], url: `${NINJA}?class=Master+at+Arms&skills=Eviscerate` },
+  },
+  monk: {
+    facts: {
+      tier: ['S', PACESTAT],
+      maxroll: ['S', KAMI],
+      difficulty: ['Medium', PACESTAT],
+      start: ['Level 1. Slow on bosses until 14', POISONBURST_START],
+      unique: ['None', POISONBURST_START],
+      cheap: ['About 6 Exalted', POISONBURST],
+      costly: ['About 6 Divine', POISONBURST],
+      high: ['59%', RAIDRELAY],
+      patch: ['Buff: Herald of Plague hits 3–5 enemies, was 1', PATCH_NOTES],
+    },
+    ladder: { build: ['Monks playing Poisonburst', 767], ascendancy: ['All Acolytes of Chayula', 16933], url: `${NINJA}?class=Acolyte+of+Chayula` },
+  },
+  druid: {
+    facts: {
+      difficulty: ['Easy to start: its guide is written for new players', SUNDER_START],
+      start: ['Level 52. Plant and storm spells before that', SUNDER_START],
+      unique: ['None. The Hammer of Faith from level 90', SUNDER_END],
+    },
+    ladder: { build: ['Shamans playing Sunder', 659], ascendancy: ['All Shamans', 2139], url: `${NINJA}?class=Shaman` },
+  },
 };
 
 export const LIMITS = [
-  'No source for 1.0 scores both builds on boss damage, clear speed or survival in the same way, so this page doesn’t either.',
-  'Prices move daily. Compare the two costs with each other, not with today’s market.',
+  'No source for 1.0 scores these builds on boss damage, clear speed or survival in the same way, so this page doesn’t either.',
+  'Popular is not the same as strong.',
+  'Prices move daily. Compare the costs with each other, not with today’s market.',
   'The ladder starts at level 90. It says nothing about levelling.',
 ];
 
-export const SOURCES: [url: string, label: string][] = [
+export const SOURCES: Source[] = [
   ['https://pathofexile2.com/community/post/24252', 'Official 1.0.1 patch notes'],
   ['https://outputlag.com/guides/path-of-exile-2-permanent-campaign-buffs-rewards-checklist/', 'Campaign rewards'],
   ['https://outputlag.com/guides/path-of-exile-2-1-0-endgame-atlas-guide-waystones/', 'Endgame route'],

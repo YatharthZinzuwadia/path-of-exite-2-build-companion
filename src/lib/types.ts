@@ -30,6 +30,26 @@ export type Stop = { area: string; how: string; side?: boolean; wp?: boolean };
 /** `at` says where in town a person stands, with its own source. */
 export type Advice = { what: string; at?: [text: string, source: Source]; act?: string; text: string | string[]; source: Source; build?: string };
 
+type OwnRows = Partial<Record<ActId, Omit<Advice, 'build'>[]>>;
+/** One build's own orders, which join the shared tables on the Loot, Now and Farming pages. */
+export type BuildExtras = {
+  /** What to cut uncut gems into. */
+  cuts: Partial<Record<ActId, string[]>>;
+  /** Quest rewards to pick, by checklist id. */
+  picks: { source: Source; of: Record<string, [text: string, reward?: Reward, source?: Source]> };
+  spare: OwnRows;
+  remnants: OwnRows;
+  unlocks: OwnRows;
+  bases: OwnRows;
+  missing: OwnRows;
+  orbs: OwnRows;
+  /** Items never to sell, in the campaign and in maps. */
+  keep: Omit<Advice, 'build'>[];
+  keepMaps: Omit<Advice, 'build'>[];
+  /** By the name of the farming phase. */
+  farming: Record<string, Omit<Advice, 'build'>[]>;
+};
+
 /** One thing to do in an area. spot = what you see first, since layouts are random; steps = one action each, in order. */
 export type Activity = {
   id: string;
@@ -173,7 +193,7 @@ export type Build = {
   /** Where the build and its gem data come from. */
   sources: Source[];
   /** Why this build was chosen, for builds the Verdict comparison doesn't cover. */
-  why?: Note[];
+  why: Note[];
   fightNote: string;
   weaponNote: string;
   attributes: {

@@ -1,13 +1,15 @@
 'use client';
 // Frame around every tab of a build guide: build switch, level control and tab links.
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { ACTS } from '@/data/campaign';
 import { actIndex, isReady, MAX_LEVEL, stageAt } from '@/lib/guide';
 import { TABS, tabHref } from '@/lib/tabs';
 import type { Build, BuildSummary } from '@/lib/types';
+import { useProgress } from '@/lib/progress-store';
 import { BuildProvider, useBuild } from './build-context';
+import { BuildOptions } from './build-options';
 
 export function BuildShell({ build, builds, children }: { build: Build; builds: BuildSummary[]; children: ReactNode }) {
   const tab = usePathname().split('/')[3] ?? 'now';
@@ -17,15 +19,7 @@ export function BuildShell({ build, builds, children }: { build: Build; builds: 
         <header className="top">
           <div className="wrap">
             <h1 className="sr-only">{build.name} {build.ascendancy} ({build.cls}) build guide</h1>
-            <nav className="builds" aria-label="Choose build">
-              {builds.map((b) => (
-                <Link key={b.id} className="build" href={tabHref(b.slug, tab)} aria-current={b.id === build.id || undefined} style={{ '--accent': b.color } as CSSProperties}>
-                  <span className="b-name">{b.cls} · {b.name}</span>
-                  <span className="b-sub">{b.ascendancy}</span>
-                  {b.pick && <span className="pick">My pick</span>}
-                </Link>
-              ))}
-            </nav>
+            <BuildSwitch build={build} builds={builds} tab={tab} />
             <LevelControl />
             <nav className="tabs" aria-label="Guide sections">
               {TABS.map((t) => (
@@ -37,6 +31,33 @@ export function BuildShell({ build, builds, children }: { build: Build; builds: 
         <main className="wrap progress-dependent"><NotReady />{children}</main>
       </div>
     </BuildProvider>
+  );
+}
+
+/** The open build, the other characters of this player, and a picker for every other build. */
+function BuildSwitch({ build, builds, tab }: { build: Build; builds: BuildSummary[]; tab: string }) {
+  const router = useRouter();
+  const { characters } = useProgress();
+  const mine = builds.filter((b) => b.id !== build.id && characters[b.id]).sort((a, b) => characters[b.id].updated - characters[a.id].updated).slice(0, 2);
+  const shown = [builds.find((b) => b.id === build.id)!, ...mine];
+  // Phones have no room for every character, so the picker lists all of them.
+  const rest = builds.filter((b) => b.id !== build.id);
+  return (
+    <nav className="builds progress-dependent" aria-label="Choose build">
+      {shown.map((b) => (
+        <Link key={b.id} className="build" href={tabHref(b.slug, tab)} aria-current={b.id === build.id || undefined} style={{ '--accent': b.color } as CSSProperties}>
+          <span className="b-name">{b.cls} · {b.name}</span>
+          <span className="b-sub">{b.ascendancy}</span>
+          {b.pick && <span className="pick">My pick</span>}
+        </Link>
+      ))}
+      {rest.length > 0 && (
+        <select className="build-pick" aria-label="Open another build" value="" onChange={(e) => router.push(tabHref(e.target.value, tab))}>
+          <option value="" disabled>Other builds</option>
+          <BuildOptions builds={rest} value="slug" />
+        </select>
+      )}
+    </nav>
   );
 }
 

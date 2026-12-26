@@ -2,7 +2,6 @@
 // Area pages: the finder with its search, and the tick list of one area.
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { BUILDS } from '@/data/builds';
 import { MAP_BOSSES, RUMOURS } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK_TIPS } from '@/data/how';
@@ -10,7 +9,7 @@ import { activitiesOf, AREA_LIST, areaHref, grouped, matches, neighbours, type A
 import { actIndex } from '@/lib/guide';
 import { ANY_CHARACTER } from '@/lib/progress';
 import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
-import type { ActId, Activity } from '@/lib/types';
+import type { ActId, Activity, BuildSummary } from '@/lib/types';
 import { Named } from './preview';
 import { StatueSolver } from './statue-solver';
 import { SourceLine, SourceLink, Steps } from './ui';
@@ -32,10 +31,10 @@ const ITEMS = new Map(AREA_LIST.map(({ name }) => [name, activitiesOf(name)]));
 const TABS = ACTS.filter(({ id }) => AREA_LIST.some((area) => area.act === id));
 
 /** Ticks belong to the character of the last opened guide. */
-function useTicks() {
+function useTicks(builds: BuildSummary[] = []) {
   const id = useProgress().build ?? ANY_CHARACTER;
   const { level, checks } = useCharacter(id);
-  return { level, checks, toggle: (key: string, on: boolean) => setCheck(id, key, on), owner: BUILDS.find((b) => b.id === id)?.cls };
+  return { level, checks, toggle: (key: string, on: boolean) => setCheck(id, key, on), owner: builds.find((b) => b.id === id) };
 }
 
 export function AreaFinder() {
@@ -106,8 +105,8 @@ function AreaRow({ area: { name, level, side }, checks }: { area: Area; checks: 
 }
 
 /** Everything in one area, most important first, then the side areas that belong to it. */
-export function AreaTicks({ area }: { area: string }) {
-  const { checks, toggle, owner } = useTicks();
+export function AreaTicks({ area, builds }: { area: string; builds: BuildSummary[] }) {
+  const { checks, toggle, owner } = useTicks(builds);
   const items = ITEMS.get(area)!;
   // A side area has its own page; the area it branches off lists it as part of finishing it.
   const isSide = AREA_LIST.find(({ name }) => name === area)!.side;
@@ -116,7 +115,7 @@ export function AreaTicks({ area }: { area: string }) {
   const done = items.filter(({ id }) => id in checks).length;
   return (
     <>
-      {items.length > 0 && <><p className="section"><b className={done === items.length ? 'good' : ''}>{done} of {items.length} done</b>{owner && <span className="muted"> · ticks of your {owner}</span>}</p>
+      {items.length > 0 && <><p className="section"><b className={done === items.length ? 'good' : ''}>{done} of {items.length} done</b>{owner && <span className="muted"> · ticks of your {owner.cls} ({owner.name})</span>}</p>
       <div className="track"><i style={{ width: `${(done / items.length) * 100}%` }} /></div></>}
       {grouped(items).map(([title, list]) => (
         <section className="zone" key={title}>

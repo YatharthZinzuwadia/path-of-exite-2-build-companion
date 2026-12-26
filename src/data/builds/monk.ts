@@ -141,6 +141,12 @@ export const monk: Build = {
     ['Mageblood','Utility Belt',55,'Far endgame','Luxury','Rare life + res belt']
   ],
   targets:['Fire, cold, lightning at 75%','Chaos res is easy with Chayula’s Gift','Defence is evasion + energy shield + deflection','Upgrade energy shield before damage if you die'],
+  why:[
+    {text:'Tier S in the averaged launch tier lists.',source:['https://www.pacestat.com/poe2','PaceStat, 22 Dec']},
+    {text:'You use its main skill from level 1.',source:['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula','Monk guide']},
+    {text:'Cheap: about 6 Exalted for starter gear and 6 Divine for endgame gear.',source:['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/','Monk guide, 16 Dec']},
+    {text:'Against it: few play it. Only 767 of 16,933 Acolytes of Chayula at level 90 and up use Poisonburst.',source:['https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula','poe.ninja, 25 Dec']}
+  ],
   sources:[
     ['https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide','Maxroll guide'],
     ['https://maxroll.gg/poe2/planner/w675g80h','Maxroll planner'],
