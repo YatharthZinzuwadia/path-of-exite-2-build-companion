@@ -44,7 +44,7 @@ export default async function AreaPage({ params }: Props) {
       <Crumbs trail={[['/areas', 'Areas'], [`/areas#${act}`, actName]]} here={name} />
       <header className="intro">
         <h1>{name}</h1>
-        <p className="muted">{level === 0 ? 'Town' : level ? `Level ${level}` : 'Endgame'}{stop?.wp && ' · waypoint'}{stop?.side && ' · side area'}</p>
+        <p className="muted">{level === 0 ? 'Town' : level ? `Level ${level}` : name === 'Random encounters' ? 'Any act, and maps' : 'Endgame'}{stop?.wp && ' · waypoint'}{stop?.side && ' · side area'}</p>
         {stop && <p><b>How to get there:</b> <Named>{stop.how}</Named> <span className="small"><SourceLink source={route!.source} /></span></p>}
         {LOOK[name] && <p><b>Look for:</b> <Named>{LOOK[name]}</Named> <span className="small"><SourceLink source={LOOK_SOURCE} /></span></p>}
       </header>
@@ -66,6 +66,7 @@ export default async function AreaPage({ params }: Props) {
         <section className="zone">
           <h2>Blue and yellow enemies</h2>
           <p className="muted">These can show up with a blue or yellow name. They differ in every copy of the area and give more experience and loot: {note.packs.join(', ')}.</p>
+          <p className="muted">Also anywhere: <Link href={areaHref('Random encounters')}>shrines, strongboxes, essence crystals and Abyss</Link>.</p>
         </section>
       )}
       {people.length > 0 && (

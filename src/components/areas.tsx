@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { BUILDS } from '@/data/builds';
+import { RUMOURS } from '@/data/area-notes';
 import { ACTS } from '@/data/campaign';
 import { LOOK_TIPS } from '@/data/how';
 import { activitiesOf, AREA_LIST, areaHref, grouped, matches, neighbours, type Area } from '@/lib/areas';
@@ -72,6 +73,7 @@ export function AreaFinder() {
         <Steps steps={LOOK_TIPS.steps} />
         <SourceLine sources={LOOK_TIPS.sources} />
       </details>
+      <p>Anywhere you go: <Link href={areaHref('Random encounters')}>shrines, strongboxes, essence crystals and Abyss</Link>.</p>
       {listed.length > 0 && (
         <ul className="area-list">
           {listed.map((area) => <AreaRow key={area.name} area={area} checks={checks} />)}
@@ -147,6 +149,9 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
         {spot && <p><span className="label">Look for:</span> <Named>{spot}</Named></p>}
         {steps.length > 1 ? <Steps steps={steps} /> : steps[0] !== `${name}.` && <p><Named>{steps[0]}</Named></p>}
         {tool === 'statues' && <StatueSolver />}
+        {tool === 'rumours' && (
+          <dl className="advice">{RUMOURS.map(([rumour, island, what]) => <div key={rumour}><dt>{rumour}</dt><dd><b>{island}.</b> {what}.</dd></div>)}</dl>
+        )}
         {get && <p className="get">Get: <Named>{get}</Named></p>}
         {worth && <p><b className={worth.yes ? 'good' : 'muted'}>{worth.yes ? 'Worth it' : 'Only for 100%'}:</b> {worth.why}</p>}
         {(repeat || reward || secret) && (

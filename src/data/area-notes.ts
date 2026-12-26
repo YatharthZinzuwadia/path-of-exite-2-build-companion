@@ -31,3 +31,27 @@ export const AREA_NOTES: Record<string, AreaNote> = {
   'The Manor Ramparts': { way: ['Go west past the first checkpoint. Walls block north and east.', 'Follow the paved streets around to the north.', 'Climb the curved double staircase with lamps.'], packs: ['Iron Thaumaturgist (kill it first)', 'Iron Guard', 'Iron Spearman', 'Courtesan', 'Decrepit Mercenary', 'Blood Carrier', 'Blood Collector', 'Death Knight', 'Gargoyle Demon'], sources: [WALK1] },
   'Ogham Manor': { way: ['Take the waypoint just inside.', 'First floor: the stairs down are behind a curved wooden railing, a little lower than the room.', 'Second floor: cross to the large hall with round platforms. The stairs are under a stone arch.', 'Third floor: find the broken wall over a pit with a chained machine. Touch the checkpoint.', 'Walk along the ledge to the wooden frame and take the lift called Arena.'], packs: ['Iron Thaumaturgist', 'Iron Guard', 'Iron Sharpshooter', 'Iron Enforcer', 'Courtesan', 'Tendril Prowler', 'Blood Carrier (deadly in doorways)', 'Blood Collector'], sources: [guide('ogham-manor', 'Ogham Manor, 23 Dec'), WALK1] },
 };
+
+/** What a boat icon says when you hover over it with a Logbook, the island it means, and what is there. Best first. */
+export const RUMOURS: [rumour: string, island: string, what: string][] = [
+  ['End of the circle…', 'Sprawling Jungle', 'Boss Medved, tier 11'],
+  ['The last to fall…', 'Mournful Cliffside', 'Boss Vorana, tier 11'],
+  ['Stardrinker…', 'Secluded Temple', 'Boss Uhtred, tier 14'],
+  ['Origin of the fall…', 'Obscure Island', 'Boss Olroth, tier 14'],
+  ['Fallen stars…', 'Moor of Fallen Skies', 'Stronger Remnants with up to 10 runes'],
+  ['Unknown ruins…', 'Exhumed Ruins', 'Leyline puzzle'],
+  ['A good fellow…', 'Moment of Zen', 'A free unique'],
+  ['Almost paradise.', 'Untainted Paradise', 'A lot of experience'],
+  ['All that glitters…', 'Castaway', 'Buried gold'],
+  ['Reflective waters…', 'The Fractured Lake', 'Special ring or amulet'],
+  ['Endless cliffs…', 'Craggy Peninsula', 'More rare items, Rogue Exiles'],
+  ['Sulphite!', 'Scorched Cay', 'Sulphite and a hidden boss'],
+  ['Cold as ice…', 'Frigid Bluffs', 'Frozen bosses, Vaal relics'],
+  ['Wild roaming free…', 'Lush Isle', 'Experience, totems'],
+  ['Warm but risky…', 'Grazed Prairie', 'Azmeri wisps, hoards'],
+  ['It’s dry at least…', 'Sloughed Gully', 'Locked chests, stronger monsters'],
+  ['Nothin’ to drink…', 'Stagnant Basin', 'Oil derricks that explode'],
+  ['Crazed Chieftain…', 'The Jade Isles', 'Boss fight. Dying can end it'],
+  ['Bleak and awful…', 'Barren Atoll or Bleached Shoals', 'Guides swap these two'],
+  ['Somethin’ fishy…', 'Bleached Shoals or Barren Atoll', 'Guides swap these two'],
+];
