@@ -35,9 +35,9 @@ export const HOW: Record<string, string[]> = {
   a4g: ['Sail from Kingsmarch to the Abandoned Prison.', 'Kill Spined Necromancers until one drops the Chapel Key.', 'Open the Chapel. It is on the way down.', 'Use the Goddess of Justice and pick your reward. You can change it there later.'],
   // Act 5
   a5a: ['Talk to Elwynian in The Hideaway.', 'Go through the Slums of Theopolis to The Cisterns.', 'Find the Waterwheel: the big wheel in the water channels, marked on the map.', 'Destroy the Roach Nests on it.', 'Go back to Elwynian and drink the Mysterious Vial.'],
-  a5b: ['Summon Cedrus in the Plaza of Patrons. That opens The Grand Arena.', 'Go in and kill Thrax.', 'Pick up Veronica and take her to The Hideaway.', 'Get the Book of Specialisation from Cedrus or Elwynian and read it.'],
-  a5c: ['Go to The Hallowed Tombs and take the side path to the Blighted Crypt.', 'Summon Elwynian there.', 'Destroy the Heart of the Blight.', 'Pick up the Gemcrust Skull and right-click it in your bag.', 'Talk to Elwynian for a level 14 uncut gem.'],
-  a5d: ['Go to the Fallen Estates and take the side entrance to the Den of Pleasure.', 'Find the Theater of Flesh and kill Armando.', 'Read the book he leaves.'],
+  a5b: ['Summon Cedrus in the Plaza of Patrons. That opens The Grand Arena.', 'Go in and kill Thrax. Dodge the ball and chain. In the second half fire comes on top.', 'Pick up Veronica and take her to The Hideaway.', 'Get the Book of Specialisation from Cedrus or Elwynian and read it.'],
+  a5c: ['Go to The Hallowed Tombs and take the stairs covered in roots to the Blighted Crypt.', 'Summon Elwynian there.', 'Destroy the Heart of the Blight.', 'Pick up the Gemcrust Skull and right-click it in your bag.', 'Talk to Elwynian for a level 14 uncut gem.'],
+  a5d: ['Go to the Fallen Estates and take the side entrance to the Den of Pleasure.', 'Find the Theater of Flesh and kill Armando. Roll away from the smoke and stay off marked spots.', 'Read the book he leaves.'],
   // Act 6
   a6a: ['Finish the dreams of Asala, Doryani and Tavakai. Each opens from the Corrupted Expanse.', 'Go to Oriana’s Dream and find the Church of the Fractured.', 'Kill Oriana.', 'Wait about 30 seconds: the book drops late. Then read it.'],
   a6b: ['Kill the Beast in the Nexus of Nightmare.', 'Talk to Doryani there.', 'Open the World Map and travel to the Ziggurat Refuge.', 'Talk to Doryani again. This is where you get the points.'],

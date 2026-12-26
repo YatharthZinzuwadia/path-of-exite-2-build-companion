@@ -282,7 +282,7 @@ export const ROUTE: Partial<Record<ActId, { source: Source; stops: Stop[] }>> = 
     { area: 'The Grand Arena', wp: true, side: true, how: 'From the Plaza, after you summon Cedrus there.' },
     { area: 'Eternal Pantheon', wp: true, how: 'From the Plaza of Patrons.' },
     { area: 'The Hallowed Tombs', wp: true, how: 'From the Eternal Pantheon.' },
-    { area: 'Blighted Crypt', wp: true, side: true, how: 'A side path in The Hallowed Tombs.' },
+    { area: 'Blighted Crypt', wp: true, side: true, how: 'Down the stairs covered in roots in The Hallowed Tombs.' },
     { area: 'Gardens of Cecilia', wp: true, how: 'From The Hallowed Tombs.' },
     { area: 'Fallen Estates', wp: true, how: 'From the Gardens.' },
     { area: 'Den of Pleasure', wp: true, side: true, how: 'A side entrance in the Fallen Estates.' },
