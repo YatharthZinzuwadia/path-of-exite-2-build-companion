@@ -1,5 +1,5 @@
 // The Verdict tab: the same facts for every build, so that any two can stand side by side.
-// Every fact needs a source for game version 1.0 or later. No invented scores. Leave a fact out when no source has it: the page then says that there is no source yet.
+// Every fact needs a source for game version 1.0 or later. No invented scores. Leave a fact out when no source has it: the page then says that none was found.
 import type { Source } from '../lib/types.ts';
 import { CURRENCY_SOURCE } from './currency.ts';
 
@@ -12,7 +12,7 @@ const EVISCERATE: Source = ['https://conquestcapped.com/guides/path-of-exile-2/e
 const POISONBURST: Source = ['https://conquestcapped.com/guides/path-of-exile-2/poisonburst-chayula-build/', 'Monk guide, 16 Dec'];
 const POISONBURST_START: Source = ['https://poe2source.com/build-guides/poisonburst-arrow-acolyte-of-chayula', 'Monk guide'];
 const SUNDER_START: Source = ['https://www.poe-vault.com/poe2/druid/shaman/spell-totems-leveling-guide', 'Druid guide, 17 Dec'];
-const SUNDER_END: Source = ['https://www.poe-vault.com/poe2/druid/shaman/rage-totems-build-guide', 'Druid endgame guide, 20 Dec'];
+const SUNDER: Source = ['https://www.arpgcentral.com/poeguy-path-of-exile-2-ancestral-warrior-totem-shaman/', 'Write-up of the build, 23 Dec'];
 
 /** Rows of the table, in order. */
 export const FACTS = {
@@ -66,9 +66,11 @@ export const COMPARE: Record<string, Compared> = {
   },
   druid: {
     facts: {
-      difficulty: ['Easy to start: its guide is written for new players', SUNDER_START],
+      maxroll: ['Build not rated. Shaman: A for a league start', ['https://maxroll.gg/poe2/tierlists/league-starter-ascendancy-tier-list', 'Maxroll, 21 Dec']],
+      difficulty: ['Beginner', SUNDER],
       start: ['Level 52. Plant and storm spells before that', SUNDER_START],
-      unique: ['None. The Hammer of Faith from level 90', SUNDER_END],
+      unique: ['None', SUNDER],
+      patch: ['Only a Spell Totem bug fix', PATCH_NOTES],
     },
     ladder: { build: ['Shamans playing Sunder', 659], ascendancy: ['All Shamans', 2139], url: `${NINJA}?class=Shaman` },
   },

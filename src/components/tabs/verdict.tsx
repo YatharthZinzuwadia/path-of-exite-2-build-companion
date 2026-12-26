@@ -37,7 +37,7 @@ export function VerdictTab({ builds }: { builds: BuildSummary[] }) {
                 <th scope="row">{FACTS[id]}</th>
                 {pair.map((b) => {
                   const fact = COMPARE[b.id]?.facts[id];
-                  return <td key={b.id}>{fact ? <>{fact[0]}<div className="small muted"><Out url={fact[1][0]}>{fact[1][1]}</Out></div></> : <span className="muted">No source yet</span>}</td>;
+                  return <td key={b.id}>{fact ? <>{fact[0]}<div className="small muted"><Out url={fact[1][0]}>{fact[1][1]}</Out></div></> : <span className="muted">No 1.0 source found</span>}</td>;
                 })}
               </tr>
             ))}
