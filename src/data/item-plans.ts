@@ -130,7 +130,7 @@ const DUEL: ItemPlan[] = [
   { ...skip('Buckler', 'Don’t use it before level 41. From 41 hold it with a one-handed sword in weapon set II, until you own two Greentusks.', 'You need it to parry until Greentusk does that for you.'), verdict: 'later', level: 41, sources: [DUEL_GUIDE] },
   {
     type: 'Crossbow', verdict: 'if', level: 40, times: 1.5, call: 'Switch only if it does at least 1.5 times the damage per second of your sword. Otherwise disenchant or sell it.',
-    why: 'The best of the other kinds for you: your two-handed passives still work. Your melee passives don’t. You lack the Dexterity to raise its gems above gem level 7.',
+    why: 'The best of the other kinds for you: your two-handed passives still work. Your melee passives don’t. You lack the Dexterity to raise its gems above gem level 9.',
     keeps: 'Herald of Ash and your two-handed passives.', stops: 'Your sword skills, Infernal Cry and your melee passives.', after: BACK_TO_SWORD, derived: SWITCH, sources: [CROSSBOW, DATA],
     tiers: [{ from: 1, to: 40, ...crossbow([ASH]) }],
   },
@@ -152,14 +152,14 @@ const DUEL: ItemPlan[] = [
   },
   {
     type: 'Spear', verdict: 'if', level: 31, times: 2, call: 'Switch only if it does at least 2 times the damage per second of your sword. Otherwise disenchant or sell it.',
-    why: 'You lose your two-handed passives, and spears need Dexterity that you get late: a Hunting Spear at level 14, a War Spear at 22. Its gems stop at gem level 5 for you.',
+    why: 'You lose your two-handed passives, and spears need Dexterity that you get late: a Hunting Spear at level 10, a War Spear at 21. Its gems stop at gem level 5 for you.',
     keeps: 'Infernal Cry, Herald of Ash and your melee passives.', stops: 'Your sword skills and your two-handed passives.', after: BACK_TO_SWORD, derived: SWITCH, sources: [SPEAR, DATA],
     tiers: [{ from: 1, to: 31, ...spear([CRY, ASH]) }],
     named: [{ name: 'Skysliver', verdict: 'no', call: 'Don’t use it. Disenchant it.', why: 'At most about 130 damage per second at level 16, under 2 times a normal sword.', sources: [DATA] }],
   },
   {
     type: 'Bow', verdict: 'if', level: 31, times: 2, call: 'Switch only if it does at least 2 times the damage per second of your sword. Otherwise stash it for a Monk.',
-    why: 'You lose your melee passives, and bows need Dexterity that you get late: a Shortbow at level 10, a Warden Bow at 20. You need no quiver.',
+    why: 'You lose your melee passives, and bows need Dexterity that you get late: a Shortbow at level 6, a Warden Bow at 14. You need no quiver.',
     keeps: 'Herald of Ash and your two-handed passives.', stops: 'Your sword skills, Infernal Cry and your melee passives.', after: BACK_TO_SWORD, derived: SWITCH, sources: [BOW, DATA],
     tiers: [{
       from: 1, to: 31,
@@ -198,13 +198,13 @@ const DUEL: ItemPlan[] = [
       wear('The Infinite Pursuit', 32, 'Wear it from level 16 to 32.', '15% movement speed and 80 to 100 life.'),
       wear('Birth of Fury', 64, 'Wear it from level 33, until you find boots with 25% movement speed, life and resistance.', '20% movement speed, life and fire resistance.'),
       never('Lochtonial Caress', 'It lowers your mana.'),
-      never('Treefingers', 'Your passive tree already gives you Giant’s Blood.'),
+      { name: 'Treefingers', verdict: 'no', call: 'Don’t wear it. Stash it for your Druid.', why: 'Your passive tree already gives you Giant’s Blood.', sources: [DATA] },
       never('Titanrot Cataphract', 'You can’t regenerate life with it.'),
     ],
   },
   {
     type: 'Armour + Evasion', verdict: 'until', level: 64, call: 'Wear it when it has more life and resistance than your piece.',
-    why: 'You have enough Dexterity for the bases up to level 33. From 65 your passives only build on armour.', sources: [DUEL_GUIDE, DATA],
+    why: 'You have enough Dexterity for the bases up to about level 50. From 65 your passives only build on armour.', sources: [DUEL_GUIDE, DATA],
     named: [
       wear('Belly of the Beast', 64, 'Wear it from level 33, until a rare has 100 life and two resistances.', 'It gives a lot of life, and your life flask heals at once.'),
       wear('Jarngreipr', 32, 'Wear it from level 6 to 32.', 'Your Strength stands in for the Dexterity you lack on melee weapons and skills. It also gives life, attack speed and damage.'),
@@ -215,7 +215,7 @@ const DUEL: ItemPlan[] = [
   },
   { ...skip('Evasion', 'Don’t wear it. Keep one with life and two resistances in the stash for a Monk.', 'It needs more Dexterity than you have.'), named: [
     wear('Northpaw', 5, 'Wear it until level 5.', 'It adds physical damage to your attacks.'),
-    wear('Goldrim', 40, 'Wear it for act bosses that use fire, cold or lightning, from level 14 to 40.', 'It gives 25 to 35% to all elemental resistances.'),
+    wear('Goldrim', 40, 'Wear it for act bosses that use fire, cold or lightning, from level 10 to 40.', 'It gives 25 to 35% to all elemental resistances.'),
   ] },
   { ...skip('Armour + Energy Shield', 'Don’t wear it. Keep one with life and two resistances in the stash for your Druid.', NO_INT), named: [
     wear('Crown of the Victor', 12, 'Wear it from level 5 to 12.', '+1 to all your skills, and life and mana for each kill.'),
