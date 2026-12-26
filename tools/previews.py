@@ -189,10 +189,17 @@ def base_card(base):
             'implicits': [clean(x) for x in (base.implicit or '').split('\n') if x] + (items(base.charm.buff) if base.charm else [])}
 
 
+def unique_base(text, bases):
+    """The base of a unique, or None. Some changed base between versions: the last one named is the current one."""
+    lines = [re.sub(r'\{[^}]*\}', '', line).strip() for line in text.strip().split('\n')[1:]]
+    return next((line for line in reversed(lines) if line in bases), None)
+
+
 def unique_card(text, bases):
     """Reads one unique in Path of Building's text format, keeping only its current version."""
     lines = [line.strip() for line in text.strip().split('\n')]
-    name, base_name, rest = lines[0], lines[1], lines[2:]
+    name, base_name = lines[0], unique_base(text, bases)
+    rest = [line for line in lines[1:] if re.sub(r'\{[^}]*\}', '', line) not in bases]
     versions = [x.split(': ')[1] for x in rest if x.startswith('Version: ')]
     variants = [x.split(': ')[1] for x in rest if x.startswith('Variant: ')]
     picks = 1 + sum(x.startswith('Has Alt Variant') for x in rest)
@@ -294,7 +301,7 @@ WORN = {'Helmet', 'Body Armour', 'Gloves', 'Boots'}
 JEWELLERY = {'Ring', 'Amulet', 'Belt'}
 
 
-def item_names(bases, uniques):
+def item_names(bases, hidden, uniques):
     """[kind, name, base of a unique or '', level, [str, dex, int], armour slot, 'Jewellery' or ''] of everything to hold or wear."""
     def row(name, base, base_name='', level=None):
         worn = base.type in WORN
@@ -303,9 +310,11 @@ def item_names(bases, uniques):
 
     kept = {name: base for name, base in bases.items() if base.type in HELD | JEWELLERY or (base.type in WORN and base.subType)}
     rows = [row(name, base) for name, base in kept.items()]
+    # Bases that only exist as one unique are hidden: they are never found on their own.
+    kept = {**{name: base for name, base in hidden.items() if base.type in HELD | JEWELLERY or (base.type in WORN and base.subType)}, **kept}
     for name, block in uniques.items():
-        base_name = block.strip().split('\n')[1].strip()
-        if base_name in kept:
+        base_name = unique_base(block, kept)
+        if base_name:
             level = re.search(r'^(?:LevelReq|Requires Level):? (\d+)$', block, re.M)
             rows.append(row(name, kept[base_name], base_name, level and int(level[1])))
     return sorted(rows, key=lambda r: (r[5] != '', r[0], r[5], not r[2], r[3], r[1]))
@@ -347,17 +356,16 @@ def main():
         effect = data.skills[gem.grantedEffectId]
         if effect and gem.variantId not in SKIP_VARIANTS:
             (supports if effect.support else gems).setdefault(gem.name, gem)
-    bases = {}
+    bases, hidden = {}, {}
     for file in sorted(Path('Data/Bases').glob('*.lua')):
         LUA.globals().LoadModule(str(file))(data.itemBases)
     for _, base in sorted(data.itemBases.items()):
-        if not base.hidden:
-            bases.setdefault(base.name, base)
+        (hidden if base.hidden else bases).setdefault(base.name, base)
     uniques = load_uniques()
 
     OUT.mkdir(exist_ok=True)
     (OUT.parent / 'areas.json').write_text(json.dumps(campaign_areas(), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    (OUT.parent / 'items.json').write_text(json.dumps(item_names(bases, uniques), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    (OUT.parent / 'items.json').write_text(json.dumps(item_names(bases, hidden, uniques), ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     mods = LUA.globals().LoadModule('Data/ModItem')
     essences = {e.name: essence_card(e, mods) for _, e in sorted(LUA.globals().LoadModule('Data/Essence').items()) if e.name in ESSENCES}
     write('essences', essences)
@@ -385,7 +393,7 @@ def main():
         others |= {n['name']: (passive_card, n['name'], f"{ascendancy['name']} passive", n['stats'], n['choices']) for n in ascendancy['notables']}
         # A base called just "Ring" would match ordinary words.
         others |= {name: (base_card, base) for name, base in bases.items() if name != base.type}
-        others |= {name: (unique_card, block, bases) for name, block in uniques.items()}
+        others |= {name: (unique_card, block, {**hidden, **bases}) for name, block in uniques.items()}
         # The weapon masteries line uses names that unrelated passives share.
         prose = strings({**guide, 'mastery': ''})
         for name in names_in(prose, [*cards, *others]):

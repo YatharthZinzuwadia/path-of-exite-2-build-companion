@@ -20,10 +20,10 @@ const verdictOf = ({ verdict, level }: ItemOrder) => ({
 const ORDER = ['own', 'use', 'until', 'if', 'later', 'no'];
 const GROUPS = ['Weapons and shields', 'Armour', 'Jewellery'] as const;
 const groupOf = (type: string) => (/^(Armour|Evasion|Energy Shield)/.test(type) ? 'Armour' : ['Ring', 'Amulet', 'Belt'].includes(type) ? 'Jewellery' : 'Weapons and shields');
-/** The guide's own stat lists for this item, or for every slot of an armour kind. Slot names in the guides start alike: "Rings ×2", "Body". */
+/** The guide's own stat lists for this item, or for every slot of an armour kind. Some slot names join several: "Rings ×2", "Body, helmet, gloves". */
 const looksFor = (slots: Record<string, string[]>, type: string, slot = '') => {
   const wanted = groupOf(type) === 'Armour' ? (slot && slot !== 'Jewellery' ? [slot.split(' ')[0]] : ['Helmet', 'Body', 'Gloves', 'Boots']) : [type];
-  return Object.entries(slots).filter(([name]) => wanted.some((w) => name.startsWith(w)));
+  return Object.entries(slots).filter(([name]) => wanted.some((w) => new RegExp(`\\b${w}s?\\b`, 'i').test(name)));
 };
 
 export function FoundTab() {
