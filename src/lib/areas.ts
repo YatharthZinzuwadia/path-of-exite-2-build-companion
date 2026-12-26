@@ -16,7 +16,7 @@ export const areaHref = (name: string) => `/areas/${slug(name)}`;
 export const bossId = (name: string) => `b-${slug(name)}`;
 
 /** In the game files, but no 1.0 source shows a way in (poexile.com/campaign, 24 Dec). */
-const NO_WAY_IN = ['Root Hollow', 'Library of Kamasa'];
+const NO_WAY_IN = ['Root Hollow', 'Library of Kamasa', 'Brinerot Cove', 'Isle of Decay'];
 
 /** Areas in the order you reach them. One without a stop on the route follows its act's town or level. */
 export const AREA_LIST: Area[] = (() => {

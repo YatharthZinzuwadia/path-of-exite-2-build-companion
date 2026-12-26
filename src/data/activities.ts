@@ -4,6 +4,7 @@ import { ACT1, ACT2, ACT3, ACT4, ACT5, ACT6, TIPS } from './where.ts';
 const MISSABLES: Source = ['https://eso-ui.com/news/path-of-exile-2-act-5-act-6-missables/', 'Player reports, 21 Dec'];
 const WALK1: Source = ['https://allthings.how/path-of-exile-2-act-1-walkthrough/', 'Act 1 walkthrough, 22 Dec'];
 const LEVELING1: Source = ['https://domistae.github.io/poe2-leveling/poe2_act1_guide.html', 'Act 1 leveling guide'];
+const TROOPS: Source = ['https://pathofexile2.th.gl/guides/all-army-troops', 'All soldiers, 24 Dec'];
 const ARMY: Source = ['https://allthings.how/path-of-exile-2-army-missions/', 'Army missions, 21 Dec'];
 const TANGLE: Source = ['https://allthings.how/path-of-exile-2-grim-tangle-entrance/', 'Grim Tangle, 21 Dec'];
 const HUNTING: Source = ['https://allthings.how/path-of-exile-2-hunting-grounds/', 'Hunting Grounds, 22 Dec'];
@@ -31,6 +32,7 @@ const SECRETS3: Source = ['https://outputlag.com/guides/path-of-exile-2-act-3-se
 const LEVELING3: Source = ['https://domistae.github.io/poe2-leveling/poe2_act3_guide.html', 'Act 3 leveling guide'];
 const CHAOS_BOSSES: Source = ['https://conquestcapped.com/guides/path-of-exile-2/trial-of-chaos-bosses/', 'Trial of Chaos bosses, 12 Dec'];
 const DATA3: Source = ['https://poe2db.tw/us/Act_3', 'Game data'];
+const SPEEDRUN: Source = ['https://conquestcapped.com/guides/path-of-exile-2/campaign-speedrun/', 'Speedrun guide, 13 Dec'];
 const MAP4: Source = ['https://pathofexile2guide.com/map/act-4/', 'Act 4 map guide'];
 const SECRETS4: Source = ['https://outputlag.com/guides/path-of-exile-2-act-4-secrets-bosses-kingsmarch-missables/', 'Act 4 secrets, 25 Dec'];
 const OVERGEAR4: Source = ['https://overgear.com/guides/poe-2/act-4-walkthrough/', 'Act 4 walkthrough, 14 Dec'];
@@ -70,16 +72,16 @@ const anomaly = (path: string, name: string, spot: string, steps: string[], get:
   sources: [['https://conquestcapped.com/guides/path-of-exile-2/anomaly-maps/', 'Anomaly maps, 13 Dec'], ENDGAME_LEVELING],
 });
 
-/** One of Varric's battles: started from town, so it is listed there. 0 when no source names the number. */
-const battle = (act: 1 | 2 | 3, path: string, name: string, after: string, supplies: number, power: number, goal: string, get: string): Activity => ({
-  id: `x-${act}-battle-${path}`, area: { 1: 'Clearfell Encampment', 2: 'The Ardura Caravan', 3: 'Ziggurat Encampment' }[act], name: `Battle: ${name}`, kind: 'event', spot: `Varric’s Mission Map. It opens after ${after}.`,
+/** One of Varric's battles: started from town, so it is listed there. 0 or an empty text when no source says it. */
+const battle = (act: 1 | 2 | 3 | 4, path: string, name: string, after: string, supplies: number, power: number, goal: string, get: string): Activity => ({
+  id: `x-${act}-battle-${path}`, area: { 1: 'Clearfell Encampment', 2: 'The Ardura Caravan', 3: 'Ziggurat Encampment', 4: 'Kingsmarch' }[act], name: `Battle: ${name}`, kind: 'event', spot: `Varric’s Mission Map.${after && ` It opens after ${after}.`}`,
   steps: [
     `Collect ${supplies || 'enough'} Supplies from the Supplies chests next to broken carts.${supplies ? '' : ' The Mission Map shows the number.'}`,
     `Hire soldiers at Varric until your Army Power is ${power ? `${power} or more` : 'higher than the number on the Mission Map'}.`,
     `Open the Mission Map, pick the ${name} and press Attack.`, goal, 'Open the chests before you leave. You can’t come back.',
   ],
-  get, reward: 'random', repeat: 'once', worth: { yes: true, why: 'chests, and the next battle opens.' }, danger: 'Supplies and dead soldiers are gone, also when you lose.',
-  sources: act === 1 ? [thing(path, `${name}, Dec 2026`), ARMY] : act === 2 ? [thing('act-2-army-power', 'Act 2 battles, 24 Dec')] : [SECRETS3],
+  get, reward: 'random', repeat: 'once', worth: { yes: true, why: after ? 'chests, and the next battle opens.' : 'chests full of loot.' }, danger: 'Supplies and dead soldiers are gone, also when you lose.',
+  sources: act === 1 ? [thing(path, `${name}, Dec 2026`), ARMY] : act === 2 ? [thing('act-2-army-power', 'Act 2 battles, 24 Dec')] : act === 3 ? [SECRETS3] : [OVERGEAR4, LEVELING4],
 });
 
 /** One of the six Vaal Beacons of Act 3, with the hint from the quest log. */
@@ -254,6 +256,21 @@ export const ACTIVITIES: Partial<Record<ActId, Activity[]>> = {
     { id: 'x-4-heart-meeting-house', area: 'Heart of the Tribe', name: 'Meeting House', kind: 'chest', secret: true, spot: 'A building before Tavakai. The map marks it as Meeting House.', steps: ['Go in before you fight Tavakai.', 'Open the chests.'], get: 'A few magic and rare chests', reward: 'random', worth: { yes: true, why: 'it is right before the boss.' }, sources: [SECRETS4, MAP4, LEVELING4] },
     { id: 'x-4-plunders-point', area: "Plunder's Point", name: 'The hidden island', kind: 'event', secret: true, spot: 'It is not on the sea chart until Makoru has all four map pieces.', steps: ['Collect the four pieces on the Isle of Kin, in Kedge Bay, on Whakapanu Island and on Shrike Island.', 'Show them to Makoru on the dock of Kingsmarch and sail to Plunder’s Point.', 'Talk to Dannig to start the Expedition.', 'Read what the Remnants do before you place anything.', 'Place your explosives towards the Deserted Post and the chests, then detonate.', 'Kill everything.', 'Enter the Deserted Post and summon Farrow.', 'Go back to Kingsmarch and talk to Farrow.'], get: 'Verisium and the Verisium Anvil, for rune crafting', reward: 'fixed', worth: { yes: true, why: 'without it you can’t craft runes.' }, danger: 'you get one attempt. Dying ends it.', sources: [SECRETS4, OVERGEAR4, LEVELING4] },
     { id: 'x-4-shoreline', area: 'Kingsmarch', name: 'Hostile Takeover', kind: 'event', spot: 'Ange, in town.', steps: ['Talk to Ange and take the quest.', 'Clear the Singing Caverns.', 'Talk to Ange again and travel to the Shoreline.', 'Kill every monster there.'], get: 'The Shoreline hideout, your own base', reward: 'fixed', worth: { yes: true, why: 'a free base.' }, sources: [HIDEOUTS] },
+    { id: 'b-krutog-lord-of-kin', area: 'Volcanic Warrens', name: 'Krutog, Lord of Kin', kind: 'boss', story: true, spot: 'At the end of the Warrens.', steps: ['Kill Krutog.', 'Summon The Hooded One.', 'Look for a cage near the arena: Matiki is often here. Click it.'], get: 'A piece of the Weapon. Three pieces open Arastas.', sources: [ACT4, SPEEDRUN] },
+    { id: 'x-4-bathysphere', area: 'Kedge Bay', name: 'Marooned Bathysphere', kind: 'event', spot: 'The map marks it as Marooned Bathysphere.', steps: ['Do it if you pass it.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [TROOPS] },
+    { id: 'x-4-hartlin', area: "Journey's End", name: 'Captain Hartlin', kind: 'boss', story: true, steps: ['Summon Tujen and talk.', 'Kill Captain Hartlin.', 'Pick up the Verisium Ingots and take them to Dannig in Kingsmarch.'], get: 'Verisium Ingots, for the spikes that free Freya', danger: 'a ghostly anchor marks your spot. Roll out before it lands.', sources: [MAP4, SECRETS4] },
+    { id: 'x-4-veron', area: 'Abandoned Prison', name: 'Veron, Eternal Vivisector', kind: 'rare', steps: ['Kill it if you see it.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [LEVELING4, TROOPS] },
+    { id: 'x-4-ichor', area: 'Solitary Confinement', name: 'Blood Behind Bars', kind: 'puzzle', secret: true, spot: 'A passage sealed with blood. The map marks it as Ichor of Isolation.', steps: ['Summon Varric at the passage and talk to him.', 'Use the Blood Basin.', 'Kill the Sanguar Acolyte. Stand close: in Act 2 you can only hurt it from within 3 metres.'], get: 'A soldier for the league battles', worth: { yes: true, why: 'it is one of Varric’s league quests.' }, sources: [OVERGEAR4, thing('sanguar-tomb', 'Blood Basins, 24 Dec'), TROOPS] },
+    { id: 'b-diamora-the-song-of-death', area: 'Singing Caverns', name: 'Diamora, the Song of Death', kind: 'boss', story: true, steps: ['Wear your Thawing Charm. It frees you when you are frozen.', 'Kill Diamora.', 'Summon The Hooded One.', 'Look for a cage near the arena: Matiki can be here. Click it.'], get: 'A piece of the Weapon. Three pieces open Arastas.', danger: 'Diamora freezes you.', sources: [ACT4] },
+    { id: 'b-torvian-hand-of-the-saviour', area: 'Arastas', name: 'Torvian, Hand of the Saviour', kind: 'boss', story: true, spot: 'After the ambush behind the forcefield.', steps: ['Kill Torvian.', 'Go on to The Excavation.'], get: 'The way to The Excavation', sources: [ACT4, OVERGEAR4] },
+    { id: 'b-benedictus-first-herald-of-utopia', area: 'The Excavation', name: 'Benedictus, First Herald of Utopia', kind: 'boss', story: true, spot: 'At the bottom of the dig.', steps: ['Kill Benedictus.', 'Go into the Excavated Site.', 'Go back to Kingsmarch and talk to Rhodri.', 'Let The Hooded One put the Weapon together.'], get: 'The Weapon, and the way to Ngakanu', sources: [ACT4, SPEEDRUN] },
+    { id: 'x-4-mad-butcher', area: 'Ngakanu', name: 'Mad Butcher', kind: 'rare', spot: 'In the large hut.', steps: ['Kill it if you pass the hut.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [LEVELING4, TROOPS] },
+    { id: 'b-tavakai-the-chieftain', area: 'Heart of the Tribe', name: 'Tavakai, the Chieftain', kind: 'boss', story: true, spot: 'After the Meeting House.', steps: ['Fill your life flask first.', 'Kill Tavakai. The fight has three phases in two arenas.', 'Go back to Kingsmarch and talk to The Hooded One.', 'Sail to Oriath with Makoru.'], get: 'Act 5', danger: 'in the last phase, spikes explode when you come close to them.', sources: [MAP4, ACT4] },
+    { id: 'x-4-remote-station', area: "Plunder's Point", name: 'Remote Station', kind: 'event', spot: 'The map marks it as Remote Station.', steps: ['Do it if you pass it.'], get: 'A soldier for the league battles', worth: { yes: false, why: 'it only gives soldiers for Varric’s battles.' }, sources: [TROOPS] },
+    battle(4, 'lost-men-ritual-site', 'Lost Men Ritual Site', '', 0, 0, 'Kill Tek Bor Gug, the Bonemancer, and take the Lost Men Key.', 'The chests in the Treasury'),
+    battle(4, 'kinfolk-bestiary', 'Kinfolk Bestiary', '', 0, 0, 'Win and take the key.', 'The chests in the Treasury'),
+    battle(4, 'embattled-tribe', 'Embattled Tribe', '', 0, 0, 'Win and take the key.', 'The chests in the Treasury'),
+    battle(4, 'raider-village', 'Raider Village', '', 0, 0, 'Win and take the key.', 'The chests in the Treasury'),
   ],
   act5: [
     { id: 'x-5-oriath-harbour-marylene', area: 'Oriath Harbour', name: 'The Fair Marylene', kind: 'chest', secret: true, spot: 'An empty moored ship, often at the far end from where you start.', steps: ['Kill the yellow-named Admiral Korvan.', 'Pick up the Festering Seafarer’s Key.', 'Board The Fair Marylene.', 'Open the Locked Trunk.'], get: 'A sapphire, a ruby, an emerald and gold', worth: { yes: true, why: 'three free jewels.' }, sources: [ACT5, SECRETS5, LEVELING5] },
@@ -352,7 +369,7 @@ export const ACTIVITIES: Partial<Record<ActId, Activity[]>> = {
 };
 
 /** Acts whose research is in, so an area with nothing hidden isn't mistaken for one that wasn't looked at. */
-export const RESEARCHED: { secrets: ActId[]; everything: ActId[] } = { secrets: ['act1', 'act2', 'act3', 'act4', 'act5', 'act6'], everything: ['act1', 'act2', 'act3'] };
+export const RESEARCHED: { secrets: ActId[]; everything: ActId[] } = { secrets: ['act1', 'act2', 'act3', 'act4', 'act5', 'act6'], everything: ['act1', 'act2', 'act3', 'act4'] };
 
 /** Areas you can go to and from, as the route in where.ts describes them. Town stands for the map or boat there.
  * A missing link means no source states the way. */
@@ -378,12 +395,12 @@ export const LINKS: [area: string, ...to: string[]][] = [
   ['The Matlan Waterways', 'The Azak Bog'],
   ['The Drowned City', 'The Molten Vault', 'Apex of Filth'],
   ['Aggorat', 'Utzaal', 'The Black Chambers'],
-  ['Kingsmarch', 'Isle of Kin', 'Kedge Bay', 'Abandoned Prison', 'Whakapanu Island', 'Shrike Island', 'Eye of Hinekora', 'Arastas', 'Ngakanu'],
+  ['Kingsmarch', 'Ziggurat Encampment', 'Isle of Kin', 'Kedge Bay', 'Abandoned Prison', 'Whakapanu Island', 'Shrike Island', 'Eye of Hinekora', 'Arastas', 'Ngakanu', "Plunder's Point"],
   ['Isle of Kin', 'Volcanic Warrens'],
   ['Kedge Bay', "Journey's End"],
   ['Abandoned Prison', 'Solitary Confinement'],
   ['Whakapanu Island', 'Singing Caverns'],
-  ['Eye of Hinekora', 'Halls of the Dead'],
+  ['Halls of the Dead', 'Eye of Hinekora', 'Trial of the Ancestors'],
   ['Arastas', 'The Excavation'],
   ['Ngakanu', 'Heart of the Tribe'],
   ['The Hideaway', 'Oriath Harbour', 'Slums of Theopolis'],
