@@ -45,6 +45,8 @@ export type Activity = {
   /** What exactly repeats, when only a part does. */
   repeatNote?: string;
   /** Our call: yes = go for it, no = only for finishing the area. why is one short reason. */
+  /** A small helper shown under the steps. */
+  tool?: 'statues';
   worth?: { yes: boolean; why: string };
   /** When it is gone for good. */
   missable?: string;

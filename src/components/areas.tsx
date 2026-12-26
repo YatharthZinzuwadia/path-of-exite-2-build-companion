@@ -11,6 +11,7 @@ import { ANY_CHARACTER } from '@/lib/progress';
 import { setCheck, useCharacter, useProgress } from '@/lib/progress-store';
 import type { ActId, Activity } from '@/lib/types';
 import { Named } from './preview';
+import { StatueSolver } from './statue-solver';
 import { SourceLine, SourceLink, Steps } from './ui';
 
 const KIND: Record<Activity['kind'], string> = {
@@ -133,7 +134,7 @@ export function AreaTicks({ area }: { area: string }) {
 
 /** One thing to do. Everything is shown right away: you read this while standing in the area. */
 function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record<string, 1>; toggle: (id: string, on: boolean) => void }) {
-  const { id, name, kind, secret, spot, steps, get, repeat, repeatNote, reward, worth, missable, danger, unsure, sources } = item;
+  const { id, name, kind, secret, spot, steps, tool, get, repeat, repeatNote, reward, worth, missable, danger, unsure, sources } = item;
   const links = <p className="muted small">{sources.map((source, i) => <span key={source[0]}>{i > 0 && ' · '}<SourceLink source={source} /></span>)}</p>;
   return (
     <div className={`card activity ${id in checks ? 'done' : ''}`}>
@@ -145,6 +146,7 @@ function ActivityCard({ item, checks, toggle }: { item: Activity; checks: Record
       <div className="body">
         {spot && <p><span className="label">Look for:</span> <Named>{spot}</Named></p>}
         {steps.length > 1 ? <Steps steps={steps} /> : steps[0] !== `${name}.` && <p><Named>{steps[0]}</Named></p>}
+        {tool === 'statues' && <StatueSolver />}
         {get && <p className="get">Get: <Named>{get}</Named></p>}
         {worth && <p><b className={worth.yes ? 'good' : 'muted'}>{worth.yes ? 'Worth it' : 'Only for 100%'}:</b> {worth.why}</p>}
         {(repeat || reward || secret) && (
