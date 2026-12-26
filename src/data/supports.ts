@@ -10,6 +10,7 @@ export const SUP: Record<string, number> = {
   'Deliberation':3,'Bursting Plague':2,'Magnified Area I':1,'Chaos Mastery':5,'Persistent Ground I':2,'Persistent Ground II':5,'Encroaching Ground':2,
   'Controlled Destruction':1,'Unleash':1,'Burgeon I':1,'Burgeon II':4,'Accelerated Growth':2,'Living Lightning I':2,'Rapid Casting I':1,
   'Considered Casting':2,'Urgent Totems II':3,'Heavy Swing':4,'Efficiency II':4,'Brutality II':2,'Holy Descent':5,'Font of Mana':2,'Rapid Casting II':4,'Ancestral Call II':5,'Break Posture':3,'Vitality I':1,'Heft':5,
+  'Ice Bite I':1,'Fire Attunement':1,'Pursuit I':1,'Chain I':1,'Multishot I':1,
   'Impact Shockwave':1,'Brink I':1,'Overabundance I':1,'Execute I':1,'Short Fuse I':2,
   'Conceal':1,'Withering Touch':1,'Corrosion':1,'Fork':3,'Maim':2,'Blinding Potency':5,'Astral Projection':3,'Exploit Weakness':2,'Stoicism II':5,
   'Beguiling Shades':3,'Cursed Ground':3,'Heightened Curse':5,

@@ -108,9 +108,11 @@ export type WeaponTier = {
 };
 /** The answer for a found item. */
 export type ItemOrder = {
-  /** own = the build's normal weapon, use = as good, until = up to and including `level`, later = from `level` on, no = not worth a gem. */
-  verdict: 'own' | 'use' | 'until' | 'later' | 'no';
+  /** own = the build's normal weapon, use = as good, until = up to and including `level`, later = from `level` on,
+   * if = up to `level`, and only when it does `times` the damage of the build's own weapon, no = not worth a gem. */
+  verdict: 'own' | 'use' | 'until' | 'if' | 'later' | 'no';
   level?: number;
+  times?: number;
   /** The order, in one or two sentences. */
   call: string;
   why: string;

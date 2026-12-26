@@ -60,7 +60,8 @@ function Field({ id, label, fallback = '' }: { id: string; label: string; fallba
 
 const Good = ({ ok, children }: { ok: boolean; children: ReactNode }) => <span className={ok ? 'good' : 'bad'}>{children}</span>;
 
-function WeaponCalc() {
+/** Compares damage per second. `times` is how much more a weapon needs that costs the build some passives. */
+export function WeaponCalc({ times = 1 }: { times?: number }) {
   const { build } = useBuild();
   const number = useNumbers();
   // Weapon DPS = average hit x attacks per second.
@@ -77,10 +78,10 @@ function WeaponCalc() {
       <b className="muted">New one</b>{row('w2')}
       <div className="out">
         {now > 0 && Number.isFinite(next)
-          ? <>{now.toFixed(0)} → {next.toFixed(0)} DPS <Good ok={next > now}>{next >= now && '+'}{((next / now - 1) * 100).toFixed(0)}%</Good></>
+          ? <>{now.toFixed(0)} → {next.toFixed(0)} DPS <Good ok={next > now * times}>{times > 1 ? (next > now * times ? 'Switch' : 'Keep yours') : `${next >= now ? '+' : ''}${((next / now - 1) * 100).toFixed(0)}%`}</Good></>
           : <span className="muted">Fill both rows</span>}
       </div>
-      <span className="muted">{build.weaponNote}</span>
+      <span className="muted">{times > 1 ? 'More than one damage line? Add up the low numbers, and the high numbers.' : build.weaponNote}</span>
     </div>
   );
 }

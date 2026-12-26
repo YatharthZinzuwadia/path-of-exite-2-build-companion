@@ -160,9 +160,11 @@ for (const [id, plans] of Object.entries(ITEM_PLANS)) {
   for (const plan of plans) {
     need(kinds.has(plan.type), `ITEM_PLANS ${id}: unknown kind "${plan.type}"`);
     for (const { name } of plan.named ?? []) need(kindOf.get(name) === plan.type, `ITEM_PLANS ${id}: "${name}" is not a ${plan.type}`);
-    for (const { name, verdict, level, tiers = [], sources } of [plan, ...plan.named ?? []]) {
+    for (const order of [plan, ...plan.named ?? []]) {
+      const { name, verdict, level, tiers = [], sources } = order;
       const where = `ITEM_PLANS ${id} ${name ?? plan.type}`;
-      need(['until', 'later'].includes(verdict) === Boolean(level), `${where}: "until" and "later" need a level, and only they`);
+      need(['until', 'if', 'later'].includes(verdict) === Boolean(level), `${where}: "until", "if" and "later" need a level, and only they`);
+      need((verdict === 'if') === Boolean(order.times), `${where}: "if" needs times, and only there`);
       need(sources.length > 0 && sources.every(([url]) => url.startsWith('https://')), `${where}: no linked source`);
       tiers.forEach(({ from, to, slots }, i) => {
         need(from <= to && (i === 0 || from > tiers[i - 1].to), `${where}: levels ${from} to ${to} overlap`);

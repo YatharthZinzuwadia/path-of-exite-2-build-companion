@@ -11,12 +11,13 @@ import { tabHref } from '@/lib/tabs';
 import type { ItemOrder, ItemPlan, WeaponTier } from '@/lib/types';
 import { useBuild } from '../build-context';
 import { Named, Preview, PreviewHint } from '../preview';
+import { WeaponCalc } from './gear';
 import { Sequence, SetBadge, SourceLine } from '../ui';
 
 const verdictOf = ({ verdict, level }: ItemOrder) => ({
-  own: 'Your build’s weapon', use: 'Use it', until: `Use it until level ${level}`, later: `From level ${level}`, no: 'Don’t use it',
+  own: 'Your build’s weapon', use: 'Use it', until: `Use it until level ${level}`, if: 'Only a very strong one', later: `From level ${level}`, no: 'Don’t use it',
 }[verdict]);
-const ORDER = ['own', 'use', 'until', 'later', 'no'];
+const ORDER = ['own', 'use', 'until', 'if', 'later', 'no'];
 /** Kinds whose items go into four slots rather than a hand. */
 const isArmour = (type: string) => /^(Armour|Evasion|Energy Shield)/.test(type);
 
@@ -74,7 +75,7 @@ export function FoundTab() {
           <h2>{armour ? 'Armour' : 'Weapons and shields'}</h2>
           <ul className="area-list flat found-kinds">
             {list(armour).map((p) => (
-              <li key={p.type}><button className={p.verdict} onClick={() => pick(p.type)}><b>{p.type}</b><span className="count">{verdictOf(p)}{p.verdict === 'no' && p.named?.some((n) => n.verdict !== 'no') && ', with exceptions'}</span></button></li>
+              <li key={p.type}><button className={p.verdict} onClick={() => pick(p.type)}><b>{p.type}</b><span className="count">{verdictOf(p)}{['no', 'if'].includes(p.verdict) && p.named?.some((n) => n.verdict !== 'no') && ', with exceptions'}</span></button></li>
             ))}
           </ul>
           {!list(armour).length && <p className="muted">Being researched. It shows up here once it is checked.</p>}
@@ -91,7 +92,7 @@ function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (nam
   // A named item has its own answer.
   const order: ItemOrder = named ?? plan;
   const tiers = order.tiers ?? [];
-  const over = order.verdict === 'until' && level > order.level!;
+  const over = ['until', 'if'].includes(order.verdict) && level > order.level!;
   const now = tiers.find((t) => level >= t.from && level <= t.to);
   const needs = item?.[4].map((value, i) => value > 0 && `${value} ${['Str', 'Dex', 'Int'][i]}`).filter(Boolean) ?? [];
   return (
@@ -106,6 +107,7 @@ function Plan({ plan, item, pick }: { plan: ItemPlan; item?: ItemRow; pick: (nam
         {plan.stats && <div className="chips"><span className="muted">Look for:</span>{plan.stats.map((stat, i) => <span className="chip" key={stat}><b>{i + 1}</b>{stat}</span>)}</div>}
       </div>
 
+      {order.times && !over && <div className="after"><WeaponCalc times={order.times} /></div>}
       {now && !over && <Tier tier={now} open />}
       {tiers.filter((t) => t !== now).map((tier) => (
         <details className="how" key={tier.from}>
